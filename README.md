@@ -3,10 +3,6 @@
 Official code, verified experimental results, plotting scripts, and LaTeX manuscripts for:
 
 > **Dissipative Quantum Resolvent Walks for Multi-Hop Knowledge Graph Retrieval**  
-> **Gurusigaamani Ayyanar Muthulingam**\*, **Sankara Mahalingam M**†, **Dhanush S**†, **N. PeddaPeeraiah**†, and **P. Gurunath Reddy**†  
-> Department of Computer Science and Engineering, Kalasalingam Academy of Research and Education, Anand Nagar, Krishnankovil, 626126, Tamilnadu, India  
-> (\*Corresponding author: `gurusigaamani@klu.ac.in` · †Equal contribution)
-
 ---
 
 ## Overview
