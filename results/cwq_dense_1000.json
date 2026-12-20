@@ -1,0 +1,183 @@
+{
+  "evaluated_queries": 544,
+  "summary": {
+    "DCQW-Resolvent": {
+      "r1": 0.14399509803921567,
+      "r5": 0.3930189908131085,
+      "r10": 0.5033826125575693,
+      "mrr": 0.2776245985101018,
+      "ndcg5": 0.27767306899342464,
+      "ties": 0.0017264610767599576,
+      "hub": 0.550647657340875,
+      "dir_viol": 0.013235294117647059,
+      "ms": 276.12656729227115
+    },
+    "Classical-PPR-Dir": {
+      "r1": 0.06715686274509804,
+      "r5": 0.21914828431372546,
+      "r10": 0.35699922014260244,
+      "mrr": 0.1665607666221191,
+      "ndcg5": 0.1480959281426895,
+      "ties": 0.33778740390366385,
+      "hub": 0.6094328298762035,
+      "dir_viol": 0.001838235294117647,
+      "ms": 3.6448153455808097
+    },
+    "Classical-PPR-Sym": {
+      "r1": 0.12291666666666667,
+      "r5": 0.2935968137254902,
+      "r10": 0.4165886809269162,
+      "mrr": 0.2326690582927319,
+      "ndcg5": 0.2169252211507501,
+      "ties": 0.2613947310751131,
+      "hub": 0.5596071617691041,
+      "dir_viol": 0.011029411764705883,
+      "ms": 4.800226794165663
+    },
+    "Unitary-CTQW": {
+      "r1": 0.1251531862745098,
+      "r5": 0.3580312457150692,
+      "r10": 0.47730891603350517,
+      "mrr": 0.25509943561173526,
+      "ndcg5": 0.24994622708316855,
+      "ties": 0.01036464723365567,
+      "hub": 0.548946589541983,
+      "dir_viol": 0.02426470588235294,
+      "ms": 88.98375165811036
+    },
+    "Symmetric-OQW": {
+      "r1": 0.08186274509803922,
+      "r5": 0.28308823529411764,
+      "r10": 0.41583667557932263,
+      "mrr": 0.20339405278220965,
+      "ndcg5": 0.1906731230348356,
+      "ties": 0.01969635678764848,
+      "hub": 0.5154459951530265,
+      "dir_viol": 0.016176470588235296,
+      "ms": 235.64669784374982
+    },
+    "Undamped-DCQW": {
+      "r1": 0.13848039215686272,
+      "r5": 0.38238786336212804,
+      "r10": 0.4980976860869811,
+      "mrr": 0.2701814694338078,
+      "ndcg5": 0.2685026823594292,
+      "ties": 0.001581799503043431,
+      "hub": 0.556109778780747,
+      "dir_viol": 0.013235294117647059,
+      "ms": 266.2371244025842
+    },
+    "Blind-Damped-DCQW": {
+      "r1": 0.1412377450980392,
+      "r5": 0.3651530148772796,
+      "r10": 0.4903122882740098,
+      "mrr": 0.2706462545991839,
+      "ndcg5": 0.26394046240667807,
+      "ties": 0.0016111245658397171,
+      "hub": 0.5186913633505218,
+      "dir_viol": 0.014338235294117648,
+      "ms": 259.0312951158333
+    },
+    "Query-Aware-SA": {
+      "r1": 0.07936441622103386,
+      "r5": 0.2723744086795557,
+      "r10": 0.3838320173554819,
+      "mrr": 0.20259811088429155,
+      "ndcg5": 0.1878444848013406,
+      "ties": 0.0829729646476308,
+      "hub": 0.48076686935893115,
+      "dir_viol": 0.001838235294117647,
+      "ms": 3.198895454030502
+    },
+    "PCST-Proxy": {
+      "r1": 0.1263619652406417,
+      "r5": 0.33872943485292106,
+      "r10": 0.5068794941361984,
+      "mrr": 0.26584606512901804,
+      "ndcg5": 0.24672674357099378,
+      "ties": 0.4353435483779884,
+      "hub": 0.29216301114045523,
+      "dir_viol": 0.001838235294117647,
+      "ms": 13.807859599226317
+    }
+  },
+  "significance_mrr": {
+    "Classical-PPR-Dir": {
+      "delta_mrr": 0.11106383188798266,
+      "ci95": [
+        0.08552071475150178,
+        0.13641353697821504
+      ],
+      "p": 0.0
+    },
+    "Classical-PPR-Sym": {
+      "delta_mrr": 0.04495554021736988,
+      "ci95": [
+        0.021896665025366097,
+        0.06790568473900173
+      ],
+      "p": 0.0005
+    },
+    "Unitary-CTQW": {
+      "delta_mrr": 0.02252516289836651,
+      "ci95": [
+        0.008693134465291519,
+        0.03737900963947754
+      ],
+      "p": 0.0045
+    },
+    "Symmetric-OQW": {
+      "delta_mrr": 0.07423054572789212,
+      "ci95": [
+        0.052548448303718194,
+        0.09533277008988751
+      ],
+      "p": 0.0
+    },
+    "Undamped-DCQW": {
+      "delta_mrr": 0.0074431290762939995,
+      "ci95": [
+        0.0028366392602705336,
+        0.01284980986227646
+      ],
+      "p": 0.0035
+    }
+  },
+  "sample_contexts": [
+    {
+      "question": "Lou Seal is the mascot for the team that last won the World Series when?",
+      "answers": [
+        "2014 World Series"
+      ],
+      "compressed_context": "Ranked Entities:\n1. Lou Seal (hop=0, score=0.2048)\n2. Lou seal giants mascot (hop=1, score=0.1182)\n3. Lou-Seal.jpg (hop=1, score=0.0913)\n4. Mascot (hop=1, score=0.0518)\n5. San Francisco Giants (hop=1, score=0.0515)\n6. Sports (hop=2, score=0.0286)\n7. m.02bfb65 (hop=2, score=0.0283)\n8. Team (hop=2, score=0.0264)\n\nDirected Reasoning Paths:\n[Hop 0] (Lou Seal --[common.topic.image]--> Lou seal giants mascot)\n[Hop 0] (Lou Seal --[common.topic.image]--> Lou-Seal.jpg)\n[Hop 0] (Lou Seal --[sports.mascot.team]--> San Francisco Giants)\n[Hop 0] (Lou Seal --[common.topic.notable types]--> Mascot)\n[Hop 0] (Lou Seal --[common.topic.notable for]--> g.125bn82w )\n[Hop 0] (Lou Seal --[common.topic.article]--> m.03 dwt)\n[Hop 1] (Lou seal giants mascot --[common.image.appears in topic gallery]--> Lou Seal)\n[Hop 1] (Lou-Seal.jpg --[common.image.appears in topic gallery]--> Lou Seal)\n[Hop 1] (San Francisco Giants --[sports.sports team.team mascot]--> Lou Seal)\n[Hop 1] (Lou seal giants mascot --[common.image.size]--> m.02bfb65)\n[Hop 1] (Lou-Seal.jpg --[common.image.size]--> m.0kksz7)\n[Hop 1] (Mascot --[type.type.domain]--> Sports)\n[Hop 1] (Mascot --[type.type.expected by]--> Team Mascot)\n[Hop 1] (Mascot --[type.type.properties]--> Team)\n[Hop 1] (Mascot --[freebase.type profile.equivalent topic]--> Mascot)\n[Hop 2] (Sports --[type.domain.types]--> Mascot)\n[Hop 2] (Team Mascot --[type.property.expected type]--> Mascot)\n[Hop 2] (Team Mascot --[rdf-schema#range]--> Mascot)\n[Hop 2] (Team --[type.property.schema]--> Mascot)\n[Hop 2] (Team --[rdf-schema#domain]--> Mascot)\n[Hop 2] (Team --[type.property.master property]--> Team Mascot)\n[Hop 2] (Team Mascot --[owl#inverseOf]--> Team)\n[Hop 2] (Team Mascot --[type.property.reverse property]--> Team)\n[Hop 2] (Sports --[freebase.domain profile.category]--> Sports)"
+    },
+    {
+      "question": "What is the predominant religion where the leader is Ovadia Yosef?",
+      "answers": [
+        "Judaism"
+      ],
+      "compressed_context": "Ranked Entities:\n1. Ovadia Yosef (hop=0, score=0.2145)\n2. Jerusalem (hop=1, score=0.0920)\n3. Israel (hop=1, score=0.0453)\n4. Margalit Fattal (hop=2, score=0.0326)\n5. Person (hop=2, score=0.0288)\n6. Avraham Yosef (hop=1, score=0.0222)\n7. David Yosef (hop=1, score=0.0211)\n8. Moshe Yosef (hop=1, score=0.0203)\n\nDirected Reasoning Paths:\n[Hop 0] (Ovadia Yosef --[people.deceased person.place of death]--> Jerusalem)\n[Hop 0] (Ovadia Yosef --[people.person.nationality]--> Israel)\n[Hop 0] (Ovadia Yosef --[people.person.children]--> Avraham Yosef)\n[Hop 0] (Ovadia Yosef --[people.person.children]--> David Yosef)\n[Hop 0] (Ovadia Yosef --[people.person.children]--> Moshe Yosef)\n[Hop 0] (Ovadia Yosef --[people.person.ethnicity]--> Israelis)\n[Hop 0] (Ovadia Yosef --[people.person.children]--> Ya'akov Yosef)\n[Hop 0] (Ovadia Yosef --[people.person.children]--> Yitzhak Yosef)\n[Hop 1] (Avraham Yosef --[people.person.parents]--> Ovadia Yosef)\n[Hop 1] (Moshe Yosef --[people.person.parents]--> Ovadia Yosef)\n[Hop 1] (David Yosef --[people.person.parents]--> Ovadia Yosef)\n[Hop 1] (Israelis --[people.ethnicity.people]--> Ovadia Yosef)\n[Hop 1] (Yitzhak Yosef --[people.person.parents]--> Ovadia Yosef)\n[Hop 1] (Ya'akov Yosef --[people.person.parents]--> Ovadia Yosef)\n[Hop 1] (Jerusalem --[book.book subject.works]--> Jerusalem)\n[Hop 1] (Jerusalem --[book.written work.subjects]--> Jerusalem)\n[Hop 1] (Israel --[location.country.capital]--> Jerusalem)\n[Hop 1] (Israel --[location.location.contains major portion of]--> Jerusalem)\n[Hop 1] (Israel --[base.locations.countries.cities within]--> Jerusalem)\n[Hop 1] (Jerusalem --[location.location.primarily containedby]--> Israel)\n[Hop 1] (Jerusalem --[location.administrative division.country]--> Israel)\n[Hop 1] (Israel --[location.country.administrative divisions]--> Jerusalem)\n[Hop 1] (Jerusalem --[base.locations.cities and towns.country]--> Israel)\n[Hop 1] (Israel --[base.schemastaging.disputed location claimant.disputed territories]--> Jerusalem)"
+    },
+    {
+      "question": "What country bordering France contains an airport that serves Nijmegen?",
+      "answers": [
+        "Germany"
+      ],
+      "compressed_context": "Ranked Entities:\n1. Country (hop=0, score=0.2263)\n2. Nijmegen (hop=0, score=0.0763)\n3. Netherlands (hop=1, score=0.0756)\n4. France (hop=0, score=0.0698)\n5. Location (hop=1, score=0.0544)\n6. Gelderland (hop=1, score=0.0341)\n7. Kingdom of the Netherlands (hop=1, score=0.0323)\n8. Administrative Divisions (hop=1, score=0.0169)\n\nDirected Reasoning Paths:\n[Hop 0] (Country --[freebase.equivalent topic.equivalent type]--> Country)\n[Hop 0] (Country --[freebase.type profile.equivalent topic]--> Country)\n[Hop 0] (Country --[rdf-schema#range]--> Country)\n[Hop 0] (Country --[type.property.expected type]--> Country)\n[Hop 0] (France --[common.topic.notable types]--> Country)\n[Hop 0] (Country --[type.type.domain]--> Location)\n[Hop 0] (Country --[freebase.type profile.strict included types]--> Location)\n[Hop 0] (Country --[freebase.type hints.included types]--> Location)\n[Hop 0] (Country --[rdf-schema#domain]--> Administrative Division)\n[Hop 0] (Country --[type.property.schema]--> Administrative Division)\n[Hop 0] (Country --[type.property.reverse property]--> Administrative Divisions)\n[Hop 0] (Country --[owl#inverseOf]--> Administrative Divisions)\n[Hop 0] (Country --[type.type.properties]--> Administrative Divisions)\n[Hop 0] (Nijmegen --[location.location.containedby]--> Netherlands)\n[Hop 0] (Nijmegen --[location.administrative division.second level division of]--> Netherlands)\n[Hop 0] (Nijmegen --[location.location.containedby]--> Gelderland)\n[Hop 1] (Netherlands --[common.topic.notable types]--> Country)\n[Hop 1] (Kingdom of the Netherlands --[common.topic.notable types]--> Country)\n[Hop 1] (Administrative Divisions --[type.property.schema]--> Country)\n[Hop 1] (Guadeloupe --[common.topic.notable types]--> Country)\n[Hop 1] (Administrative Divisions --[rdf-schema#domain]--> Country)\n[Hop 1] (Administrative Divisions --[type.property.master property]--> Country)\n[Hop 1] (Location --[freebase.domain profile.featured views]--> Country)\n[Hop 1] (Administrative Division --[type.type.properties]--> Country)"
+    },
+    {
+      "question": "Which nation has the Alta Verapaz Department and is in Central America?",
+      "answers": [
+        "Guatemala"
+      ],
+      "compressed_context": "Ranked Entities:\n1. Central America (hop=0, score=0.2370)\n2. Country (hop=0, score=0.0922)\n3. Guatemala (hop=1, score=0.0456)\n4. Alta Verapaz Department (hop=0, score=0.0358)\n5. Americas (hop=1, score=0.0357)\n6. Guatemalan department (hop=1, score=0.0213)\n7. Location (hop=1, score=0.0200)\n8. France (hop=1, score=0.0162)\n\nDirected Reasoning Paths:\n[Hop 0] (Central America --[location.location.contains]--> Guatemala)\n[Hop 0] (Central America --[location.location.containedby]--> Americas)\n[Hop 0] (Central America --[location.location.contains]--> Belize)\n[Hop 0] (Central America --[location.location.contains]--> Honduras)\n[Hop 0] (Central America --[common.topic.notable types]--> Region)\n[Hop 0] (Central America --[travel.travel destination.tour operators]--> Bunnik Tours)\n[Hop 0] (Country --[freebase.equivalent topic.equivalent type]--> Country)\n[Hop 0] (Country --[freebase.type profile.equivalent topic]--> Country)\n[Hop 0] (Country --[rdf-schema#range]--> Country)\n[Hop 0] (Country --[type.property.expected type]--> Country)\n[Hop 0] (Alta Verapaz Department --[location.administrative division.country]--> Guatemala)\n[Hop 0] (Alta Verapaz Department --[location.location.containedby]--> Guatemala)\n[Hop 0] (Alta Verapaz Department --[base.aareas.schema.administrative area.administrative parent]--> Guatemala)\n[Hop 1] (Guatemala --[location.location.containedby]--> Central America)\n[Hop 1] (Americas --[location.location.contains]--> Central America)\n[Hop 1] (Belize --[location.location.containedby]--> Central America)\n[Hop 1] (Honduras --[location.location.containedby]--> Central America)\n[Hop 1] (Bunnik Tours --[travel.tour operator.travel destinations]--> Central America)\n[Hop 1] (Guatemala --[common.topic.notable types]--> Country)\n[Hop 1] (Belize --[common.topic.notable types]--> Country)\n[Hop 1] (Honduras --[common.topic.notable types]--> Country)\n[Hop 1] (Guatemala --[location.country.administrative divisions]--> Alta Verapaz Department)\n[Hop 1] (Guatemala --[base.aareas.schema.administrative area.administrative children]--> Alta Verapaz Department)\n[Hop 1] (Americas --[location.location.contains]--> Guatemala)"
+    },
+    {
+      "question": "What educational institution has a football sports team named Northern Colorado Bears is in Greeley, Colorado?",
+      "answers": [
+        "University of Northern Colorado"
+      ],
+      "compressed_context": "Ranked Entities:\n1. Greeley (hop=0, score=0.1866)\n2. College/University (hop=0, score=0.1652)\n3. University of Northern Colorado (hop=1, score=0.1236)\n4. Northern Colorado Bears football (hop=0, score=0.0817)\n5. Academy of Natural Therapy (hop=1, score=0.0572)\n6. Aims Community College (hop=1, score=0.0572)\n7. Education (hop=1, score=0.0235)\n8. School (hop=1, score=0.0171)\n\nDirected Reasoning Paths:\n[Hop 0] (Greeley --[location.hud county place.place]--> Greeley)\n[Hop 0] (Greeley --[location.location.contains]--> University of Northern Colorado)\n[Hop 0] (Greeley --[location.location.contains]--> Aims Community College)\n[Hop 0] (Greeley --[location.location.contains]--> Academy of Natural Therapy)\n[Hop 0] (Northern Colorado Bears football --[sports.school sports team.school]--> University of Northern Colorado)\n[Hop 0] (College/University --[type.type.domain]--> Education)\n[Hop 0] (College/University --[type.type.expected by]--> School)\n[Hop 0] (College/University --[freebase.type hints.included types]--> Educational Institution)\n[Hop 0] (College/University --[type.type.expected by]--> University)\n[Hop 1] (University of Northern Colorado --[location.location.containedby]--> Greeley)\n[Hop 1] (University of Northern Colorado --[common.topic.notable types]--> College/University)\n[Hop 1] (University of Northern Colorado --[education.educational institution campus.educational institution]--> University of Northern Colorado)\n[Hop 1] (University of Northern Colorado --[education.educational institution.campuses]--> University of Northern Colorado)\n[Hop 1] (Aims Community College --[location.location.containedby]--> Greeley)\n[Hop 1] (Academy of Natural Therapy --[location.location.containedby]--> Greeley)\n[Hop 1] (University of Northern Colorado --[education.educational institution.sports teams]--> Northern Colorado Bears football)\n[Hop 1] (Academy of Natural Therapy --[common.topic.notable types]--> College/University)\n[Hop 1] (Aims Community College --[common.topic.notable types]--> College/University)\n[Hop 1] (Education --[freebase.domain profile.featured views]--> College/University)\n[Hop 1] (Education --[type.domain.types]--> College/University)\n[Hop 1] (New York University --[common.topic.notable types]--> College/University)\n[Hop 1] (School --[type.property.expected type]--> College/University)\n[Hop 1] (University --[freebase.equivalent topic.equivalent type]--> College/University)\n[Hop 1] (School --[rdf-schema#range]--> College/University)"
+    }
+  ]
+}

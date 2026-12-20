@@ -1,0 +1,2193 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "backend": "vllm",
+  "primary_ref": "DCQW-Prized-PCST",
+  "datasets": {
+    "cwq": {
+      "ref_arm": "DCQW-Prized-PCST",
+      "holm_family": [
+        "Closed-Book",
+        "DCQW-Resolvent-GPU",
+        "CTRW-Prized-PCST",
+        "PPR-Bidir-Prized-PCST",
+        "PCST-Cosine-TieBreak",
+        "Query-Cond-PPR-Bidir-Tuned",
+        "Query-Cond-CTRW-Tuned",
+        "PCST-Proxy",
+        "PCST-Fast-Exact",
+        "Plain-Cosine"
+      ],
+      "summary": {
+        "Closed-Book": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.2225823878984333,
+          "hit1": 0.23176661264181522,
+          "token_f1": 0.32339134243510254,
+          "avg_tokens": 0.0,
+          "all_query_strict_em_with_fallback": 0.19966015293118097,
+          "all_query_hit1_with_fallback": 0.20730671197960918,
+          "all_query_f1_with_fallback": 0.2921209853771208,
+          "error_taxonomy": {
+            "E1_missing_seeds": 0,
+            "E2_subgraph_miss": 1680
+          }
+        },
+        "DCQW-Resolvent-GPU": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.38303619665045924,
+          "hit1": 0.3878984332793085,
+          "token_f1": 0.4484754464399807,
+          "avg_tokens": 416.3625067531064,
+          "hit1_per_1k_tokens": 0.9316363192839637,
+          "all_query_strict_em_with_fallback": 0.28377230246389124,
+          "all_query_hit1_with_fallback": 0.28915321438685926,
+          "all_query_f1_with_fallback": 0.35769183683932115,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 753,
+            "E4_reader_failure": 380,
+            "total_errors_hit1": 2510
+          }
+        },
+        "DCQW-Prized-PCST": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.4213938411669368,
+          "hit1": 0.42787682333873583,
+          "token_f1": 0.480134833052175,
+          "avg_tokens": 422.53646677471636,
+          "hit1_per_1k_tokens": 1.0126388063136496,
+          "all_query_strict_em_with_fallback": 0.3038799207023506,
+          "all_query_hit1_with_fallback": 0.31011045029736617,
+          "all_query_f1_with_fallback": 0.37428813381444764,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 707,
+            "E4_reader_failure": 352,
+            "total_errors_hit1": 2436
+          }
+        },
+        "CTRW-Prized-PCST": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.406807131280389,
+          "hit1": 0.4138303619665046,
+          "token_f1": 0.46003438754654313,
+          "avg_tokens": 427.65910318746626,
+          "hit1_per_1k_tokens": 0.9676641018093802,
+          "all_query_strict_em_with_fallback": 0.2962333616539224,
+          "all_query_hit1_with_fallback": 0.3027470971396205,
+          "all_query_f1_with_fallback": 0.3637511967906797,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 785,
+            "E4_reader_failure": 300,
+            "total_errors_hit1": 2462
+          }
+        },
+        "PPR-Bidir-Prized-PCST": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.41545110750945435,
+          "hit1": 0.4219340896812534,
+          "token_f1": 0.4689291505661035,
+          "avg_tokens": 428.6380334954079,
+          "hit1_per_1k_tokens": 0.9843598950856368,
+          "all_query_strict_em_with_fallback": 0.3007646559048428,
+          "all_query_hit1_with_fallback": 0.3069951854998584,
+          "all_query_f1_with_fallback": 0.3684139570141876,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 761,
+            "E4_reader_failure": 309,
+            "total_errors_hit1": 2447
+          }
+        },
+        "PCST-Cosine-TieBreak": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.4127498649378714,
+          "hit1": 0.4203133441383036,
+          "token_f1": 0.46327088482680057,
+          "avg_tokens": 428.12857914640733,
+          "hit1_per_1k_tokens": 0.98174558908521,
+          "all_query_strict_em_with_fallback": 0.2993486264514302,
+          "all_query_hit1_with_fallback": 0.3061455678278108,
+          "all_query_f1_with_fallback": 0.36544781431142637,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 729,
+            "E4_reader_failure": 344,
+            "total_errors_hit1": 2450
+          }
+        },
+        "Query-Cond-PPR-Bidir-Tuned": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.3679092382495948,
+          "hit1": 0.3733117233927607,
+          "token_f1": 0.43663360462526407,
+          "avg_tokens": 416.9032955159373,
+          "hit1_per_1k_tokens": 0.8954396077171086,
+          "all_query_strict_em_with_fallback": 0.2758425375247805,
+          "all_query_hit1_with_fallback": 0.28150665533843106,
+          "all_query_f1_with_fallback": 0.35148417634681467,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 844,
+            "E4_reader_failure": 316,
+            "total_errors_hit1": 2537
+          }
+        },
+        "Query-Cond-CTRW-Tuned": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.3716909778498109,
+          "hit1": 0.3765532144786602,
+          "token_f1": 0.4330768716458487,
+          "avg_tokens": 425.1934089681253,
+          "hit1_per_1k_tokens": 0.8856045426303599,
+          "all_query_strict_em_with_fallback": 0.2778249787595582,
+          "all_query_hit1_with_fallback": 0.2832058906825262,
+          "all_query_f1_with_fallback": 0.3496196867560761,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 845,
+            "E4_reader_failure": 309,
+            "total_errors_hit1": 2531
+          }
+        },
+        "PCST-Proxy": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.41112911939492164,
+          "hit1": 0.41869259859535385,
+          "token_f1": 0.46185723454767214,
+          "avg_tokens": 428.01512695840086,
+          "hit1_per_1k_tokens": 0.9782191614831569,
+          "all_query_strict_em_with_fallback": 0.2984990087793826,
+          "all_query_hit1_with_fallback": 0.3052959501557632,
+          "all_query_f1_with_fallback": 0.3647067588974737,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 732,
+            "E4_reader_failure": 344,
+            "total_errors_hit1": 2453
+          }
+        },
+        "PCST-Fast-Exact": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.3549432739059968,
+          "hit1": 0.36142625607779577,
+          "token_f1": 0.4159245120299559,
+          "avg_tokens": 444.05996758508917,
+          "hit1_per_1k_tokens": 0.8139131704290381,
+          "all_query_strict_em_with_fallback": 0.2690455961483999,
+          "all_query_hit1_with_fallback": 0.2752761257434155,
+          "all_query_f1_with_fallback": 0.34062817793449074,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 910,
+            "E4_reader_failure": 272,
+            "total_errors_hit1": 2559
+          }
+        },
+        "Plain-Cosine": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.4737979470556456,
+          "hit1": 0.48244192328471097,
+          "token_f1": 0.5213571831736514,
+          "avg_tokens": 611.4716369529983,
+          "hit1_per_1k_tokens": 0.7889849571580285,
+          "all_query_strict_em_with_fallback": 0.33135089209855567,
+          "all_query_hit1_with_fallback": 0.33871424525630134,
+          "all_query_f1_with_fallback": 0.3958974711338622,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 532,
+            "E4_reader_failure": 426,
+            "total_errors_hit1": 2335
+          }
+        },
+        "Oracle-Path": {
+          "in_subg_count": 1851,
+          "total_count": 3531,
+          "strict_em": 0.8746623446785521,
+          "hit1": 0.8757428417071853,
+          "token_f1": 0.886111169579565,
+          "avg_tokens": 432.2215018908698,
+          "hit1_per_1k_tokens": 2.0261436274595583,
+          "all_query_strict_em_with_fallback": 0.5414896629849901,
+          "all_query_hit1_with_fallback": 0.5448881336731805,
+          "all_query_f1_with_fallback": 0.5871066551716266,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 1377,
+            "E3_context_cutoff": 0,
+            "E4_reader_failure": 230,
+            "total_errors_hit1": 1607
+          }
+        }
+      },
+      "significance_hit1": {
+        "Closed-Book": {
+          "delta_hit1": 0.19611021069692058,
+          "ci95": [
+            0.17125877903835765,
+            0.22043490005402477
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "DCQW-Resolvent-GPU": {
+          "delta_hit1": 0.039978390059427334,
+          "ci95": [
+            0.019989195029713667,
+            0.05942733657482442
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "Query-Cond-PPR-Bidir-Tuned": {
+          "delta_hit1": 0.05456509994597515,
+          "ci95": [
+            0.03349540788762831,
+            0.07401404646137223
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "Query-Cond-CTRW-Tuned": {
+          "delta_hit1": 0.051323608860075635,
+          "ci95": [
+            0.03186115613182064,
+            0.07077255537547272
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "PCST-Fast-Exact": {
+          "delta_hit1": 0.06645056726094004,
+          "ci95": [
+            0.045921123716909776,
+            0.08645326850351154
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "Plain-Cosine": {
+          "delta_hit1": -0.05456509994597515,
+          "ci95": [
+            -0.07671528903295516,
+            -0.03349540788762831
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "CTRW-Prized-PCST": {
+          "delta_hit1": 0.014046461372231226,
+          "ci95": [
+            -0.0032549972987574276,
+            0.030253916801728797
+          ],
+          "p": 0.119,
+          "p_holm": 0.476
+        },
+        "PCST-Proxy": {
+          "delta_hit1": 0.009184224743381956,
+          "ci95": [
+            -0.010264721772015126,
+            0.02971366828741221
+          ],
+          "p": 0.4245,
+          "p_holm": 1.0
+        },
+        "PCST-Cosine-TieBreak": {
+          "delta_hit1": 0.007563479200432199,
+          "ci95": [
+            -0.011885467314964884,
+            0.02863317125877904
+          ],
+          "p": 0.502,
+          "p_holm": 1.0
+        },
+        "PPR-Bidir-Prized-PCST": {
+          "delta_hit1": 0.005942733657482442,
+          "ci95": [
+            -0.011885467314964884,
+            0.023230686115613183
+          ],
+          "p": 0.536,
+          "p_holm": 1.0
+        }
+      },
+      "significance_strict_em": {
+        "Closed-Book": {
+          "delta_strict_em": 0.19881145326850352,
+          "ci95": [
+            0.17504051863857376,
+            0.2225823878984333
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "DCQW-Resolvent-GPU": {
+          "delta_strict_em": 0.03835764451647758,
+          "ci95": [
+            0.018368449486763912,
+            0.05780659103187466
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "Query-Cond-PPR-Bidir-Tuned": {
+          "delta_strict_em": 0.05348460291734198,
+          "ci95": [
+            0.032955159373311727,
+            0.07239330091842247
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "Query-Cond-CTRW-Tuned": {
+          "delta_strict_em": 0.04970286331712588,
+          "ci95": [
+            0.02971366828741221,
+            0.06808481901674762
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "PCST-Fast-Exact": {
+          "delta_strict_em": 0.06645056726094004,
+          "ci95": [
+            0.04644786601836845,
+            0.08752025931928688
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "Plain-Cosine": {
+          "delta_strict_em": -0.05240410588870881,
+          "ci95": [
+            -0.0750945434900054,
+            -0.031861156131820716
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "CTRW-Prized-PCST": {
+          "delta_strict_em": 0.014586709886547812,
+          "ci95": [
+            -0.002701242571582928,
+            0.03079416531604538
+          ],
+          "p": 0.1005,
+          "p_holm": 0.402
+        },
+        "PCST-Proxy": {
+          "delta_strict_em": 0.010264721772015126,
+          "ci95": [
+            -0.009184224743381956,
+            0.03026742301458664
+          ],
+          "p": 0.364,
+          "p_holm": 1.0
+        },
+        "PCST-Cosine-TieBreak": {
+          "delta_strict_em": 0.00864397622906537,
+          "ci95": [
+            -0.010804970286331712,
+            0.029186925985953467
+          ],
+          "p": 0.4395,
+          "p_holm": 1.0
+        },
+        "PPR-Bidir-Prized-PCST": {
+          "delta_strict_em": 0.005942733657482442,
+          "ci95": [
+            -0.011885467314964884,
+            0.023230686115613183
+          ],
+          "p": 0.5215,
+          "p_holm": 1.0
+        }
+      },
+      "significance_vs_dcqw_resolvent": {
+        "hit1": {
+          "Closed-Book": {
+            "delta_hit1": 0.15613182063749326,
+            "ci95": [
+              0.12965964343598055,
+              0.1809832522960562
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "DCQW-Prized-PCST": {
+            "delta_hit1": -0.039978390059427334,
+            "ci95": [
+              -0.05942733657482442,
+              -0.019989195029713667
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "Plain-Cosine": {
+            "delta_hit1": -0.09454349000540249,
+            "ci95": [
+              -0.11832793084819015,
+              -0.0713128038897893
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "PPR-Bidir-Prized-PCST": {
+            "delta_hit1": -0.03403565640194489,
+            "ci95": [
+              -0.05727984873041599,
+              -0.010804970286331712
+            ],
+            "p": 0.007,
+            "p_holm": 0.049
+          },
+          "PCST-Cosine-TieBreak": {
+            "delta_hit1": -0.03241491085899514,
+            "ci95": [
+              -0.05672609400324149,
+              -0.00864397622906537
+            ],
+            "p": 0.01,
+            "p_holm": 0.06
+          },
+          "PCST-Proxy": {
+            "delta_hit1": -0.03079416531604538,
+            "ci95": [
+              -0.055105348460291734,
+              -0.006482982171799027
+            ],
+            "p": 0.015,
+            "p_holm": 0.075
+          },
+          "CTRW-Prized-PCST": {
+            "delta_hit1": -0.02593192868719611,
+            "ci95": [
+              -0.04916261480280929,
+              -0.0032414910858995136
+            ],
+            "p": 0.03,
+            "p_holm": 0.12
+          },
+          "PCST-Fast-Exact": {
+            "delta_hit1": 0.026472177201512695,
+            "ci95": [
+              0.0016207455429497568,
+              0.051323608860075635
+            ],
+            "p": 0.041,
+            "p_holm": 0.123
+          },
+          "Query-Cond-PPR-Bidir-Tuned": {
+            "delta_hit1": 0.014586709886547812,
+            "ci95": [
+              -0.004321988114532685,
+              0.03403565640194489
+            ],
+            "p": 0.1485,
+            "p_holm": 0.297
+          },
+          "Query-Cond-CTRW-Tuned": {
+            "delta_hit1": 0.011345218800648298,
+            "ci95": [
+              -0.009184224743381956,
+              0.03079416531604538
+            ],
+            "p": 0.282,
+            "p_holm": 0.297
+          }
+        },
+        "strict_em": {
+          "Closed-Book": {
+            "delta_strict_em": 0.16045380875202594,
+            "ci95": [
+              0.13398163155051324,
+              0.18531874662344672
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "DCQW-Prized-PCST": {
+            "delta_strict_em": -0.03835764451647758,
+            "ci95": [
+              -0.05780659103187466,
+              -0.018368449486763912
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "Plain-Cosine": {
+            "delta_strict_em": -0.09076175040518639,
+            "ci95": [
+              -0.11507293354943274,
+              -0.06805780659103194
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "PPR-Bidir-Prized-PCST": {
+            "delta_strict_em": -0.03241491085899514,
+            "ci95": [
+              -0.05564559697460832,
+              -0.00864397622906537
+            ],
+            "p": 0.0065,
+            "p_holm": 0.0455
+          },
+          "PCST-Cosine-TieBreak": {
+            "delta_strict_em": -0.02971366828741221,
+            "ci95": [
+              -0.05403835764451648,
+              -0.005402485143165856
+            ],
+            "p": 0.019,
+            "p_holm": 0.11399999999999999
+          },
+          "PCST-Proxy": {
+            "delta_strict_em": -0.028092922744462453,
+            "ci95": [
+              -0.05240410588870881,
+              -0.0032414910858995136
+            ],
+            "p": 0.0255,
+            "p_holm": 0.1275
+          },
+          "PCST-Fast-Exact": {
+            "delta_strict_em": 0.028092922744462453,
+            "ci95": [
+              0.0032414910858995136,
+              0.05294435440302539
+            ],
+            "p": 0.029,
+            "p_holm": 0.1275
+          },
+          "CTRW-Prized-PCST": {
+            "delta_strict_em": -0.02377093462992977,
+            "ci95": [
+              -0.04754186925985954,
+              -0.0010804970286331713
+            ],
+            "p": 0.046,
+            "p_holm": 0.138
+          },
+          "Query-Cond-PPR-Bidir-Tuned": {
+            "delta_strict_em": 0.015126958400864398,
+            "ci95": [
+              -0.0037817396002160996,
+              0.03403565640194489
+            ],
+            "p": 0.13,
+            "p_holm": 0.26
+          },
+          "Query-Cond-CTRW-Tuned": {
+            "delta_strict_em": 0.011345218800648298,
+            "ci95": [
+              -0.008657482441923284,
+              0.03079416531604538
+            ],
+            "p": 0.281,
+            "p_holm": 0.281
+          }
+        }
+      },
+      "case_studies": {
+        "largest_gain_vs_ppr": [
+          {
+            "query_idx": 1804,
+            "question": "What movie features music by Gabriel Yared and was directed by Angelina Jolie?",
+            "answers": [
+              "In the Land of Blood and Honey"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "In the Valley of Elah",
+              "Plain-Cosine": "Shanghai",
+              "DCQW-Resolvent-GPU": "In the Land of Blood and Honey",
+              "DCQW-Prized-PCST": "In the Land of Blood and Honey",
+              "CTRW-Prized-PCST": "Un.scalablytyped",
+              "PCST-Cosine-TieBreak": "City of Angels",
+              "Query-Cond-PPR-Bidir-Tuned": "Cold Mountain",
+              "Oracle-Path": "In the Land of Blood and Honey"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 1.0,
+              "DCQW-Prized-PCST": 1.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Gabriel Yared (hop=0, score=0.0183)",
+              "2. Angelina Jolie (hop=0, score=0.0145)",
+              "3. In the Land of Blood and Honey (hop=1, score=0.0099)",
+              "4. City of Angels (hop=1, score=0.0099)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Angelina Jolie (hop=0, score=0.2616)",
+              "2. Gabriel Yared (hop=0, score=0.2463)",
+              "3. France (hop=1, score=0.0129)",
+              "4. United States of America (hop=1, score=0.0103)"
+            ]
+          },
+          {
+            "query_idx": 346,
+            "question": "What film directed by Angelina Jolie was written by Joel Coen?",
+            "answers": [
+              "Unbroken"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "In the Bedroom",
+              "Plain-Cosine": "None",
+              "DCQW-Resolvent-GPU": "Notes from My Travels",
+              "DCQW-Prized-PCST": "Unbroken",
+              "CTRW-Prized-PCST": "None",
+              "PCST-Cosine-TieBreak": "None",
+              "Query-Cond-PPR-Bidir-Tuned": "None",
+              "Oracle-Path": "Unbroken"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 1.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Joel Coen (hop=0, score=0.0204)",
+              "2. Angelina Jolie (hop=0, score=0.0170)",
+              "3. Unbroken (hop=1, score=0.0114)",
+              "4. Fargo (hop=1, score=0.0111)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Angelina Jolie (hop=0, score=0.2664)",
+              "2. Joel Coen (hop=0, score=0.2471)",
+              "3. Fargo (hop=1, score=0.0111)",
+              "4. United States of America (hop=1, score=0.0108)"
+            ]
+          },
+          {
+            "query_idx": 484,
+            "question": "What movie directed by Angelina Jolie that was released after 12-22-2011?",
+            "answers": [
+              "Unbroken"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "Inevitableilight",
+              "Plain-Cosine": "Unbroken",
+              "DCQW-Resolvent-GPU": "In the Land of Blood and Honey",
+              "DCQW-Prized-PCST": "Unbroken",
+              "CTRW-Prized-PCST": "Unanswerable",
+              "PCST-Cosine-TieBreak": "Unbroken",
+              "Query-Cond-PPR-Bidir-Tuned": "Unbreakable",
+              "Oracle-Path": "Unbroken"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 1.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Angelina Jolie (hop=0, score=0.0481)",
+              "2. Unbroken (hop=1, score=0.0257)",
+              "3. Films directed (hop=1, score=0.0254)",
+              "4. Films Produced (hop=1, score=0.0254)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Angelina Jolie (hop=0, score=0.5550)",
+              "2. United States of America (hop=1, score=0.0072)",
+              "3. Actor (hop=1, score=0.0055)",
+              "4. Maddox Chivan Jolie-Pitt (hop=1, score=0.0054)"
+            ]
+          }
+        ],
+        "largest_loss_vs_pcst": [
+          {
+            "query_idx": 50,
+            "question": "What team did Payton Manning's father play for that has a mascot named Viktor the Viking?",
+            "answers": [
+              "Minnesota Vikings"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "Denver Broncos",
+              "Plain-Cosine": "Minnesota Vikings",
+              "DCQW-Resolvent-GPU": "Minnesota Vikings",
+              "DCQW-Prized-PCST": "No answer entity found",
+              "CTRW-Prized-PCST": "No answer entity found",
+              "PCST-Cosine-TieBreak": "Minnesota Vikings",
+              "Query-Cond-PPR-Bidir-Tuned": "Minnesota Vikings",
+              "Oracle-Path": "Minnesota Vikings"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 1.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 1.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Peyton Manning (hop=0, score=0.0432)",
+              "2. Male (hop=0, score=0.0296)",
+              "3. Archie Manning (hop=1, score=0.0231)",
+              "4. American football player (hop=1, score=0.0230)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Peyton Manning (hop=0, score=0.2046)",
+              "2. Male (hop=0, score=0.1782)",
+              "3. Viktor the Viking (hop=0, score=0.1722)",
+              "4. Mascot (hop=1, score=0.0267)"
+            ]
+          },
+          {
+            "query_idx": 1576,
+            "question": "What contributor to the story of the movie \"The House of Mirth\" inspired F. Scott Fitzgerald?",
+            "answers": [
+              "Edith Wharton"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "Edith Wharton",
+              "Plain-Cosine": "Edith Wharton",
+              "DCQW-Resolvent-GPU": "Edith Wharton",
+              "DCQW-Prized-PCST": "F. Scott Fitzgerald",
+              "CTRW-Prized-PCST": "F. Scott Fitzgerald",
+              "PCST-Cosine-TieBreak": "Edith Wharton",
+              "Query-Cond-PPR-Bidir-Tuned": "Edith Wharton",
+              "Oracle-Path": "Edith Wharton"
+            },
+            "hits": {
+              "Closed-Book": 1.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 1.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 1.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. The House of Mirth (hop=0, score=0.0182)",
+              "2. F. Scott Fitzgerald (hop=0, score=0.0137)",
+              "3. The Great Gatsby (hop=1, score=0.0096)",
+              "4. The House Of Mirth (hop=1, score=0.0096)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. The House of Mirth (hop=0, score=0.2690)",
+              "2. F. Scott Fitzgerald (hop=0, score=0.2442)",
+              "3. United States of America (hop=1, score=0.0090)",
+              "4. The Great Gatsby (hop=1, score=0.0085)"
+            ]
+          },
+          {
+            "query_idx": 1180,
+            "question": "Which country has Guy Verhostadt as their governmental office holder and shares a border with France?",
+            "answers": [
+              "Belgium"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "Belgium",
+              "Plain-Cosine": "Wallis and Futuna",
+              "DCQW-Resolvent-GPU": "France",
+              "DCQW-Prized-PCST": "France",
+              "CTRW-Prized-PCST": "Belgium",
+              "PCST-Cosine-TieBreak": "Belgium",
+              "Query-Cond-PPR-Bidir-Tuned": "Belgium",
+              "Oracle-Path": "Belgium"
+            },
+            "hits": {
+              "Closed-Book": 1.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 1.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Guy Verhofstadt (hop=0, score=0.0134)",
+              "2. Country (hop=0, score=0.0112)",
+              "3. France (hop=0, score=0.0087)",
+              "4. Wallis and Futuna (hop=1, score=0.0076)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Country (hop=0, score=0.2426)",
+              "2. Guy Verhofstadt (hop=0, score=0.1681)",
+              "3. France (hop=0, score=0.1378)",
+              "4. Capital (hop=1, score=0.0199)"
+            ]
+          }
+        ],
+        "fixed_seed_multihop_sample": [
+          {
+            "query_idx": 1436,
+            "question": "the courts Supreme Court of Peru has what kind of government?",
+            "answers": [
+              "Presidential system",
+              "Unitary state",
+              "Republic",
+              "Constitutional republic"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Republic",
+              "Plain-Cosine": "Peru",
+              "DCQW-Resolvent-GPU": "Peru",
+              "DCQW-Prized-PCST": "Constitutional republic",
+              "CTRW-Prized-PCST": "Constitutional republic",
+              "PCST-Cosine-TieBreak": "Constitutional republic",
+              "Query-Cond-PPR-Bidir-Tuned": "Sovereign state",
+              "Oracle-Path": "Republic"
+            },
+            "hits": {
+              "Closed-Book": 1.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 1.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Supreme Court of Peru (hop=0, score=0.0269)",
+              "2. Court (hop=1, score=0.0201)",
+              "3. Palaciojusticiaperu (hop=1, score=0.0180)",
+              "4. Peru (hop=1, score=0.0163)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Supreme Court of Peru (hop=0, score=0.4729)",
+              "2. Peru (hop=1, score=0.1116)",
+              "3. Court (hop=1, score=0.0573)",
+              "4. Palaciojusticiaperu (hop=1, score=0.0425)"
+            ]
+          },
+          {
+            "query_idx": 733,
+            "question": "What's the name of the author, who published the Poor Richard's Almanac of 1735, wife?",
+            "answers": [
+              "Deborah Read"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Elizabeth Vaughan",
+              "Plain-Cosine": "No wife mentioned for Benjamin Franklin in the given triples.",
+              "DCQW-Resolvent-GPU": "m.0j4kb46",
+              "DCQW-Prized-PCST": "Benjamin Franklin",
+              "CTRW-Prized-PCST": "Benjamin Franklin",
+              "PCST-Cosine-TieBreak": "No records found in the provided paths.",
+              "Query-Cond-PPR-Bidir-Tuned": "Deborah Read",
+              "Oracle-Path": "Deborah Read"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 1.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Common-law marriage (hop=0, score=0.0185)",
+              "2. Poor Richard's Almanac of 1735 (hop=0, score=0.0156)",
+              "3. g.125fxfwrf (hop=1, score=0.0112)",
+              "4. Benjamin Franklin (hop=1, score=0.0110)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Common-law marriage (hop=0, score=0.2342)",
+              "2. Poor Richard's Almanac of 1735 (hop=0, score=0.2099)",
+              "3. Benjamin Franklin (hop=1, score=0.0698)",
+              "4. Book Edition (hop=1, score=0.0457)"
+            ]
+          },
+          {
+            "query_idx": 1187,
+            "question": "What is the name of the daughter of the recording artist for D\u00c3\u00a9j\u00c3\u00a0 vu (no rap version)?",
+            "answers": [
+              "Blue Ivy"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Naya Rivera",
+              "Plain-Cosine": "Beyonc\u00e9 Knowles",
+              "DCQW-Resolvent-GPU": "Beyonc\u00e9 Knowles",
+              "DCQW-Prized-PCST": "Beyonc\u00e9 Knowles",
+              "CTRW-Prized-PCST": "Beyonc\u00e9 Knowles",
+              "PCST-Cosine-TieBreak": "Beyonc\u00e9 Knowles",
+              "Query-Cond-PPR-Bidir-Tuned": "Beyonc\u00e9 Knowles",
+              "Oracle-Path": "Blue Ivy"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. D\u00e9j\u00e0 vu (no rap version) (hop=0, score=0.0134)",
+              "2. Celebrity (hop=2, score=0.0104)",
+              "3. Beyonc\u00e9 Knowles (hop=1, score=0.0103)",
+              "4. Musical Recording (hop=1, score=0.0085)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. D\u00e9j\u00e0 vu (no rap version) (hop=0, score=0.4542)",
+              "2. Beyonc\u00e9 Knowles (hop=1, score=0.1160)",
+              "3. Musical Recording (hop=1, score=0.0565)",
+              "4. Rodney Jerkins (hop=1, score=0.0514)"
+            ]
+          },
+          {
+            "query_idx": 131,
+            "question": "The country that contains Basel-Stadt uses what type of money?",
+            "answers": [
+              "Swiss franc"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Swiss Franc",
+              "Plain-Cosine": "Swiss franc",
+              "DCQW-Resolvent-GPU": "Switzerland",
+              "DCQW-Prized-PCST": "Switzerland",
+              "CTRW-Prized-PCST": "Switzerland",
+              "PCST-Cosine-TieBreak": "Swiss Franc",
+              "Query-Cond-PPR-Bidir-Tuned": "Switzerland",
+              "Oracle-Path": "Swiss franc"
+            },
+            "hits": {
+              "Closed-Book": 1.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Basel-Stadt (hop=0, score=0.0152)",
+              "2. Switzerland (hop=1, score=0.0112)",
+              "3. Basel (hop=1, score=0.0095)",
+              "4. Basel / Baudepartement (hop=1, score=0.0088)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Basel-Stadt (hop=0, score=0.4513)",
+              "2. Switzerland (hop=1, score=0.0638)",
+              "3. Basel (hop=1, score=0.0326)",
+              "4. Administrative Division (hop=1, score=0.0193)"
+            ]
+          },
+          {
+            "query_idx": 720,
+            "question": "Where did the person that stated, \"College isn't the place to go for ideas.\", die at?",
+            "answers": [
+              "Easton"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Los Angeles",
+              "Plain-Cosine": "Dakota",
+              "DCQW-Resolvent-GPU": "Helen Keller",
+              "DCQW-Prized-PCST": "Helen Keller",
+              "CTRW-Prized-PCST": "Helen Keller",
+              "PCST-Cosine-TieBreak": "Oxford",
+              "Query-Cond-PPR-Bidir-Tuned": "Alexandria",
+              "Oracle-Path": "Easton"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. College isn't the place to go for ideas. (hop=0, score=0.0161)",
+              "2. g.1257t45s9 (hop=1, score=0.0109)",
+              "3. Colleges and Universities (hop=1, score=0.0098)",
+              "4. Helen Keller (hop=1, score=0.0088)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. College isn't the place to go for ideas. (hop=0, score=0.4104)",
+              "2. Quotation (hop=1, score=0.0880)",
+              "3. Helen Keller (hop=1, score=0.0877)",
+              "4. Colleges and Universities (hop=1, score=0.0855)"
+            ]
+          }
+        ]
+      }
+    },
+    "webqsp": {
+      "ref_arm": "DCQW-Prized-PCST",
+      "holm_family": [
+        "Closed-Book",
+        "DCQW-Resolvent-GPU",
+        "CTRW-Prized-PCST",
+        "PPR-Bidir-Prized-PCST",
+        "PCST-Cosine-TieBreak",
+        "Query-Cond-PPR-Bidir-Tuned",
+        "Query-Cond-CTRW-Tuned",
+        "PCST-Proxy",
+        "PCST-Fast-Exact",
+        "Plain-Cosine"
+      ],
+      "summary": {
+        "Closed-Book": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.3265494912118409,
+          "hit1": 0.3792784458834413,
+          "token_f1": 0.4834195663520362,
+          "avg_tokens": 0.0,
+          "all_query_strict_em_with_fallback": 0.3181818181818182,
+          "all_query_hit1_with_fallback": 0.36486486486486486,
+          "all_query_f1_with_fallback": 0.46140930800021707,
+          "error_taxonomy": {
+            "E1_missing_seeds": 0,
+            "E2_subgraph_miss": 547
+          }
+        },
+        "DCQW-Resolvent-GPU": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.4884366327474561,
+          "hit1": 0.5004625346901017,
+          "token_f1": 0.5496748813534802,
+          "avg_tokens": 432.4995374653099,
+          "hit1_per_1k_tokens": 1.157140046028935,
+          "all_query_strict_em_with_fallback": 0.42567567567567566,
+          "all_query_hit1_with_fallback": 0.4453316953316953,
+          "all_query_f1_with_fallback": 0.5054031627401193,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 404,
+            "E4_reader_failure": 136,
+            "total_errors_hit1": 903
+          }
+        },
+        "DCQW-Prized-PCST": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.5531914893617021,
+          "hit1": 0.5716928769657724,
+          "token_f1": 0.5920882881485809,
+          "avg_tokens": 455.45235892691954,
+          "hit1_per_1k_tokens": 1.2552199275303446,
+          "all_query_strict_em_with_fallback": 0.46867321867321865,
+          "all_query_hit1_with_fallback": 0.4926289926289926,
+          "all_query_f1_with_fallback": 0.5335658732717556,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 328,
+            "E4_reader_failure": 135,
+            "total_errors_hit1": 826
+          }
+        },
+        "CTRW-Prized-PCST": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.5587419056429233,
+          "hit1": 0.5809435707678076,
+          "token_f1": 0.5992430814123691,
+          "avg_tokens": 459.5948196114709,
+          "hit1_per_1k_tokens": 1.2640342013839967,
+          "all_query_strict_em_with_fallback": 0.47235872235872234,
+          "all_query_hit1_with_fallback": 0.4987714987714988,
+          "all_query_f1_with_fallback": 0.5383166911576002,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 317,
+            "E4_reader_failure": 136,
+            "total_errors_hit1": 816
+          }
+        },
+        "PPR-Bidir-Prized-PCST": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.5698427382053654,
+          "hit1": 0.5948196114708603,
+          "token_f1": 0.6089629760721342,
+          "avg_tokens": 453.8510638297872,
+          "hit1_per_1k_tokens": 1.3106053039768615,
+          "all_query_strict_em_with_fallback": 0.4797297297297297,
+          "all_query_hit1_with_fallback": 0.507985257985258,
+          "all_query_f1_with_fallback": 0.5447707489752944,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 303,
+            "E4_reader_failure": 135,
+            "total_errors_hit1": 801
+          }
+        },
+        "PCST-Cosine-TieBreak": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.5966697502312673,
+          "hit1": 0.6151711378353376,
+          "token_f1": 0.6348073988915801,
+          "avg_tokens": 445.51248843663274,
+          "hit1_per_1k_tokens": 1.3808168206329332,
+          "all_query_strict_em_with_fallback": 0.4975429975429975,
+          "all_query_hit1_with_fallback": 0.5214987714987716,
+          "all_query_f1_with_fallback": 0.5619315727270273,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 270,
+            "E4_reader_failure": 146,
+            "total_errors_hit1": 779
+          }
+        },
+        "Query-Cond-PPR-Bidir-Tuned": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.5356151711378353,
+          "hit1": 0.5467160037002775,
+          "token_f1": 0.5805267751869339,
+          "avg_tokens": 437.4292321924144,
+          "hit1_per_1k_tokens": 1.2498387475389174,
+          "all_query_strict_em_with_fallback": 0.457002457002457,
+          "all_query_hit1_with_fallback": 0.476044226044226,
+          "all_query_f1_with_fallback": 0.5258889718518905,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 364,
+            "E4_reader_failure": 126,
+            "total_errors_hit1": 853
+          }
+        },
+        "Query-Cond-CTRW-Tuned": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.5374653098982424,
+          "hit1": 0.5568917668825162,
+          "token_f1": 0.5802034048796306,
+          "avg_tokens": 453.33765032377426,
+          "hit1_per_1k_tokens": 1.2284260230421706,
+          "all_query_strict_em_with_fallback": 0.4582309582309582,
+          "all_query_hit1_with_fallback": 0.4828009828009828,
+          "all_query_f1_with_fallback": 0.5256742523787978,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 350,
+            "E4_reader_failure": 129,
+            "total_errors_hit1": 842
+          }
+        },
+        "PCST-Proxy": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.6003700277520814,
+          "hit1": 0.6188714153561518,
+          "token_f1": 0.6374278897174364,
+          "avg_tokens": 445.3977798334875,
+          "hit1_per_1k_tokens": 1.3894802430032713,
+          "all_query_strict_em_with_fallback": 0.5,
+          "all_query_hit1_with_fallback": 0.523955773955774,
+          "all_query_f1_with_fallback": 0.5636715915125006,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 269,
+            "E4_reader_failure": 143,
+            "total_errors_hit1": 775
+          }
+        },
+        "PCST-Fast-Exact": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.5383903792784459,
+          "hit1": 0.5596669750231268,
+          "token_f1": 0.5822355121857217,
+          "avg_tokens": 464.7548566142461,
+          "hit1_per_1k_tokens": 1.20421974522293,
+          "all_query_strict_em_with_fallback": 0.45884520884520885,
+          "all_query_hit1_with_fallback": 0.48464373464373467,
+          "all_query_f1_with_fallback": 0.5270235816158275,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 347,
+            "E4_reader_failure": 129,
+            "total_errors_hit1": 839
+          }
+        },
+        "Plain-Cosine": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.7150786308973173,
+          "hit1": 0.7298797409805735,
+          "token_f1": 0.744804149565067,
+          "avg_tokens": 602.1933395004626,
+          "hit1_per_1k_tokens": 1.2120355591877363,
+          "all_query_strict_em_with_fallback": 0.5761670761670762,
+          "all_query_hit1_with_fallback": 0.5976658476658476,
+          "all_query_f1_with_fallback": 0.6349699556987959,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 135,
+            "E4_reader_failure": 157,
+            "total_errors_hit1": 655
+          }
+        },
+        "Oracle-Path": {
+          "in_subg_count": 1081,
+          "total_count": 1628,
+          "strict_em": 0.9121184088806661,
+          "hit1": 0.9158186864014801,
+          "token_f1": 0.9206094142264355,
+          "avg_tokens": 455.3385753931545,
+          "hit1_per_1k_tokens": 2.0112916758935517,
+          "all_query_strict_em_with_fallback": 0.707002457002457,
+          "all_query_hit1_with_fallback": 0.7211302211302212,
+          "all_query_f1_with_fallback": 0.751705515341879,
+          "error_taxonomy_hit1": {
+            "E1_entity_linking_miss": 0,
+            "E2_subgraph_miss": 363,
+            "E3_context_cutoff": 0,
+            "E4_reader_failure": 91,
+            "total_errors_hit1": 454
+          }
+        }
+      },
+      "significance_hit1": {
+        "Closed-Book": {
+          "delta_hit1": 0.19241443108233117,
+          "ci95": [
+            0.15538852913968548,
+            0.22849213691026826
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "DCQW-Resolvent-GPU": {
+          "delta_hit1": 0.07123034227567067,
+          "ci95": [
+            0.03885291396854764,
+            0.1026827012025902
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "Plain-Cosine": {
+          "delta_hit1": -0.15818686401480112,
+          "ci95": [
+            -0.1887372802960222,
+            -0.1276595744680851
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "PCST-Proxy": {
+          "delta_hit1": -0.04717853839037928,
+          "ci95": [
+            -0.07123034227567067,
+            -0.022178538390379404
+          ],
+          "p": 0.0005,
+          "p_holm": 0.0035
+        },
+        "PCST-Cosine-TieBreak": {
+          "delta_hit1": -0.043478260869565216,
+          "ci95": [
+            -0.06753006475485661,
+            -0.018501387604070305
+          ],
+          "p": 0.001,
+          "p_holm": 0.006
+        },
+        "PPR-Bidir-Prized-PCST": {
+          "delta_hit1": -0.02312673450508788,
+          "ci95": [
+            -0.04165124884366327,
+            -0.004625346901017576
+          ],
+          "p": 0.018,
+          "p_holm": 0.09
+        },
+        "Query-Cond-PPR-Bidir-Tuned": {
+          "delta_hit1": 0.02497687326549491,
+          "ci95": [
+            -0.0037002775208140612,
+            0.0545790934320074
+          ],
+          "p": 0.0995,
+          "p_holm": 0.398
+        },
+        "Query-Cond-CTRW-Tuned": {
+          "delta_hit1": 0.014801110083256245,
+          "ci95": [
+            -0.005550416281221091,
+            0.036077705827937095
+          ],
+          "p": 0.1875,
+          "p_holm": 0.5625
+        },
+        "PCST-Fast-Exact": {
+          "delta_hit1": 0.012025901942645698,
+          "ci95": [
+            -0.009250693802035153,
+            0.032377428307123035
+          ],
+          "p": 0.2635,
+          "p_holm": 0.5625
+        },
+        "CTRW-Prized-PCST": {
+          "delta_hit1": -0.009250693802035153,
+          "ci95": [
+            -0.027752081406105456,
+            0.009250693802035153
+          ],
+          "p": 0.347,
+          "p_holm": 0.5625
+        }
+      },
+      "significance_strict_em": {
+        "Closed-Book": {
+          "delta_strict_em": 0.22664199814986125,
+          "ci95": [
+            0.18961609620721556,
+            0.2636679000925068
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "DCQW-Resolvent-GPU": {
+          "delta_strict_em": 0.06475485661424607,
+          "ci95": [
+            0.032377428307123035,
+            0.0971322849213691
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "Plain-Cosine": {
+          "delta_strict_em": -0.16188714153561518,
+          "ci95": [
+            -0.1933395004625347,
+            -0.13043478260869565
+          ],
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "PCST-Proxy": {
+          "delta_strict_em": -0.04717853839037928,
+          "ci95": [
+            -0.07123034227567067,
+            -0.022201665124884366
+          ],
+          "p": 0.0005,
+          "p_holm": 0.0035
+        },
+        "PCST-Cosine-TieBreak": {
+          "delta_strict_em": -0.043478260869565216,
+          "ci95": [
+            -0.06753006475485661,
+            -0.018501387604070305
+          ],
+          "p": 0.0015,
+          "p_holm": 0.009000000000000001
+        },
+        "PPR-Bidir-Prized-PCST": {
+          "delta_strict_em": -0.016651248843663275,
+          "ci95": [
+            -0.03515263644773358,
+            0.000948196114708477
+          ],
+          "p": 0.087,
+          "p_holm": 0.43499999999999994
+        },
+        "Query-Cond-CTRW-Tuned": {
+          "delta_strict_em": 0.01572617946345976,
+          "ci95": [
+            -0.005550416281221091,
+            0.03700277520814061
+          ],
+          "p": 0.1725,
+          "p_holm": 0.69
+        },
+        "PCST-Fast-Exact": {
+          "delta_strict_em": 0.014801110083256245,
+          "ci95": [
+            -0.0064754856614246065,
+            0.036077705827937095
+          ],
+          "p": 0.1735,
+          "p_holm": 0.69
+        },
+        "Query-Cond-PPR-Bidir-Tuned": {
+          "delta_strict_em": 0.01757631822386679,
+          "ci95": [
+            -0.011100832562442183,
+            0.04810360777058279
+          ],
+          "p": 0.2725,
+          "p_holm": 0.69
+        },
+        "CTRW-Prized-PCST": {
+          "delta_strict_em": -0.005550416281221091,
+          "ci95": [
+            -0.024051803885291396,
+            0.012025901942645698
+          ],
+          "p": 0.5795,
+          "p_holm": 0.69
+        }
+      },
+      "significance_vs_dcqw_resolvent": {
+        "hit1": {
+          "Closed-Book": {
+            "delta_hit1": 0.1211840888066605,
+            "ci95": [
+              0.08508325624421832,
+              0.15818686401480112
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "DCQW-Prized-PCST": {
+            "delta_hit1": -0.07123034227567067,
+            "ci95": [
+              -0.1026827012025902,
+              -0.03885291396854764
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "CTRW-Prized-PCST": {
+            "delta_hit1": -0.08048103607770583,
+            "ci95": [
+              -0.11285846438482887,
+              -0.04717853839037928
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "PPR-Bidir-Prized-PCST": {
+            "delta_hit1": -0.09435707678075855,
+            "ci95": [
+              -0.1267345050878816,
+              -0.06195652173913056
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "PCST-Cosine-TieBreak": {
+            "delta_hit1": -0.1147086031452359,
+            "ci95": [
+              -0.14803422756706752,
+              -0.08140610545790934
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "PCST-Proxy": {
+            "delta_hit1": -0.11840888066604996,
+            "ci95": [
+              -0.15080943570767807,
+              -0.0851063829787234
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "Plain-Cosine": {
+            "delta_hit1": -0.2294172062904718,
+            "ci95": [
+              -0.26364477335800185,
+              -0.19609158186864026
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "Query-Cond-CTRW-Tuned": {
+            "delta_hit1": -0.056429232192414434,
+            "ci95": [
+              -0.086054579093432,
+              -0.024028677150786434
+            ],
+            "p": 0.001,
+            "p_holm": 0.003
+          },
+          "Query-Cond-PPR-Bidir-Tuned": {
+            "delta_hit1": -0.04625346901017576,
+            "ci95": [
+              -0.07587881591119333,
+              -0.017553191489361828
+            ],
+            "p": 0.0015,
+            "p_holm": 0.003
+          },
+          "PCST-Fast-Exact": {
+            "delta_hit1": -0.05920444033302498,
+            "ci95": [
+              -0.09343200740055504,
+              -0.02497687326549491
+            ],
+            "p": 0.003,
+            "p_holm": 0.003
+          }
+        },
+        "strict_em": {
+          "Closed-Book": {
+            "delta_strict_em": 0.16188714153561518,
+            "ci95": [
+              0.12488436632747456,
+              0.19888991674375578
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "DCQW-Prized-PCST": {
+            "delta_strict_em": -0.06475485661424607,
+            "ci95": [
+              -0.0971322849213691,
+              -0.032377428307123035
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "CTRW-Prized-PCST": {
+            "delta_strict_em": -0.07030527289546716,
+            "ci95": [
+              -0.1036077705827937,
+              -0.036077705827937095
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "PPR-Bidir-Prized-PCST": {
+            "delta_strict_em": -0.08140610545790934,
+            "ci95": [
+              -0.1147086031452359,
+              -0.04717853839037928
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "PCST-Cosine-TieBreak": {
+            "delta_strict_em": -0.10823311748381129,
+            "ci95": [
+              -0.14338575393154487,
+              -0.0730804810360777
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "PCST-Proxy": {
+            "delta_strict_em": -0.11193339500462535,
+            "ci95": [
+              -0.1461609620721554,
+              -0.07678075855689177
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "Plain-Cosine": {
+            "delta_strict_em": -0.22664199814986125,
+            "ci95": [
+              -0.26179463459759483,
+              -0.19241443108233117
+            ],
+            "p": 0.0,
+            "p_holm": 0.0
+          },
+          "Query-Cond-PPR-Bidir-Tuned": {
+            "delta_strict_em": -0.04717853839037928,
+            "ci95": [
+              -0.07770582793709528,
+              -0.017553191489361828
+            ],
+            "p": 0.0025,
+            "p_holm": 0.0075
+          },
+          "Query-Cond-CTRW-Tuned": {
+            "delta_strict_em": -0.04902867715078631,
+            "ci95": [
+              -0.08140610545790934,
+              -0.01572617946345976
+            ],
+            "p": 0.0035,
+            "p_holm": 0.0075
+          },
+          "PCST-Fast-Exact": {
+            "delta_strict_em": -0.04995374653098982,
+            "ci95": [
+              -0.08603145235892692,
+              -0.014801110083256245
+            ],
+            "p": 0.0095,
+            "p_holm": 0.0095
+          }
+        }
+      },
+      "case_studies": {
+        "largest_gain_vs_ppr": [
+          {
+            "query_idx": 942,
+            "question": "where was martin luther king jr buried",
+            "answers": [
+              "Martin Luther King, Jr. National Historic Site"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "Atlanta",
+              "Plain-Cosine": "Martin Luther King, Jr. National Historic Site",
+              "DCQW-Resolvent-GPU": "Martin Luther King, Jr. National Historic Site",
+              "DCQW-Prized-PCST": "Martin Luther King, Jr. National Historic Site",
+              "CTRW-Prized-PCST": "Martin Luther King, Jr. National Historic Site",
+              "PCST-Cosine-TieBreak": "Martin Luther King Jr. National Historic Site",
+              "Query-Cond-PPR-Bidir-Tuned": "United States of America",
+              "Oracle-Path": "Martin Luther King, Jr. National Historic Site"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 1.0,
+              "DCQW-Prized-PCST": 1.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Martin Luther King, Jr. (hop=0, score=0.0118)",
+              "2. Martin Luther King, Jr. National Historic Site (hop=1, score=0.0075)",
+              "3. Martin Luther King, Sr. (hop=1, score=0.0075)",
+              "4. Martin Luther King III (hop=1, score=0.0075)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Martin Luther King, Jr. (hop=0, score=0.5283)",
+              "2. United States of America (hop=1, score=0.0086)",
+              "3. The Papers of Martin Luther King, Jr. (hop=1, score=0.0056)",
+              "4. Abraham Lincoln (hop=1, score=0.0056)"
+            ]
+          },
+          {
+            "query_idx": 995,
+            "question": "what airport do you fly into in paris",
+            "answers": [
+              "Paris Orly Airport",
+              "Charles de Gaulle Airport"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "Charles de Gaulle Airport",
+              "Plain-Cosine": "Paris Orly Airport",
+              "DCQW-Resolvent-GPU": "No suitable answer found in the provided knowledge graph paths.",
+              "DCQW-Prized-PCST": "Paris Orly Airport",
+              "CTRW-Prized-PCST": "Paris Orly Airport",
+              "PCST-Cosine-TieBreak": "Paris Orly Airport",
+              "Query-Cond-PPR-Bidir-Tuned": "No suitable answer found in the provided knowledge graph.",
+              "Oracle-Path": "Paris Orly Airport"
+            },
+            "hits": {
+              "Closed-Book": 1.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 1.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Paris (hop=0, score=0.0113)",
+              "2. Paris Orly Airport (hop=1, score=0.0071)",
+              "3. Paris M\u00e9tro (hop=1, score=0.0071)",
+              "4. Hotel in Paris (hop=1, score=0.0071)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Paris (hop=0, score=0.5201)",
+              "2. France (hop=1, score=0.0246)",
+              "3. French (hop=1, score=0.0076)",
+              "4. United States of America (hop=1, score=0.0067)"
+            ]
+          },
+          {
+            "query_idx": 870,
+            "question": "where are ike and tina turner 's children",
+            "answers": [
+              "Ronnie Turner",
+              "Raymond Craig Turner"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "Las Vegas",
+              "Plain-Cosine": "Raymond Craig Turner",
+              "DCQW-Resolvent-GPU": "Zelma Priscilla Currie",
+              "DCQW-Prized-PCST": "Raymond Craig Turner",
+              "CTRW-Prized-PCST": "Raymond Craig Turner",
+              "PCST-Cosine-TieBreak": "Raymond Craig Turner",
+              "Query-Cond-PPR-Bidir-Tuned": "Zelma Priscilla Currie",
+              "Oracle-Path": "Raymond Craig Turner"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 1.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Tina Turner (hop=0, score=0.0107)",
+              "2. Raymond Craig Turner (hop=1, score=0.0067)",
+              "3. http://www.discogs.com/artist/Tina+Turner (hop=1, score=0.0067)",
+              "4. Tina!: 50th Anniversary Tour (hop=1, score=0.0067)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Tina Turner (hop=0, score=0.5295)",
+              "2. Pop music (hop=1, score=0.0099)",
+              "3. Rock music (hop=1, score=0.0087)",
+              "4. Nicole Scherzinger (hop=1, score=0.0069)"
+            ]
+          }
+        ],
+        "largest_loss_vs_pcst": [
+          {
+            "query_idx": 829,
+            "question": "what was obama 's former occupation",
+            "answers": [
+              "Lawyer",
+              "Author",
+              "Writer",
+              "Law professor",
+              "Politician"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "President",
+              "Plain-Cosine": "Writer",
+              "DCQW-Resolvent-GPU": "lawyer",
+              "DCQW-Prized-PCST": "blogger",
+              "CTRW-Prized-PCST": "government.politician.election campaigns",
+              "PCST-Cosine-TieBreak": "Politician",
+              "Query-Cond-PPR-Bidir-Tuned": "Politician",
+              "Oracle-Path": "Author"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 1.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 1.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Barack Obama (hop=0, score=0.0127)",
+              "2. Barack Obama, Sr. (hop=1, score=0.0080)",
+              "3. Family of Barack Obama (hop=1, score=0.0080)",
+              "4. Barack Obama in His Own Words (hop=1, score=0.0080)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Barack Obama (hop=0, score=0.5318)",
+              "2. United States of America (hop=1, score=0.0200)",
+              "3. Joe Biden (hop=1, score=0.0073)",
+              "4. Natasha Obama (hop=1, score=0.0062)"
+            ]
+          },
+          {
+            "query_idx": 218,
+            "question": "what league are the indianapolis colts in",
+            "answers": [
+              "AFC South",
+              "American Football Conference",
+              "National Football League"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "NFL",
+              "Plain-Cosine": "AFC South",
+              "DCQW-Resolvent-GPU": "AFC South",
+              "DCQW-Prized-PCST": "American football",
+              "CTRW-Prized-PCST": "AFC South",
+              "PCST-Cosine-TieBreak": "AFC South",
+              "Query-Cond-PPR-Bidir-Tuned": "American football",
+              "Oracle-Path": "NFL"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 1.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 0.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Indianapolis Colts (hop=0, score=0.0105)",
+              "2. Baltimore Colts (hop=1, score=0.0066)",
+              "3. Indianapolis Colts Blue (hop=1, score=0.0066)",
+              "4. Indianapolis (hop=1, score=0.0066)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Indianapolis Colts (hop=0, score=0.5142)",
+              "2. Indianapolis Colts at Pittsburgh Steelers, 2008-11-09 (hop=1, score=0.0058)",
+              "3. Seattle Seahawks at Indianapolis Colts, 2009-10-04 (hop=1, score=0.0056)",
+              "4. American football (hop=1, score=0.0048)"
+            ]
+          },
+          {
+            "query_idx": 94,
+            "question": "where was theodore roosevelt buried",
+            "answers": [
+              "Youngs Memorial Cemetery"
+            ],
+            "min_hop": 1,
+            "predictions": {
+              "Closed-Book": "Olmsted, New York",
+              "Plain-Cosine": "Youngs Memorial Cemetery",
+              "DCQW-Resolvent-GPU": "Theodore Roosevelt Birthplace National Historic Site",
+              "DCQW-Prized-PCST": "NotProvidedInGivenData",
+              "CTRW-Prized-PCST": "NotProvided",
+              "PCST-Cosine-TieBreak": "Youngs Memorial Cemetery",
+              "Query-Cond-PPR-Bidir-Tuned": "United States of America",
+              "Oracle-Path": "Youngs Memorial Cemetery"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Theodore Roosevelt (hop=0, score=0.0112)",
+              "2. Theodore Roosevelt Birthplace National Historic Site (hop=1, score=0.0071)",
+              "3. Theodore Roosevelt Island (hop=1, score=0.0071)",
+              "4. Theodore Roosevelt, Jr. (hop=1, score=0.0071)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Theodore Roosevelt (hop=0, score=0.4945)",
+              "2. Book (hop=1, score=0.0244)",
+              "3. United States of America (hop=1, score=0.0125)",
+              "4. Franklin D. Roosevelt (hop=1, score=0.0059)"
+            ]
+          }
+        ],
+        "fixed_seed_multihop_sample": [
+          {
+            "query_idx": 772,
+            "question": "what school did mark zuckerberg attend",
+            "answers": [
+              "Ardsley High School",
+              "Harvard University",
+              "Phillips Exeter Academy",
+              "Mercy College"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Harvard",
+              "Plain-Cosine": "m.04hc7zn",
+              "DCQW-Resolvent-GPU": "No relevant information found in the provided triples about the school Mark Zuckerberg attended.",
+              "DCQW-Prized-PCST": "Harvard University",
+              "CTRW-Prized-PCST": "Harvard University",
+              "PCST-Cosine-TieBreak": "No relevant information found in the provided triples about the school Mark Zuckerberg attended.",
+              "Query-Cond-PPR-Bidir-Tuned": "m.02n93cn",
+              "Oracle-Path": "Harvard University"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 1.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Mark Zuckerberg (hop=0, score=0.0108)",
+              "2. Edward Zuckerberg (hop=1, score=0.0069)",
+              "3. Facebook (hop=1, score=0.0069)",
+              "4. Mark Zuckerberg: Inside Facebook (hop=1, score=0.0069)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Mark Zuckerberg (hop=0, score=0.4628)",
+              "2. Entrepreneur (hop=1, score=0.0308)",
+              "3. Facebook, Inc. (hop=1, score=0.0087)",
+              "4. Edward Zuckerberg (hop=1, score=0.0082)"
+            ]
+          },
+          {
+            "query_idx": 453,
+            "question": "what countries are members of the security council",
+            "answers": [
+              "Vietnam",
+              "Russia",
+              "France",
+              "Burkina Faso",
+              "United States of America",
+              "Costa Rica",
+              "United Kingdom",
+              "China",
+              "Croatia"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "United States, United Kingdom, France, China, Russia, Argentina, Australia, Brazil, Germany, India, Italy, Japan, South Africa, Spain, Nigeria, Mexico, Pakistan, Peru, Sweden, Turkey, United Arab Emirates",
+              "Plain-Cosine": "m.08  h w",
+              "DCQW-Resolvent-GPU": "m.08  j13",
+              "DCQW-Prized-PCST": "International",
+              "CTRW-Prized-PCST": "International",
+              "PCST-Cosine-TieBreak": "International",
+              "Query-Cond-PPR-Bidir-Tuned": "United Nations Security Council",
+              "Oracle-Path": "United Kingdom"
+            },
+            "hits": {
+              "Closed-Book": 1.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. United Nations Security Council (hop=0, score=0.0103)",
+              "2. Organization (hop=1, score=0.0073)",
+              "3. UN security council 2005 (hop=1, score=0.0066)",
+              "4. Cyprus before the U.N. Security Council (hop=1, score=0.0066)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. United Nations Security Council (hop=0, score=0.5105)",
+              "2. Organization (hop=1, score=0.0676)",
+              "3. UN security council 2005 (hop=1, score=0.0107)",
+              "4. Great power (hop=1, score=0.0095)"
+            ]
+          },
+          {
+            "query_idx": 632,
+            "question": "what did mark zuckerberg study",
+            "answers": [
+              "Psychology",
+              "Computer programming",
+              "Computer Science"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Sociology",
+              "Plain-Cosine": "m.0j gm2q",
+              "DCQW-Resolvent-GPU": "Short answer: Entity name not directly provided in the paths.",
+              "DCQW-Prized-PCST": "NotProvided",
+              "CTRW-Prized-PCST": "Computer Science",
+              "PCST-Cosine-TieBreak": "Entrepreneur",
+              "Query-Cond-PPR-Bidir-Tuned": "m.02n93cn",
+              "Oracle-Path": "Computer Science"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 1.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Mark Zuckerberg (hop=0, score=0.0122)",
+              "2. The Social Network (hop=1, score=0.0078)",
+              "3. Edward Zuckerberg (hop=1, score=0.0078)",
+              "4. Mark Zuckerberg: Inside Facebook (hop=1, score=0.0078)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Mark Zuckerberg (hop=0, score=0.4598)",
+              "2. Entrepreneur (hop=1, score=0.0316)",
+              "3. Tony Edward (hop=1, score=0.0087)",
+              "4. Facebook, Inc. (hop=1, score=0.0085)"
+            ]
+          },
+          {
+            "query_idx": 97,
+            "question": "what state does romney live in",
+            "answers": [
+              "Massachusetts"
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Virginia",
+              "Plain-Cosine": "Massachusetts",
+              "DCQW-Resolvent-GPU": "United States of America",
+              "DCQW-Prized-PCST": "United States of America",
+              "CTRW-Prized-PCST": "New Hampshire",
+              "PCST-Cosine-TieBreak": "Massachusetts",
+              "Query-Cond-PPR-Bidir-Tuned": "Massachusetts",
+              "Oracle-Path": "Massachusetts"
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 1.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 1.0,
+              "Query-Cond-PPR-Bidir-Tuned": 1.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. Mitt Romney (hop=0, score=0.0101)",
+              "2. United States of America (hop=1, score=0.0064)",
+              "3. George W. Romney (hop=1, score=0.0064)",
+              "4. Tagg Romney (hop=1, score=0.0064)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. Mitt Romney (hop=0, score=0.4809)",
+              "2. United States of America (hop=1, score=0.0350)",
+              "3. Male (hop=1, score=0.0094)",
+              "4. The Republican Primary Election Schedule 2012 (hop=1, score=0.0078)"
+            ]
+          },
+          {
+            "query_idx": 1061,
+            "question": "who won the 2000 fa cup final",
+            "answers": [
+              "Chelsea F.C."
+            ],
+            "min_hop": 2,
+            "predictions": {
+              "Closed-Book": "Arsenal",
+              "Plain-Cosine": "Liverpool F.C.",
+              "DCQW-Resolvent-GPU": "Liverpool F.C.",
+              "DCQW-Prized-PCST": "NotProvided",
+              "CTRW-Prized-PCST": "NotProvided",
+              "PCST-Cosine-TieBreak": "NotProvided",
+              "Query-Cond-PPR-Bidir-Tuned": "Arsenal F.C.",
+              "Oracle-Path": "Chelsea F.C."
+            },
+            "hits": {
+              "Closed-Book": 0.0,
+              "Plain-Cosine": 0.0,
+              "DCQW-Resolvent-GPU": 0.0,
+              "DCQW-Prized-PCST": 0.0,
+              "CTRW-Prized-PCST": 0.0,
+              "PCST-Cosine-TieBreak": 0.0,
+              "Query-Cond-PPR-Bidir-Tuned": 0.0,
+              "Oracle-Path": 1.0
+            },
+            "dcqw_pcst_context_head": [
+              "Ranked Entities:",
+              "1. FA Cup (hop=0, score=0.0116)",
+              "2. 2000\u201301 FA Cup (hop=1, score=0.0074)",
+              "3. 2005 FA Cup Final (hop=1, score=0.0074)",
+              "4. 2001 FA Cup Final (hop=1, score=0.0074)"
+            ],
+            "ppr_bidir_context_head": [
+              "Ranked Entities:",
+              "1. FA Cup (hop=0, score=0.4452)",
+              "2. Liverpool F.C. (hop=2, score=0.0130)",
+              "3. Arsenal F.C. (hop=2, score=0.0124)",
+              "4. Manchester United F.C. (hop=2, score=0.0097)"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

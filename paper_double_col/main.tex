@@ -1,0 +1,620 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,multirow,array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{Dissipative Quantum Resolvent Walks for Multi-Hop Knowledge Graph Retrieval}
+
+\author{Gurusigaamani Ayyanar Muthulingam$^*$,
+        Sankara Mahalingam M$^\dagger$,
+        Dhanush S$^\dagger$,
+        N. PeddaPeeraiah$^\dagger$,
+        and P. Gurunath Reddy$^\dagger$%
+\thanks{All authors are with the Department of Computer Science and Engineering, Kalasalingam Academy of Research and Education, Anand Nagar, Krishnankovil, 626126, Tamilnadu, India.}%
+\thanks{$^*$Corresponding author. E-mail: gurusigaamani@klu.ac.in.}%
+\thanks{Contributing authors: sankaramahalingam@klu.ac.in; 99230041087@klu.ac.in; 99230040988@klu.ac.in; 99230040953@klu.ac.in.}%
+\thanks{$^\dagger$These authors contributed equally to this work.}}
+
+\markboth{DCQW-RAG: Dissipative Quantum Resolvent Walks for Multi-Hop Knowledge Graph Retrieval}%
+{Muthulingam \MakeLowercase{\textit{et al.}}: Dissipative Quantum Resolvent Walks}
+
+\maketitle
+
+\begin{abstract}
+Under Personalized PageRank (PPR), multi-hop Graph RAG over Knowledge Graphs (KGs) suffers from \textit{hub absorption}, \textit{rank degeneracy}, and \textit{multi-hop signal dilution}, while unitary quantum walks oscillate instead of converging. We present \textbf{DCQW-RAG}, a training-free operator framework pairing a query-conditioned Hermitian spatial-search Hamiltonian with continuous-time seed reset and query-gated hop and hub damping ($\omega=0,\lambda_0=0$). Within a broader four-term GKSL master equation, directed Lindblad jumps ($\omega>0$) bridge coherent quantum walks and Classical PPR ($\omega=1$) while breaking cycle ties; 512-trajectory MCWF sampling locates an ENAQT peak at $\omega=0.20,\lambda_0=0.02$ ($\mathrm{MRR}=0.2986$ vs.\ $0.2897$ at $\omega=0$ and $0.2465$ at $\omega=1$). The stationary state is proven unique with exponential mixing ($\|\rho(t)-\rho_\infty\|_1 \le 2e^{-\eta_0 t}$) and admits an $O(n_q)$-memory renewal form; on degree-$1{,}840$ hubs, Restarted Sparse Arnoldi matches exact propagation within $\max\ell_2 \le 7.84\times 10^{-12}$ and $1.0000$ top-$20$ Jaccard. Across equal $9$-point validation tuning on \textbf{RoG-cwq} ($1{,}851/3{,}531$) and \textbf{RoG-webqsp} ($1{,}081/1{,}628$), DCQW lowers rank ties to $0.2\%$ and outperforms \texttt{PPR-Bidir-Tuned} ($+0.0395$ MRR, $p_{\mathrm{Holm}}<0.0001$), while \texttt{DCQW-Prized-PCST} ranks \textbf{\#1 among all graph retrievers} on CWQ ($\mathrm{MRR}=0.2806$, $+5.0\text{--}6.2\%$ R@20). In zero-shot transfer to \textbf{2WikiMultihopQA} and \textbf{MuSiQue}, DCQW surpasses CWQ-supervised GNNs by $+4.7\%\text{--}14.7\%$ MRR ($p_{\mathrm{Holm}}\le 0.0045$), whereas classical walks lead on hub-free graphs and PCST leads on WebQSP. Under unified \texttt{vLLM} QA, \texttt{DCQW-Prized-PCST} ranks \textbf{\#1 among graph-path retrievers} on CWQ (\texttt{Qwen2.5-7B}: $0.4279$; \texttt{Llama-3.1-8B}: $0.4160$ Hit@1), alongside the flat-triple token trade-off ($602\text{--}611$ vs.\ $404\text{--}455$ tokens).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Quantum-Inspired Graph RAG, Dissipative Quantum Walks, Quantum Resolvent, Multi-Hop Knowledge Graph Retrieval, Personalized PageRank, Prize-Collecting Steiner Tree.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{G}{raph} Retrieval-Augmented Generation (Graph RAG) enhances Large Language Models (LLMs) with structured Knowledge Graphs (KGs) for compositional multi-hop reasoning \cite{gutierrez2024hipporag,gutierrez2025hipporag2,guo2024lightrag,he2024gretriever,six2025dagr}. Popular training-free graph retrievers include Personalized PageRank (PPR) \cite{gutierrez2024hipporag,wang2026sprig}, spreading activation \cite{makarov2026qasa}, flow diffusion (QAFD-RAG \cite{qafd2026}), and Prize-Collecting Steiner Tree (PCST) optimization \cite{he2024gretriever,six2025dagr,hegde2015pcst}, alongside learned graph neural retrievers such as SubgraphRAG \cite{subgraphrag2024} and GNN-RAG \cite{gnnrag2024}. Conventional random walks, however, run into three limitations on complex directed KGs: (i) \textbf{hub absorption}, where random-walk probability accumulates on highly connected generic nodes; (ii) \textbf{rank degeneracy}, where symmetric or cyclic subgraphs receive equal scores \cite{dudhe2024,tong2022pt}; and (iii) \textbf{multi-hop signal dilution}, compounded by the difficulty LLMs face when reasoning over verbose contexts \cite{zarrinkia2026}.
+
+Quantum walks provide interference-based filtering and degeneracy resolution \cite{sanchez2012,garnerone2012,dudhe2024,lee2026vqil}. Apart from S\'anchez-Burillo et al.~\cite{sanchez2012}, who considered dissipative quantum PageRank on unweighted complex graphs with uniform dephasing, and learnable Szegedy walks such as VQIL \cite{lee2026vqil}, we introduce \textbf{DCQW-RAG} as a training-free, query-conditioned operator framework. It combines a Hermitian Complex Unit Gain Graph Hamiltonian \cite{chaves2023}, a semantic spatial-search potential, query-weighted teleportation, and degree-gated hub and hop damping with an $O(n_q)$-memory renewal Krylov resolvent solver. Instead of asserting that DCQW-RAG outperforms every graph topology, we compare it against (i) equal-budget validation-tuned classical walks, (ii) prize-collecting Steiner hybrids, (iii) exact C++ \texttt{pcst\_fast} \cite{hegde2015pcst}, (iv) supervised GNN retrievers under zero-shot cross-KG transfer \cite{ho20202wiki,trivedi2022musique}, and (v) unified single-backend \texttt{vLLM} downstream QA with flat dense-triple controls.
+
+\section{Related Work}
+\subsection{Graph-RAG and Classical Diffusion/Steiner Retrieval}
+Recent Graph-RAG approaches combine structured knowledge graphs with LLMs to improve multi-hop factual grounding \cite{gutierrez2024hipporag,gutierrez2025hipporag2,guo2024lightrag,he2024gretriever,six2025dagr}. Personalized PageRank (PPR) underpins several training-free retrievers: both HippoRAG \cite{gutierrez2024hipporag} and HippoRAG~2 \cite{gutierrez2025hipporag2} run PPR on open-IE entity-passage graphs, while SPRIG \cite{wang2026sprig} builds lightweight CPU-only NER co-occurrence graphs explored with sparse PPR and hub pruning. To avoid unguided random walks, query-aware spreading activation \cite{makarov2026qasa} applies per-step cosine gating inside graph databases, and QAFD-RAG \cite{qafd2026} adaptively reweights edges during flow diffusion with statistical subgraph-recovery guarantees. Alongside these diffusion methods, G-Retriever \cite{he2024gretriever} and DAGR \cite{six2025dagr} frame evidence extraction as a Prize-Collecting Steiner Tree (PCST) problem solved with \texttt{pcst\_fast} \cite{hegde2015pcst}, while Zarrinkia et al.~\cite{zarrinkia2026} show that downstream LLM reasoning remains sensitive to both prompt length and graph structure. Unlike purely stochastic walks or greedy tree methods, DCQW-RAG pairs a continuous-time Hermitian operator with query-gated hub and hop dissipation and integrates cleanly with walk-prized Steiner extraction.
+
+\subsection{Supervised Neural KG Retrievers and Cross-Domain Shift}
+Both SubgraphRAG (using directional distance encoding) \cite{subgraphrag2024} and GNN-RAG \cite{gnnrag2024} achieve strong performance on Freebase multi-hop benchmarks when trained in-domain. However, parametric graph neural scoring functions depend heavily on the schema and node-degree distribution of the training graph, losing accuracy during zero-shot transfer to non-Freebase multi-hop document graphs such as 2WikiMultihopQA \cite{ho20202wiki} and MuSiQue \cite{trivedi2022musique}. As shown by our transfer experiments, supervised GNNs outperform training-free DCQW on in-domain CWQ and WebQSP, while training-free DCQW provides consistent cross-KG ranking without retraining.
+
+\subsection{Quantum Walks and Open-Quantum Ranking Operators}
+Classical random walks exhibit rank degeneracy on symmetric and directed cyclic motifs, motivating quantum-walk ranking methods \cite{sanchez2012,garnerone2012,dudhe2024}. S\'anchez-Burillo et al.~\cite{sanchez2012} developed dissipative quantum PageRank on unweighted complex networks under uniform dephasing, Garnerone \cite{garnerone2012} studied the thermodynamics of dissipative quantum walks, and Dudhe and Benjamin \cite{dudhe2024} showed that quantum stochastic walks overcome search degeneracies. Directional structure can be represented with Complex Unit Gain Graphs \cite{chaves2023} and parity-time-symmetric or chiral phases \cite{tong2022pt}, while VQIL \cite{lee2026vqil} trains visible Szegedy quantum-walk phases end-to-end for perturbation ranking. In contrast to earlier quantum-walk rankers, DCQW-RAG is \textit{training-free}, \textit{query-conditioned} over dense semantic KG embeddings, and pairs an exact $O(n_q)$-memory renewal resolvent identity with a validated Restarted Sparse Arnoldi solver. We evaluate it end-to-end across full KGQA splits, zero-shot cross-KG transfer, and dual-LLM downstream QA.
+
+\section{Methodology: Dissipative Quantum Resolvent Walks}
+Let $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{R})$ be a directed multi-relational KG. Given query $q$ and seed entities $S_q$ with prior $\mathbf{s}_q$, we extract a bounded $R_{\max}$-hop subgraph $\mathcal{G}_q = (\mathcal{V}_q, \mathcal{E}_q)$ ($n_q = |\mathcal{V}_q| \ll |\mathcal{V}|$, $R_{\max}=4$) with shortest BFS hop distances $d_q(u)$ and temperature-sharpened BGE cosine alignments $\operatorname{align}(q, u) \in [0,1]$ (nodes) and $(a_{u\to v}(q), a_{v\to u}(q))$ (forward/reverse verbalized triples). Notice that standard BFS extraction with cap $n_q=300$ yields $52.42\%$ CWQ ($1{,}851/3{,}531$) and $66.40\%$ WebQSP ($1{,}081/1{,}628$) gold-answer coverage, whereas query-conditioned beam pruning (Section~\ref{sec:scaling_hops}) scales coverage from $46.05\%$ ($n_q=300$) up to $59.08\%$ ($n_q=1{,}000$) on CWQ and $65.72\% \to 71.87\%$ on WebQSP.
+
+\subsection{Hermitian Spatial-Search Hamiltonian}
+Using the Complex Unit Gain Graph formalism \cite{chaves2023} augmented with a diagonal spatial-search semantic potential $V_q(u) = v_{\mathrm{pot}} \cdot \operatorname{align}(q, u)$, we define the strictly Hermitian Hamiltonian $H(q) = H(q)^\dagger$:
+\begin{equation}
+\begin{aligned}
+  H_{uu}(q) &= v_{\mathrm{pot}}\,\operatorname{align}(q, u), \\
+  H_{vu}(q) &= w_{uv}(q)\,e^{+i\theta_{uv}(q)}, \qquad H_{uv}(q) = H_{vu}^*(q),
+\end{aligned}
+\end{equation}
+where $w_{uv}(q) = 0.05 + 0.95\max(a_{u\to v}(q), a_{v\to u}(q))$ is the semantic edge weight and $\theta_{uv}(q) = \theta_{\max}\tanh\!\big(\kappa [a_{u\to v}(q) - a_{v\to u}(q)]\big)$ ($\theta_{\max}=\pi/2$, $\kappa=2.5$) breaks time-reversal symmetry ($H^T \neq H$).
+
+\subsection{Four-Term GKSL / Lindblad Master Equation}
+With $\mathcal{D}[L](\rho) := L\rho L^\dagger - \frac{1}{2}\{L^\dagger L, \rho\}$, effective seed distribution $\mathbf{s}_q^{\mathrm{eff}} = (1-\alpha_{\mathrm{sem}})\mathbf{s}_q + \alpha_{\mathrm{sem}}\operatorname{softmax}(4\operatorname{align}(q,\cdot))$ ($\alpha_{\mathrm{sem}} \in [0,1]$ denotes \texttt{semantic\_prior}), and $|\psi_q\rangle = \sum_{v}\sqrt{s_q^{\mathrm{eff}}(v)}|v\rangle$, the density operator $\rho(t)$ evolves as:
+\begin{equation}
+\begin{aligned}
+  \frac{d\rho}{dt} =\; \mathcal{L}_q(\rho) =\;
+  &-i(1-\omega)\,[H(q), \rho] \\
+  &+ \omega \sum_{(u,v)\in \mathcal{E}_q} P_{uv}(q)\,\mathcal{D}\!\big[|v\rangle\langle u|\big](\rho) \\
+  &+ \eta_0 \sum_{u\in\mathcal{V}_q}\mathcal{D}\!\big[|\psi_q\rangle\langle u|\big](\rho) \\
+  &+ \sum_{u\in\mathcal{V}_q}\Big(\Delta\eta(u)\,\mathcal{D}\!\big[|\psi_q\rangle\langle u|\big](\rho) \\
+  &\qquad\quad + \lambda(u)\,\mathcal{D}\!\big[|u\rangle\langle u|\big](\rho)\Big),
+\end{aligned}
+\label{eq:master}
+\end{equation}
+where $P_{uv}(q) = w_{uv}(q)/\sum_{v'} w_{uv'}(q)$ (dangling nodes teleport to $\mathbf{s}_q^{\mathrm{eff}}$), $\Delta\eta(u) = \eta_0[e^{\beta g_q(u)\max(0, d_q(u)-d_0)} - 1] + \mu_{\mathrm{hub}}\,g_q(u)\log(1 + \deg(u))$, $\lambda(u) = \lambda_0\,g_q(u)\max(0, d_q(u)-d_0)$, and $g_q(u) = 1 - \operatorname{align}(q, u)$ is the semantic gate. Table~\ref{tab:notation} summarizes all symbols and solver complexities, and Fig.~\ref{fig:pipeline} illustrates the pipeline.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=4.5mm and 5.5mm,
+  box/.style={draw=black!75, fill=black!3, rounded corners=2pt, minimum height=11mm, align=center, font=\scriptsize, inner sep=4pt, line width=0.6pt},
+  accent/.style={draw=black, fill=black!8, rounded corners=2pt, minimum height=11mm, align=center, font=\scriptsize\bfseries, inner sep=4pt, line width=0.9pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=black!80}
+]
+  \node[box, text width=2.3cm] (kg) {\textbf{Directed KG}\\$\mathcal{G}=(\mathcal{V},\mathcal{E},\mathcal{R})$\\+ Query $q$, Seeds $S_q$};
+  \node[box, right=of kg, text width=2.7cm] (sub) {\textbf{Subgraph + Scorer}\\$\mathcal{G}_q$ ($n_q \ll N$), $d_q(u)$\\Sharpened Dense Sim.};
+  \node[accent, right=of sub, text width=3.2cm] (ops) {\textbf{Hermitian + Lindblad Ops}\\$H(q) = H_{\mathrm{chiral}} + V_q$\\$\{L_{uv},\,L_{\mathrm{reset}},\,L_{\mathrm{hop/hub}}\}$};
+  \node[accent, right=of ops, text width=2.8cm] (sol) {\textbf{Krylov Resolvent}\\$O(n_q)$ Memory\\$\pi_\infty(v)=\langle v|\rho_\infty|v\rangle$};
+  \node[box, right=of sol, text width=2.5cm] (rag) {\textbf{Top-$k$ Context}\\Path / Walk-Prized PCST\\$\to$ LLM Reader};
+
+  \draw[arr] (kg) -- (sub);
+  \draw[arr] (sub) -- (ops);
+  \draw[arr] (ops) -- (sol);
+  \draw[arr] (sol) -- (rag);
+\end{tikzpicture}%
+}
+\caption{End-to-end DCQW-RAG pipeline: Query-seeded subgraph extraction and dense directional scoring feed into the Hermitian spatial-search Hamiltonian $H(q)$ and query-conditioned Lindblad dissipators (empirical $\omega=0, \lambda_0=0$ resolvent core plus general $\omega > 0$ GKSL unification), solved in $O(n_q)$ memory via sparse Krylov resolvent quadrature or exact GPU propagation and optionally integrated with Steiner-tree path selection.}
+\label{fig:pipeline}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Summary of Operators, Hyperparameters, and Exact/Approximate Solver Complexities.}
+\label{tab:notation}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{2.8cm} L{5.4cm} | L{3.1cm} L{4.5cm}@{}}
+\toprule
+\textbf{Symbol / Operator} & \textbf{Mathematical Role} & \textbf{Solver Mode} & \textbf{Asymptotic Time \& Memory} \\
+\midrule
+$H(q) = H_{\mathrm{chiral}} + V_q$ & Hermitian Complex Unit Gain Hamiltonian + semantic potential $v_{\mathrm{pot}}\,\operatorname{align}(q,u)$ & Dense Exact CUDA (\texttt{matrix\_exp}) & Time $O(n_q^3 + K_{\mathrm{step}} n_q^2)$; Memory $O(n_q^2)$; zero step error \\
+$\omega \in [0,1]$ & Directed Lindblad jump weight interpolating coherent DCQW ($\omega=0$) to Classical PPR ($\omega=1$) & Restarted Sparse Arnoldi Krylov ($m=20$) & Time $O(\mathrm{nnz}\cdot K)$ ($K$ Krylov matvecs); Memory $O(n_q m)$ \\
+$\eta_0, \beta, \mu_{\mathrm{hub}}, d_0$ & Uniform reset rate, query-gated hop exponent, hub degree damping, onset hop threshold & Exact-Propagator Gillespie MCWF ($\omega>0$) & Time $O(M \cdot n_q^3)$ or $O(M\cdot \mathrm{nnz}\cdot S)$ ($M$ trajectories); Memory $O(n_q)$ \\
+$g_q(u) = 1-\operatorname{align}(q,u)$ & Query gate protecting query-aligned bridges while damping irrelevant hubs/leaves & Walk-Prized PCST Hybrid & Resolvent pass + $O(|\mathcal{E}_q| \log n_q)$ Steiner pruning \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Walk-Prized PCST Downstream Integration}
+Continuous resolvent scores highlight relevant multi-hop neighborhoods without forcing evidence into a single connected bridge tree. We therefore also test a downstream integration, \textbf{DCQW-Prized-PCST}, which feeds min-max normalized DCQW stationary mass $\tilde{\pi}_\infty(v) \in [0,1]$ directly into Steiner-tree node prizes:
+\begin{equation}
+  p_{\mathrm{DCQW}}(v) = (1 - \lambda)\,\operatorname{align}(q, v) + \lambda\,\tilde{\pi}_\infty(v), \qquad \lambda \in [0, 1],
+\label{eq:prized_pcst}
+\end{equation}
+paired with $\lambda$-gated tie-breaking outside the selected tree. Setting $\lambda=0$ reduces algebraically to standalone \texttt{PCST-Proxy} (confirmed by unit tests to differ by $<10^{-12}$ at maximum). To ensure that gains from combining a diffusion score with PCST are not misattributed to quantum propagation, we run identical prize hybrids built from classical walks (\texttt{CTRW-Prized-PCST} and \texttt{PPR-Bidir-Prized-PCST}), alongside cosine tie-broken \texttt{PCST-Cosine-TieBreak} and exact C++ \texttt{pcst\_fast} \cite{hegde2015pcst} (\texttt{PCST-Fast-Exact}), all tuned under the same $9$-point validation budget.
+
+\section{Theoretical Guarantees}
+\begin{theorem}[Unconditional Uniqueness, Resolvent Identity, and Exponential Mixing]
+For any directed subgraph $\mathcal{G}_q$ and $\eta_0 > 0$, $\mathcal{L}_q = \mathcal{L}_0 + \mathcal{L}_{\mathrm{reset}}$ admits a unique stationary state
+\begin{align*}
+  \rho_\infty &= \eta_0 \int_0^\infty e^{-\eta_0 t} e^{\mathcal{L}_0 t}(|\psi_q\rangle\langle\psi_q|)\,dt \\
+  &= \eta_0(\eta_0\mathcal{I} - \mathcal{L}_0)^{-1}(|\psi_q\rangle\langle\psi_q|),
+\end{align*}
+with $\|\rho(t) - \rho_\infty\|_1 \le 2e^{-\eta_0 t}$ and $\|p(t) - \pi_\infty\|_1 \le 2e^{-\eta_0 t}$.
+\end{theorem}
+\begin{IEEEproof}
+Expanding $\mathcal{L}_{\mathrm{reset}}(\rho) = \eta_0(\operatorname{Tr}(\rho)|\psi_q\rangle\langle\psi_q| - \rho)$ using $\sum_u |u\rangle\langle u| = I_{n_q}$, Duhamel's formula yields
+\begin{align*}
+  e^{\mathcal{L}_q t}(\rho_0) &= e^{-\eta_0 t}e^{\mathcal{L}_0 t}(\rho_0) \\
+  &\quad + \eta_0\int_0^t e^{-\eta_0\tau}e^{\mathcal{L}_0\tau}(|\psi_q\rangle\langle\psi_q|)\,d\tau.
+\end{align*}
+Trace-norm contractivity of $e^{\mathcal{L}_0 t}$ proves uniqueness and exponential mixing on arbitrary directed or disconnected subgraphs, and CPTP diagonal dephasing yields $\|p(t)-\pi_\infty\|_1 \le 2e^{-\eta_0 t}$ (full details in Appendix~\ref{app:proofs}).
+\end{IEEEproof}
+
+\begin{proposition}[PPR Limit, Symmetry Breaking, and $O(n_q)$ Unraveling]
+\textbf{(a) PPR Limit:} At $\omega=1$ ($\beta=\mu_{\mathrm{hub}}=\lambda_0=0$), $\operatorname{diag}(\rho_\infty)$ equals Classical PPR with $\alpha = \eta_0/(1+\eta_0)$. \textbf{(b) Symmetry Breaking:} On uniform directed cycles $C_m$, symmetric walks enforce $\pi(v_d)=\pi(v_{m-d})$, whereas DCQW with $\omega > 0$ breaks reflection symmetry ($\pi_\infty(v_1)\neq\pi_\infty(v_{m-1})$); at $\omega=0$ on uniform $C_m$, $R H R = H^*$ preserves $|\langle v_u|e^{-iHt}|v_0\rangle|^2 = |\langle v_{-u}|e^{-iHt}|v_0\rangle|^2$. \textbf{(c) $O(n_q)$ Unraveling:} When $\omega=\lambda_0=0$ and $\Gamma_u = \eta_0+\Delta\eta(u)\ge\eta_0>0$, the exact GKSL stationary distribution equals the normalized renewal integral $\pi_\infty(i) = \int_0^\infty |\langle i|e^{At}\psi_q\rangle|^2\,dt / \int_0^\infty \|e^{At}\psi_q\|^2\,dt$ ($A=-iH(q)-\frac{1}{2}\operatorname{diag}(\Gamma)$), computable in $O(n_q)$ memory via sparse Krylov quadrature or dense GPU step propagation ($\omega=\lambda_0=0$), while exact-propagator MCWF handles general $\omega, \lambda_0 > 0$.
+\end{proposition}
+
+\section{Analytical Motif Verification \& Scaling}
+Figs.~\ref{fig:motif} and~\ref{fig:scaling} summarize exact \texttt{SciPy}/\texttt{NumPy} validations on canonical motifs: (i) symmetry breaking on $C_6$ ($v_1=0.184 > v_5=0.156$ vs.\ tied PPR); (ii) exponential convergence beneath $2e^{-\eta_0 t}$ and exact PPR equivalence ($\max|\Delta\pi|=1.67\times 10^{-16}$) with an interior Goldilocks optimum at $\omega^*=0.28$; (iii) discovery that blind depth dampening degrades Hop-4/5 SNR ($1.46\to 1.00$, $1.29\to 0.82$), whereas query-gated dampening boosts Hop-4/5 SNR to $1.97$ and $5.13$; and (iv) sparse Krylov scaling ($209.8\text{ ms}$, $1.62\text{ MB}$ at $n_q=1{,}024$ vs.\ $6{,}676.2\text{ ms}$, $195.4\text{ MB}$ for dense Liouvillian at $n_q=40$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_motif_verification.pdf}
+\caption{Exact analytical verification of H1, H2, Theorem~1, and Proposition~1(a)--(b) (with $\omega > 0$ for Proposition~1(b) symmetry breaking) on canonical motifs.}
+\label{fig:motif}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_h3_and_scaling.pdf}
+\caption{Query-gated vs.\ blind hop dampening (H3) and dense vs.\ sparse Krylov solver scaling.}
+\label{fig:scaling}
+\end{figure*}
+
+\section{Empirical Benchmarks, Cross-KG Transfer \& Downstream LLM QA}
+
+\subsection{Controlled 60-Query Synthetic Stress Suite}
+Table~\ref{tab:synth} reports results across 60 planted 3--4 hop directed queries with hub traps, directed cycles, and noisy deep-hop distractors. DCQW (Krylov Resolvent) achieves the highest NDCG@5 ($0.914$) and significantly outperforms Directed PPR ($\Delta\mathrm{MRR}=+0.7304, p<0.001$), Symmetric OQW ($\Delta\mathrm{MRR}=+0.5470, p<0.001$), Undamped DCQW ($\Delta\mathrm{MRR}=+0.1028, p=0.005$), and Unitary Chiral CTQW ($\Delta\mathrm{MRR}=+0.0500, p=0.0175$).
+
+\begin{table}[t]
+\centering
+\caption{Controlled 60-Query Synthetic Multi-Hop Stress-Test Benchmark.}
+\label{tab:synth}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Method} & \textbf{R@5} & \textbf{MRR} & \textbf{NDCG@5} & \textbf{Tie\%} & \textbf{Hub10\%} & \textbf{DirViol} \\
+\midrule
+\textbf{DCQW (Krylov Resolvent)} & 0.992 & 0.950 & \textbf{0.914} & 0.1\% & 25.8\% & 8.3\% \\
+\textbf{DCQW (MC Hybrid)} & 0.742 & \textbf{0.983} & 0.749 & \textbf{0.0\%} & 30.1\% & \textbf{0.0\%} \\
+Classical PPR (Dir) & 0.350 & 0.220 & 0.183 & 7.5\% & 49.0\% & 0.0\% \\
+Classical PPR (Sym) & 0.167 & 0.182 & 0.082 & 3.6\% & 38.2\% & 20.0\% \\
+Unitary Chiral CTQW & \textbf{1.000} & 0.900 & 0.887 & 0.0\% & \textbf{23.4\%} & 6.7\% \\
+Symmetric OQW & 0.358 & 0.403 & 0.281 & 0.0\% & 23.8\% & 42.3\% \\
+Undamped DCQW & 0.750 & 0.847 & 0.683 & 0.0\% & 30.0\% & 0.0\% \\
+Query-Aware SA & \textbf{1.000} & 0.808 & 0.877 & 0.7\% & 30.5\% & 0.0\% \\
+PCST Proxy & \textbf{1.000} & 0.356 & 0.573 & 84.2\% & 35.4\% & 4.7\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Mechanism, Phase Diagnostics \& Hyperparameter Sensitivity}
+Using $1{,}000$-query diagnostic KGQA subsets (\texttt{RoG-cwq}, $544$ evaluated; \texttt{RoG-webqsp}, $659$ evaluated with \path{BAAI/bge-small-en-v1.5}), we examined three mechanistic questions before scaling to full test splits:
+(1) \textbf{Initial State vs.\ Resolvent Propagation:} Replacing the pure seed state $|\psi_q\rangle\langle\psi_q|$ with the incoherent mixed start $\rho_0 = \operatorname{diag}(\mathbf{s}_q^{\mathrm{eff}})$ (\texttt{DCQW-MixedStart}) yields $0.270$ MRR on CWQ ($\Delta\mathrm{MRR}=+0.0075, p=0.280$ against coherent seeding at $0.278$, though coherent seeding raises R@5 by $+0.038$) and $0.275$ MRR on WebQSP ($\Delta=-0.0124, p=0.092$). Most of the gain over \texttt{Query-Cond-PPR} ($0.195$) therefore comes from continuous-time Hermitian resolvent propagation paired with query-gated damping.
+(2) \textbf{Non-Degenerate Phases ($\theta$) \& Cycle Prevalence:} Across $494{,}114$ CWQ edges ($\mathrm{mean}|\theta|=0.250$, $43.6\%$ with $|\theta|>0.20$) and $605{,}359$ WebQSP edges ($\mathrm{mean}|\theta|=0.246$), $100\%$ of subgraphs contain undirected cycles ($544/544$ and $659/659$). Consequently, the minor isolated $\theta=0$ shift ($+0.0027$ MRR on CWQ) stems from concentrated $1\text{--}2$-entity seed sets and strongly asymmetric edge weights $w_{uv}(q)$ rather than phase collapse.
+(3) \textbf{Hyperparameter Stability:} On the 60-query stress set (Fig.~\ref{fig:sens}), DCQW maintains $\mathrm{MRR}=1.000$ and $\mathrm{NDCG@5}\ge 0.995$ across wide ranges of both $\mu_{\mathrm{hub}} \in [0, 0.60]$ and $\eta_0 \in [0.05, 0.45]$, while setting $v_{\mathrm{pot}} > 0$ raises $\mathrm{NDCG@5}$ from $0.954$ to $1.000$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig7_sensitivity.pdf}
+\caption{Hyperparameter sensitivity across 60 planted multi-hop queries: (a) hub damping $\mu_{\mathrm{hub}}$, (b) seed reset rate $\eta_0$, and (c) spatial-search potential $v_{\mathrm{pot}}$.}
+\label{fig:sens}
+\end{figure*}
+
+\subsection{Full-Split Equal-Budget Retrieval, Hybrid Controls \& Per-Hop Damping}
+To remove subsample variance and guarantee a fair comparison across all retrievers, every parameterized method was tuned over an equal $9$-point validation grid on a leakage-free $500$-query validation split per dataset (CWQ: $303/500$ covered; WebQSP: $318/500$ covered, supplementing WebQSP's $245$ validation queries with $255$ disjoint training queries persisted in \path{webqsp_borrowed_train_ids.json} and strictly excluded from all neural training). All models were then evaluated on the full BFS-300 test splits (\textbf{CWQ}: $1{,}851/3{,}531$, $52.42\%$ coverage; \textbf{WebQSP}: $1{,}081/1{,}628$, $66.40\%$ coverage; Table~\ref{tab:full_splits}, Figs.~\ref{fig:kgqa_comp}--\ref{fig:forest}). Selected CWQ/WebQSP parameters were: \texttt{DCQW-Resolvent} ($\eta_0=0.20, \beta=0.35 / 0.55$), \texttt{CTRW-Tuned} ($\text{rate}=0.15/0.05, \eta_0=0.05/0.35$), \texttt{PPR-Bidir-Tuned} ($\eta_0=0.95$), \texttt{PCST-Cosine-TieBreak} ($\text{cost}=0.25/0.20$), \texttt{PCST-Fast-Exact} ($\text{cost}=0.80$), and \texttt{DCQW/\allowbreak CTRW/\allowbreak PPR-Prized-PCST} ($\lambda=0.75/0.50\text{--}0.75, \text{cost}=0.40$). Before evaluation, a 50-query BGE embedding cache equivalence check confirmed zero numerical drift ($\max|\Delta\text{align}| \le 1.91\times 10^{-6}$, $\min\text{top20 Jaccard}=1.0$).
+
+\begin{table*}[t]
+\centering
+\caption{Full Test-Split Equal-Budget Retrieval on \texttt{RoG-cwq} ($1{,}851/3{,}531$, $52.4\%$ cov.) and \texttt{RoG-webqsp} ($1{,}081/1{,}628$, $66.4\%$ cov.) on \texttt{NVIDIA L4}. Unparameterized controls marked $\dagger$ are evaluated on the identical BFS-300 test subgraphs; $*$ denotes L4 CUDA execution vs.\ CPU SciPy/Python.}
+\label{tab:full_splits}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc|ccccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{7}{c|}{\textbf{Full CWQ ($1{,}851$ Evaluated / $3{,}531$ Total)}} & \multicolumn{7}{c}{\textbf{Full WebQSP ($1{,}081$ Evaluated / $1{,}628$ Total)}} \\
+ & \textbf{R@1} & \textbf{R@5} & \textbf{R@20} & \textbf{R@50} & \textbf{MRR} & \textbf{NDCG} & \textbf{Tie\%} & \textbf{R@1} & \textbf{R@5} & \textbf{R@20} & \textbf{R@50} & \textbf{MRR} & \textbf{NDCG} & \textbf{Tie\%} \\
+\midrule
+\textbf{DCQW-Prized-PCST} & 0.146 & \textbf{0.379} & \textbf{0.667} & 0.800 & \textbf{0.2806} & \textbf{0.272} & 37.2\% & 0.108 & 0.344 & 0.565 & 0.705 & 0.3270 & 0.283 & 19.7\% \\
+PPR-Bidir-Prized-PCST & 0.144 & 0.373 & 0.617 & 0.771 & 0.2782 & \textbf{0.272} & 38.6\% & 0.146 & 0.379 & 0.581 & 0.731 & 0.3769 & 0.331 & 48.9\% \\
+CTRW-Prized-PCST & \textbf{0.147} & 0.361 & 0.605 & 0.764 & 0.2744 & 0.266 & 39.3\% & 0.177 & 0.360 & 0.560 & 0.711 & 0.3974 & 0.336 & 50.2\% \\
+PCST-Cosine-TieBreak & 0.119 & 0.358 & 0.652 & 0.792 & 0.2615 & 0.252 & 2.4\% & \textbf{0.217} & \textbf{0.444} & 0.663 & 0.809 & 0.4873 & \textbf{0.436} & 2.4\% \\
+PCST-Proxy & 0.119 & 0.357 & 0.651 & 0.789 & 0.2608 & 0.251 & 36.9\% & \textbf{0.217} & 0.443 & \textbf{0.666} & \textbf{0.817} & \textbf{0.4874} & 0.435 & 34.0\% \\
+PCST-Fast-Exact & 0.090 & 0.267 & 0.526 & 0.714 & 0.2156 & 0.193 & 2.6\% & 0.146 & 0.322 & 0.533 & 0.683 & 0.3458 & 0.293 & 3.0\% \\
+\midrule
+\textbf{DCQW-Resolvent-GPU*} & 0.132 & 0.366 & 0.641 & 0.831 & 0.2648 & 0.259 & 0.2\% & 0.072 & 0.268 & 0.531 & 0.728 & 0.2734 & 0.228 & 0.2\% \\
+DCQW-NoReset* & 0.130 & 0.365 & 0.640 & 0.826 & 0.2635 & 0.257 & 0.2\% & 0.077 & 0.266 & 0.531 & 0.723 & 0.2764 & 0.229 & 0.2\% \\
+Blind-Damped-DCQW* & 0.130 & 0.356 & 0.638 & 0.816 & 0.2610 & 0.253 & 0.2\% & 0.075 & 0.263 & 0.529 & 0.724 & 0.2734 & 0.224 & \textbf{0.1\%} \\
+Query-Cond-CTRW-Tuned & 0.131 & 0.334 & 0.610 & 0.791 & 0.2542 & 0.243 & 0.2\% & 0.098 & 0.303 & 0.573 & 0.739 & 0.2896 & 0.240 & 0.2\% \\
+Query-Cond-PPR-Bidir-Tuned & 0.098 & 0.308 & 0.631 & \textbf{0.840} & 0.2253 & 0.211 & 0.3\% & 0.076 & 0.284 & 0.604 & 0.815 & 0.2688 & 0.218 & 0.3\% \\
+\midrule
+Plain-Cosine$\dagger$ & 0.048 & 0.214 & 0.500 & 0.702 & 0.1662 & 0.142 & --- & 0.101 & 0.256 & 0.505 & 0.668 & 0.2683 & 0.216 & --- \\
+Classical-PPR (Dir)$\dagger$ & 0.055 & 0.206 & 0.538 & 0.723 & 0.1556 & 0.133 & 34.4\% & 0.042 & 0.239 & 0.512 & 0.697 & 0.2010 & 0.166 & 37.1\% \\
+Classical-PPR (Sym)$\dagger$ & 0.092 & 0.275 & 0.581 & 0.782 & 0.2056 & 0.190 & 26.8\% & 0.070 & 0.258 & 0.503 & 0.694 & 0.2509 & 0.202 & 28.3\% \\
+Unitary-CTQW$\dagger$ & 0.115 & 0.349 & 0.624 & 0.796 & 0.2464 & 0.239 & 1.2\% & 0.077 & 0.255 & 0.510 & 0.715 & 0.2704 & 0.224 & 1.2\% \\
+Query-Aware-SA$\dagger$ & 0.069 & 0.293 & 0.586 & 0.768 & 0.2009 & 0.191 & 6.7\% & 0.103 & 0.350 & 0.652 & 0.823 & 0.3360 & 0.286 & 5.9\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_kgqa_comparison.pdf}
+\caption{Full-split equal-budget KGQA retrieval on RoG-CWQ ($N=1{,}851$) and RoG-WebQSP ($N=1{,}081$) using \texttt{BAAI/bge-small-en-v1.5}.}
+\label{fig:kgqa_comp}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_bootstrap_forest.pdf}
+\caption{Paired bootstrap $\Delta\mathrm{MRR}$ forest plots ($2{,}000$ resamples, $95\%$ CI, Holm--Bonferroni adjusted $p_{\mathrm{H}}$) on full CWQ ($N=1{,}851$) and full WebQSP ($N=1{,}081$).}
+\label{fig:forest}
+\end{figure*}
+
+\noindent\textbf{CWQ Hybrid vs.\ Standalone Analysis, Statistical Controls \& Per-Hop Damping:}
+On full multi-hop \textbf{CWQ}, \texttt{DCQW-Prized-PCST} achieves \textbf{\#1 MRR ($0.2806$, All-Q MRR $0.1471$)}, \textbf{\#1 R@5 ($0.379$)}, \textbf{\#1 R@20 ($0.667$)}, and tied-\textbf{\#1 NDCG@5 ($0.272$)}, significantly outperforming \texttt{PCST-Proxy} ($0.2608$, $+0.0198$, $p_{\mathrm{Holm}}=0.036$), \texttt{PCST-Cosine-TieBreak} ($0.2615$, $+0.0191$, $p_{\mathrm{Holm}}=0.036$), exact C++ \texttt{PCST-Fast-Exact} ($0.2156$, $+0.0650$, $p_{\mathrm{Holm}}<0.0001$), and standalone \texttt{DCQW-Resolvent-GPU} ($0.2648$, $+0.0158$, $p_{\mathrm{Holm}}<0.0001$). Compared to classical walk-prized hybrids, \texttt{DCQW-Prized-PCST} holds a slight non-significant MRR lead over \texttt{PPR-Bidir-Prized-PCST} ($0.2782$, $p_{\mathrm{Holm}}=0.665$) and \texttt{CTRW-Prized-PCST} ($0.2744$, $p_{\mathrm{Holm}}=0.550$) while expanding deep recall by $+5.0\text{--}6.2\%$ on R@20 ($0.667$ vs.\ $0.617/0.605$). Standalone \texttt{DCQW-Resolvent-GPU} ($0.2648$ MRR, $34.5\text{ ms}$ on L4, $0.2\%$ ties) significantly beats \texttt{Query-Cond-PPR-Bidir-Tuned} ($0.2253$, $+0.0395$, $p_{\mathrm{Holm}}<0.0001$) and \texttt{PCST-Fast-Exact} ($p_{\mathrm{Holm}}<0.0001$). It also edges \texttt{Query-Cond-CTRW-Tuned} ($0.2542$, $+0.0106$, $p_{\mathrm{raw}}=0.0845, p_{\mathrm{Holm}}=0.453$, $+0.032$ R@5) and \texttt{Blind-Damped-DCQW} ($0.2610$, $+0.0038$, $p_{\mathrm{raw}}=0.0755$), and ties \texttt{DCQW-NoReset} ($0.2635, p_{\mathrm{Holm}}=1.0$). Notably, \texttt{PCST-Cosine-TieBreak} reduces \texttt{PCST-Proxy}'s $36.9\%$ tie rate to $2.4\%$ while leaving MRR essentially unchanged ($0.2608 \to 0.2615$). Across the CWQ validation per-hop damping sweep ($d_0=1$, $n_{1\text{h}}=221, n_{2\text{h}}=77, n_{3+\text{h}}=5$), raising hub damping $\mu_{\mathrm{hub}}$ from $0 \to 0.15 \to 0.35$ ($\beta=0$) consistently improves 1-hop ($0.4189 \to 0.4324 \to 0.4453$), 2-hop ($0.0661 \to 0.0683 \to 0.0699$), and 3+hop ($0.0322 \to 0.0339 \to 0.0347$) MRR, with 2-hop peaking at $0.0704$ ($\beta=0.20, \mu_{\mathrm{hub}}=0.15$). On predominantly 1-hop \textbf{WebQSP} ($990$ 1-hop vs.\ $91$ 2-hop test queries), standalone \texttt{DCQW-Resolvent-GPU} ($0.2734$) is statistically equivalent to \texttt{Query-Cond-CTRW-Tuned} ($0.2896, p_{\mathrm{Holm}}=0.428$) and \texttt{Query-Cond-PPR-Bidir-Tuned} ($0.2688, p_{\mathrm{Holm}}=1.0$). \texttt{DCQW-Prized-PCST} ($0.3270$) improves over standalone DCQW ($+0.0535, p_{\mathrm{Holm}}<0.0001$) but trails standalone \texttt{PCST-Proxy} and \texttt{PCST-Cosine-TieBreak} ($0.4874 / 0.4873$, $p_{\mathrm{Holm}}<0.0001$).
+
+\subsection{Open-Quantum ENAQT Dynamics ($\omega > 0$) \& Sparse Arnoldi Audit}
+Eliminating the step-size and probability-normalization artifacts from earlier Monte Carlo pilots (replacing coarse fixed-step RK4 with an exact GPU propagator $U_{\Delta t} = \exp(A_{\mathrm{eff}}\Delta t)$ and Gillespie waiting-time jump sampling across $M=512$ trajectories on $120$ CWQ queries) produces a clear \textbf{Environment-Assisted Quantum Transport (ENAQT)} inverted-U profile (Table~\ref{tab:mcwf_sparse}, Fig.~\ref{fig:pareto}a). Moderate directed Lindblad jumps steadily raise CWQ MRR from $0.2897$ ($\omega=0$, R@5=$0.3889$) through $0.2940$ ($\omega=0.05$), $0.2946$ ($\omega=0.10$), and $0.2960$ ($\omega=0.20, \lambda_0=0$) to a peak of $\mathbf{0.2986}$ MRR ($\mathbf{0.4042}$ R@5, $0.3017$ NDCG@5) at $\omega=0.20, \lambda_0=0.02$. In the classical $\omega=1.0$ limit, by contrast, MRR drops to $0.2465$ ($0.3361$ R@5).
+
+To assess scalability beyond $n_q=300$ without $O(n_q^2)$ matrix exponentials, we evaluated our zero-sync \textbf{Restarted Sparse Arnoldi Krylov} solver (\texttt{krylov\_dim=20}) on $100$ CWQ queries using NVIDIA L4 GPUs at $n_q \in \{300, 600, 1{,}000\}$ (Table~\ref{tab:mcwf_sparse}, Fig.~\ref{fig:pareto}b). Replacing conservative $\|\cdot\|_1 / \|\cdot\|_\infty$ bounds (up to $1{,}400.0$ on degree-$1{,}840$ hubs) with an $8$-step power-iteration spectral estimate ($\le 70.6$, keeping sub-steps $\le 2$) yields close agreement between \texttt{complex128} Sparse Arnoldi and dense CUDA \texttt{matrix\_exp}: $\max\ell_2 \le 7.84\times 10^{-12}$, $1.0000$ minimum top-20 Jaccard, and Kendall $\tau \ge 0.999999$. Under \texttt{complex64}, mean $\ell_2$ stays $\le 1.30\times 10^{-6}$ with $1.0000$ top-20 Jaccard. Although Python-loop sparse CSR launches currently run slower in wall clock ($2{,}713\text{--}3{,}143\text{ ms}$) than cuBLAS dense \texttt{matrix\_exp} ($51.8\text{--}288.7\text{ ms}$) for $n_q \le 1{,}000$, dense runtime rises $5.58\times$ from $n_q=300$ to $1{,}000$, compared with only $1.16\times$ for Sparse Arnoldi ($8{,}640$ max complex matvecs). This confirms $O(\mathrm{nnz}\cdot K)$ asymptotic scaling for larger graphs under fused CUDA kernels.
+
+\begin{table*}[t]
+\centering
+\caption{Left: Fixed 512-Trajectory Exact-Propagator MCWF Sweep ($120$ CWQ Queries, ENAQT Peak). Right: Restarted Sparse Arnoldi Krylov Audit vs.\ Dense CUDA \texttt{matrix\_exp} ($100$ CWQ Queries, NVIDIA L4).}
+\label{tab:mcwf_sparse}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc||lccc@{}}
+\toprule
+\multicolumn{5}{c||}{\textbf{Open-Quantum MCWF Sweep ($N=120$, 512 Traj.)}} & \multicolumn{4}{c}{\textbf{Sparse Arnoldi Exactness \& L4 Latency ($N=100$)}} \\
+\textbf{Solver Configuration} & \textbf{R@1} & \textbf{R@5} & \textbf{MRR} & \boldmath$\ell_1\text{ vs.\ }\omega{=}0$ & \textbf{Metric / Budget} & \boldmath$n_q=300$ & \boldmath$n_q=600$ & \boldmath$n_q=1{,}000$ \\
+\midrule
+DCQW-Resolvent ($\omega=0$) & 0.154 & 0.389 & 0.2897 & 0.0000 & Min Top-20 Jaccard (c128 / c64) & 1.0000 / 1.0000 & 1.0000 / 1.0000 & 1.0000 / 1.0000 \\
+MCWF ($\omega=0.05, \lambda_0=0.00$) & 0.163 & 0.390 & 0.2940 & 0.0969 & Mean $\ell_2$ Err (c128 / c64) & $4.68\text{e-}13$ / $1.08\text{e-}6$ & $3.00\text{e-}13$ / $1.24\text{e-}6$ & $1.58\text{e-}12$ / $1.30\text{e-}6$ \\
+MCWF ($\omega=0.05, \lambda_0=0.02$) & 0.163 & 0.390 & 0.2941 & 0.0992 & Max $\ell_2$ Err (c128) & $2.52\times 10^{-12}$ & $2.72\times 10^{-12}$ & $7.84\times 10^{-12}$ \\
+MCWF ($\omega=0.10, \lambda_0=0.00$) & 0.163 & 0.396 & 0.2946 & 0.1518 & Mean Kendall $\tau$ (c128) & 0.9999992 & 0.9999998 & 0.9999999 \\
+MCWF ($\omega=0.10, \lambda_0=0.02$) & 0.163 & 0.400 & 0.2940 & 0.1536 & Max $\|A\|_1/\|A\|_\infty$ vs.\ Spectral & 688.5 / 64.7 & 1{,}002.2 / 70.6 & 1{,}400.0 / 70.6 \\
+MCWF ($\omega=0.20, \lambda_0=0.00$) & \textbf{0.175} & 0.396 & 0.2960 & 0.2298 & Dense \texttt{matrix\_exp} L4 (ms/q) & 51.8 & 78.5 & 288.7 ($5.6\times$) \\
+\textbf{MCWF ($\omega=0.20, \lambda_0=0.02$)} & \textbf{0.175} & \textbf{0.404} & \textbf{0.2986} & 0.2307 & Sparse Arnoldi c128 (ms/q) & 2{,}713.2 & 2{,}931.3 & 3{,}142.8 ($1.16\times$) \\
+Query-Cond-PPR-Dir ($\omega=1.0$) & 0.133 & 0.336 & 0.2465 & 0.5511 & Sparse Arnoldi c64 (ms/q) & 2{,}761.9 & 2{,}916.0 & 3{,}129.7 ($1.13\times$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_diagnostics_pareto.pdf}
+\caption{(a) Open-quantum ENAQT inverted-U peak across $\omega \in [0, 1]$ under 512 exact-propagator MCWF trajectories ($N=120$ CWQ). (b) Sparse Arnoldi Krylov exactness ($1.0000$ top-20 Jaccard, $\max\ell_2 \le 7.84\times 10^{-12}$ on $\max\deg=1{,}840$ hubs) and NVIDIA L4 scaling crossover vs.\ dense \texttt{matrix\_exp}.}
+\label{fig:pareto}
+\end{figure*}
+
+\subsection{Subgraph Coverage Scaling, Published Baselines \& Hop Stratification}
+\label{sec:scaling_hops}
+We benchmarked coverage ceilings, multi-hop decay, and hardware latency parity on identical beam-pruned subgraphs across $n_q \in \{300, 600, 1{,}000\}$, comparing against \texttt{QAFD-RAG} \cite{qafd2026}, \texttt{HippoRAG2-PPR} \cite{gutierrez2025hipporag2}, PyTorch CUDA sparse-CSR \texttt{Query-Cond-PPR-Bidir-GPU}, and Stage~2 equal-budget hybrid controls (Tables~\ref{tab:scaling_baselines}--\ref{tab:hop_latency}, Fig.~\ref{fig:cov_hops}). Raising $n_q$ from $300 \to 600 \to 1{,}000$ lifts CWQ gold coverage from $46.05\%$ ($1{,}626$) $\to 53.95\%$ ($1{,}905$) $\to 59.08\%$ ($2{,}086$), and WebQSP coverage from $65.72\%$ ($1{,}070$) $\to 69.29\%$ ($1{,}128$) $\to 71.87\%$ ($1{,}170$). At $n_q=300$ on CWQ, \texttt{DCQW-Resolvent-GPU} achieves the highest R@5 ($0.380$), R@20 ($0.643$), R@50 ($0.811$), MRR ($0.242$), and NDCG@5 ($0.247$), outperforming \texttt{Query-Cond-PPR-Bidir-GPU}, \texttt{QAFD-RAG}, and \texttt{HippoRAG2-PPR} across all three caps ($p<0.001$). It also surpasses \texttt{DCQW-Prized-PCST} ($0.231$) and \texttt{PCST-Cosine-TieBreak} ($0.234$). At $n_q \in \{600, 1{,}000\}$, greedy tree selection (\texttt{PCST-Cosine-TieBreak} $0.213 / 0.201$ MRR and \texttt{CTRW-Prized-PCST} $0.204 / 0.192$) resists distractor dilution better than pure continuous walks (\texttt{DCQW-Prized-PCST} $0.192 / 0.179$, which still beats \texttt{PCST-Fast-Exact} $0.147 / 0.138$ at $p_{\mathrm{Holm}}<0.0001$). As shown in Table~\ref{tab:hop_latency}, DCQW leads on 1-hop queries ($0.467$ R@5 / $0.290$ MRR) and outperforms all Markov controls on 2-hop queries ($0.071$ vs.\ $0.048\text{--}0.057$), while \texttt{QAFD-RAG} and \texttt{PCST-Proxy} better preserve sparse 2/3-hop chains. Finally, end-to-end timing shows that BGE dense encoding ($2.82\text{--}3.14\text{ s}$) accounts for $>86\%$ of retrieval latency, leaving dense DCQW solver overhead at $2.06\%$ ($n_q=300$) to $13.9\%$ ($n_q=1{,}000$).
+
+\begin{table*}[t]
+\centering
+\caption{Beam-Pruned Coverage Scaling ($n_q \in \{300, 600, 1{,}000\}$) and Published Baselines Across Full RoG-CWQ ($3{,}531$) and RoG-WebQSP ($1{,}628$). Bottom block per CWQ cap reports Stage~2 equal-budget hybrid controls on the identical beam subgraphs.}
+\label{tab:scaling_baselines}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc|ccccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Cap}} & \multirow{2}{*}{\textbf{Method}} & \multicolumn{7}{c|}{\textbf{CWQ Beam Coverage ($1{,}626 \to 1{,}905 \to 2{,}086$)}} & \multicolumn{7}{c}{\textbf{WebQSP Beam Coverage ($1{,}070 \to 1{,}128 \to 1{,}170$)}} \\
+ & & \textbf{R@1} & \textbf{R@5} & \textbf{R@20} & \textbf{R@50} & \textbf{MRR} & \textbf{NDCG} & \textbf{All-MRR} & \textbf{R@1} & \textbf{R@5} & \textbf{R@20} & \textbf{R@50} & \textbf{MRR} & \textbf{NDCG} & \textbf{All-MRR} \\
+\midrule
+\multirow{9}{*}{$300$}
+ & \textbf{DCQW-Resolvent-GPU*} & 0.095 & \textbf{0.380} & \textbf{0.643} & \textbf{0.811} & \textbf{0.242} & \textbf{0.247} & \textbf{0.111} & 0.052 & 0.207 & 0.478 & 0.708 & 0.235 & 0.177 & 0.155 \\
+ & Query-Cond-PPR-Bidir-GPU* & 0.049 & 0.283 & 0.615 & 0.806 & 0.177 & 0.169 & 0.082 & 0.043 & 0.243 & 0.519 & 0.703 & 0.226 & 0.179 & 0.149 \\
+ & Query-Cond-CTRW-Tuned & 0.092 & 0.322 & 0.614 & 0.798 & 0.223 & 0.217 & 0.103 & 0.064 & 0.274 & 0.550 & 0.745 & 0.256 & 0.206 & 0.168 \\
+ & QAFD-RAG & 0.067 & 0.289 & 0.541 & 0.711 & 0.190 & 0.184 & 0.087 & 0.070 & 0.276 & 0.504 & 0.665 & 0.265 & 0.214 & 0.174 \\
+ & HippoRAG2-PPR & 0.059 & 0.287 & 0.613 & 0.784 & 0.185 & 0.176 & 0.085 & 0.046 & 0.252 & 0.496 & 0.674 & 0.232 & 0.188 & 0.152 \\
+ & PCST-Proxy & 0.104 & 0.325 & 0.613 & 0.762 & 0.234 & 0.224 & 0.108 & \textbf{0.203} & \textbf{0.404} & \textbf{0.614} & \textbf{0.773} & \textbf{0.456} & \textbf{0.400} & \textbf{0.300} \\
+ & \textit{Stage~2: DCQW-Prized-PCST} & 0.098 & 0.337 & 0.592 & 0.744 & 0.231 & 0.229 & 0.106 & --- & --- & --- & --- & --- & --- & --- \\
+ & \textit{Stage~2: CTRW-Prized-PCST} & \textbf{0.106} & 0.319 & 0.536 & 0.690 & 0.226 & 0.222 & 0.104 & --- & --- & --- & --- & --- & --- & --- \\
+ & \textit{Stage~2: PCST-CosTie / Fast-Exact} & 0.104/0.071 & 0.326/0.210 & 0.615/0.424 & 0.764/0.593 & 0.234/0.169 & 0.225/0.149 & 0.108/0.078 & --- & --- & --- & --- & --- & --- & --- \\
+\midrule
+\multirow{9}{*}{$600$}
+ & \textbf{DCQW-Resolvent-GPU*} & 0.065 & \textbf{0.289} & \textbf{0.559} & 0.724 & 0.186 & 0.181 & 0.100 & 0.051 & 0.191 & 0.419 & 0.629 & 0.215 & 0.161 & 0.149 \\
+ & Query-Cond-PPR-Bidir-GPU* & 0.040 & 0.236 & 0.539 & \textbf{0.735} & 0.152 & 0.140 & 0.082 & 0.040 & 0.210 & 0.487 & 0.651 & 0.205 & 0.155 & 0.142 \\
+ & Query-Cond-CTRW-Tuned & 0.079 & 0.281 & 0.534 & 0.724 & 0.195 & 0.188 & 0.105 & 0.054 & 0.245 & 0.517 & 0.713 & 0.235 & 0.183 & 0.163 \\
+ & QAFD-RAG & 0.054 & 0.243 & 0.501 & 0.648 & 0.163 & 0.152 & 0.088 & 0.056 & 0.228 & 0.472 & 0.630 & 0.229 & 0.177 & 0.159 \\
+ & HippoRAG2-PPR & 0.044 & 0.244 & 0.528 & 0.716 & 0.156 & 0.146 & 0.084 & 0.041 & 0.224 & 0.470 & 0.635 & 0.210 & 0.165 & 0.145 \\
+ & PCST-Proxy & 0.092 & 0.286 & 0.556 & 0.709 & \textbf{0.213} & 0.198 & \textbf{0.115} & \textbf{0.192} & \textbf{0.384} & \textbf{0.578} & \textbf{0.724} & \textbf{0.438} & \textbf{0.384} & \textbf{0.303} \\
+ & \textit{Stage~2: DCQW-Prized-PCST} & 0.085 & 0.272 & 0.510 & 0.659 & 0.192 & 0.184 & 0.104 & --- & --- & --- & --- & --- & --- & --- \\
+ & \textit{Stage~2: CTRW-Prized-PCST} & \textbf{0.095} & 0.290 & 0.478 & 0.632 & 0.204 & \textbf{0.200} & 0.110 & --- & --- & --- & --- & --- & --- & --- \\
+ & \textit{Stage~2: PCST-CosTie / Fast-Exact} & 0.092/0.059 & 0.286/0.177 & 0.557/0.350 & 0.713/0.511 & \textbf{0.213}/0.147 & 0.199/0.126 & \textbf{0.115}/0.079 & --- & --- & --- & --- & --- & --- & --- \\
+\midrule
+\multirow{9}{*}{$1000$}
+ & \textbf{DCQW-Resolvent-GPU*} & 0.061 & 0.260 & 0.521 & 0.682 & 0.172 & 0.164 & 0.102 & 0.050 & 0.184 & 0.385 & 0.585 & 0.213 & 0.158 & 0.153 \\
+ & Query-Cond-PPR-Bidir-GPU* & 0.039 & 0.209 & 0.494 & \textbf{0.698} & 0.139 & 0.125 & 0.082 & 0.040 & 0.197 & 0.444 & 0.620 & 0.194 & 0.144 & 0.140 \\
+ & Query-Cond-CTRW-Tuned & 0.068 & 0.262 & 0.504 & 0.690 & 0.177 & 0.171 & 0.105 & 0.051 & 0.236 & 0.502 & 0.691 & 0.225 & 0.175 & 0.162 \\
+ & QAFD-RAG & 0.045 & 0.211 & 0.475 & 0.633 & 0.144 & 0.129 & 0.085 & 0.044 & 0.214 & 0.461 & 0.620 & 0.210 & 0.159 & 0.151 \\
+ & HippoRAG2-PPR & 0.040 & 0.209 & 0.487 & 0.665 & 0.141 & 0.127 & 0.083 & 0.040 & 0.207 & 0.443 & 0.619 & 0.196 & 0.150 & 0.141 \\
+ & PCST-Proxy & 0.086 & 0.265 & 0.526 & 0.678 & \textbf{0.201} & 0.185 & \textbf{0.119} & \textbf{0.190} & \textbf{0.376} & \textbf{0.561} & \textbf{0.696} & \textbf{0.431} & \textbf{0.378} & \textbf{0.310} \\
+ & \textit{Stage~2: DCQW-Prized-PCST} & 0.081 & 0.260 & 0.486 & 0.625 & 0.179 & 0.172 & 0.106 & --- & --- & --- & --- & --- & --- & --- \\
+ & \textit{Stage~2: CTRW-Prized-PCST} & \textbf{0.094} & \textbf{0.275} & 0.450 & 0.600 & 0.192 & \textbf{0.189} & 0.113 & --- & --- & --- & --- & --- & --- & --- \\
+ & \textit{Stage~2: PCST-CosTie / Fast-Exact} & 0.086/0.058 & 0.265/0.160 & \textbf{0.527}/0.324 & 0.680/0.464 & \textbf{0.201}/0.138 & 0.185/0.116 & \textbf{0.119}/0.081 & --- & --- & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Hop-Stratified CWQ Retrieval (Shortest Gold Distance at $n_q \in \{300, 600\}$) and Stage-Wise GPU Latency Decomposition.}
+\label{tab:hop_latency}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|cc|cc|cc||l|cccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method (CWQ)}} & \multicolumn{2}{c|}{\textbf{1-Hop ($n=1{,}271/1{,}423$)}} & \multicolumn{2}{c|}{\textbf{2-Hop ($n=345/462$)}} & \multicolumn{2}{c||}{\textbf{3-Hop ($n=10/19$)}} & \multirow{2}{*}{\textbf{Stage ($n_q=300/600/1{,}000$)}} & \multicolumn{2}{c}{\textbf{CWQ ms/q}} & \multicolumn{2}{c}{\textbf{WebQSP ms/q}} \\
+ & \textbf{300 R5/MRR} & \textbf{600 R5/MRR} & \textbf{300 R5/MRR} & \textbf{600 R5/MRR} & \textbf{300 R5/MRR} & \textbf{600 R5/MRR} & & \textbf{300} & \textbf{1000} & \textbf{300} & \textbf{1000} \\
+\midrule
+\textbf{DCQW-Resolvent-GPU} & \textbf{0.467}/\textbf{0.290} & \textbf{0.375}/0.233 & 0.068/0.071 & 0.036/0.048 & 0.000/0.026 & 0.000/0.023 & BGE Node/Edge Encode (GPU) & 2{,}818.0 & 2{,}936.3 & 3{,}135.2 & 3{,}113.1 \\
+Query-Cond-PPR-Bidir-GPU & 0.355/0.214 & 0.309/0.190 & 0.025/0.048 & 0.020/0.041 & 0.000/0.022 & 0.000/0.025 & DCQW Resolvent Solver (GPU) & 59.5 & 478.4 & 58.0 & 482.2 \\
+Query-Cond-CTRW-Tuned & 0.405/0.270 & 0.368/\textbf{0.246} & 0.026/0.055 & 0.023/0.044 & 0.000/0.029 & 0.053/0.031 & PPR-Bidir-GPU Sparse (GPU) & 25.1 & 28.8 & 23.7 & 32.2 \\
+QAFD-RAG & 0.346/0.218 & 0.301/0.193 & 0.089/0.090 & 0.070/0.079 & 0.000/0.058 & 0.053/0.044 & Path-Guided Context (CPU) & 10.2 & 22.5 & 9.7 & 23.8 \\
+HippoRAG2-PPR & 0.355/0.221 & 0.316/0.193 & 0.048/0.057 & 0.030/0.045 & 0.000/0.030 & 0.053/0.028 & Total End-to-End (DCQW) & 2{,}887.7 & 3{,}437.2 & 3{,}202.9 & 3{,}619.1 \\
+PCST-Proxy & 0.346/0.257 & 0.317/0.242 & \textbf{0.250}/\textbf{0.150} & \textbf{0.192}/\textbf{0.128} & \textbf{0.300}/\textbf{0.200} & \textbf{0.211}/\textbf{0.099} & Solver Share of E2E (\%) & 2.06\% & 13.9\% & 1.81\% & 13.3\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig8_coverage_and_hops.pdf}
+\caption{Coverage scaling \& published baselines: (a) gold-answer subgraph coverage across $n_q \in \{300, 600, 1{,}000\}$, (b) CWQ MRR across published baselines and Stage~2 hybrids, and (c) CWQ hop-stratified MRR at $n_q=300$.}
+\label{fig:cov_hops}
+\end{figure*}
+
+\subsection{Zero-Shot Cross-KG Transfer \& Supervised Neural Baselines}
+To test whether training-free spectral and quantum propagation generalizes better across graph schemas than learned neural retrievers, we first trained two supervised GNN baselines strictly on CWQ training data ($1{,}379$ train and $303$ validation queries, excluding every borrowed WebQSP validation ID): (i) \textbf{SubgraphRAG-DDE} \cite{subgraphrag2024} ($19{,}073$ parameters, best $\mathrm{val\_MRR}=0.5479$ at $\text{dim}=128, \text{lr}=10^{-3}$) and (ii) \textbf{InHouse-QGAT} ($44{,}313$ parameters, best $\mathrm{val\_MRR}=0.6794$). All models were then evaluated zero-shot (with fixed CWQ hyperparameters for DCQW and classical controls) on WebQSP ($1{,}081/1{,}628$) and on two non-Freebase multi-hop document graphs built from zero-leakage entity-mention triples: \textbf{2WikiMultihopQA} \cite{ho20202wiki} (\path{framolfese/2WikiMultihopQA}, $13{,}338$ triples, $870/1{,}000$ covered, $87.0\%$) and \textbf{MuSiQue} \cite{trivedi2022musique} (\path{bdsaglam/musique}, $16{,}713$ triples, $609/1{,}000$ covered, $60.9\%$) (Table~\ref{tab:crosskg_transfer}, Fig.~\ref{fig:crosskg_qa}a).
+
+Three key observations emerge from Table~\ref{tab:crosskg_transfer}:
+(1) \textbf{Supervised GNNs vs.\ Training-Free Stability:} On in-domain Freebase, supervised GNNs perform strongly (\texttt{InHouse-QGAT} $0.5626$ on CWQ and $0.4925$ on WebQSP; \texttt{SubgraphRAG-DDE} $0.4224$ and $0.4208$). When applied zero-shot to external document graphs, however, both drop sharply: on \textbf{2WikiMultihopQA}, \texttt{DCQW-Resolvent-GPU} ($0.5887$) outperforms both \texttt{SubgraphRAG-DDE} ($0.5235$, $+0.0652$, $p_{\mathrm{Holm}}<0.0001$) and \texttt{InHouse-QGAT} ($0.5416$, $+0.0471$, $p_{\mathrm{Holm}}<0.0001$); on \textbf{MuSiQue}, both supervised GNNs fall \textit{below} the unparameterized \texttt{Plain-Cosine} baseline ($0.3872$), with \texttt{DCQW-Resolvent-GPU} ($0.4296$) again beating \texttt{SubgraphRAG-DDE} ($0.2825$, $+0.1471$, $p_{\mathrm{Holm}}<0.0001$) and \texttt{InHouse-QGAT} ($0.3773$, $+0.0523$, $p_{\mathrm{Holm}}=0.0045$).
+(2) \textbf{Bridge-Entity Query Gating:} Removing query-gating (\texttt{DCQW-NoGate}, setting $\beta=\mu_{\mathrm{hub}}=0$) improves performance on \textbf{2WikiMultihopQA} ($0.6013$ vs.\ $0.5887$, $\Delta=+0.0126, p_{\mathrm{Holm}}=0.0020$), confirming our hypothesis that when bridge and answer entities lack lexical overlap with the question text, node-alignment damping suppresses valid multi-hop bridges.
+(3) \textbf{Topological Regime Boundary:} On sparse, hub-free Wikipedia document graphs, classical bidirectional and continuous-time walks (\texttt{Query-Cond-PPR-Bidir-Tuned} $0.6550$ on 2Wiki; \texttt{Query-Cond-CTRW-Tuned} $0.4857$ on MuSiQue) perform best. By contrast, DCQW is most effective under Freebase-style scale-free hub traps ($p_{\mathrm{Holm}}<0.0001$), whereas simpler Markov walks suffice on low-degree document graphs.
+
+\begin{table*}[t]
+\centering
+\caption{In-Domain Freebase vs.\ Zero-Shot Cross-KG Transfer Across Non-Freebase Document Graphs (\texttt{2WikiMultihopQA} and \texttt{MuSiQue}). Neural baselines are supervised on CWQ train ($1{,}379$ queries); all training-free methods use fixed CWQ validation parameters unchanged.}
+\label{tab:crosskg_transfer}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc|ccc|ccc|ccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{3}{c|}{\textbf{CWQ (In-Dom., $1{,}851$)}} & \multicolumn{3}{c|}{\textbf{WebQSP ($1{,}081$)}} & \multicolumn{3}{c|}{\textbf{2Wiki ($870/1{,}000$, Zero-Shot)}} & \multicolumn{3}{c}{\textbf{MuSiQue ($609/1{,}000$, Zero-Shot)}} \\
+ & \textbf{R@1} & \textbf{R@5} & \textbf{MRR} & \textbf{R@1} & \textbf{R@5} & \textbf{MRR} & \textbf{R@1} & \textbf{R@5} & \textbf{MRR} & \textbf{R@1} & \textbf{R@5} & \textbf{MRR} \\
+\midrule
+InHouse-QGAT (CWQ-Sup.) & \textbf{0.373} & \textbf{0.662} & \textbf{0.5626} & 0.191 & \textbf{0.495} & \textbf{0.4925} & 0.384 & 0.653 & 0.5416 & 0.225 & 0.436 & 0.3773 \\
+SubgraphRAG-DDE (CWQ-Sup.) & 0.233 & 0.546 & 0.4224 & 0.147 & 0.411 & 0.4208 & 0.361 & 0.652 & 0.5235 & 0.168 & 0.325 & 0.2825 \\
+\midrule
+\textbf{DCQW-Prized-PCST} & 0.146 & 0.379 & 0.2806 & 0.099 & 0.344 & 0.3251 & 0.352 & 0.727 & 0.5635 & 0.215 & 0.617 & 0.4358 \\
+\textbf{DCQW-Resolvent-GPU} & 0.132 & 0.366 & 0.2648 & 0.072 & 0.268 & 0.2741 & 0.367 & 0.747 & 0.5887 & 0.229 & 0.594 & 0.4296 \\
+DCQW-NoGate ($\beta=\mu_{\mathrm{hub}}=0$) & 0.130 & 0.356 & 0.2610 & 0.074 & 0.263 & 0.2730 & 0.379 & 0.761 & 0.6013 & 0.221 & 0.589 & 0.4238 \\
+PPR-Bidir-Prized-PCST & 0.144 & 0.373 & 0.2782 & 0.146 & 0.379 & 0.3769 & 0.406 & 0.774 & 0.6133 & 0.252 & 0.596 & 0.4661 \\
+CTRW-Prized-PCST & 0.147 & 0.361 & 0.2744 & 0.144 & 0.369 & 0.3670 & 0.395 & 0.759 & 0.6003 & \textbf{0.273} & 0.606 & 0.4785 \\
+PCST-Cosine-TieBreak & 0.119 & 0.358 & 0.2615 & \textbf{0.217} & 0.443 & 0.4871 & 0.398 & 0.731 & 0.5838 & 0.239 & 0.568 & 0.4365 \\
+PCST-Fast-Exact & 0.090 & 0.267 & 0.2156 & 0.146 & 0.322 & 0.3458 & 0.345 & 0.653 & 0.5223 & 0.233 & 0.468 & 0.4051 \\
+Query-Cond-CTRW-Tuned & 0.131 & 0.334 & 0.2542 & 0.099 & 0.298 & 0.2883 & 0.415 & 0.803 & 0.6344 & 0.270 & \textbf{0.631} & \textbf{0.4857} \\
+Query-Cond-PPR-Bidir-Tuned & 0.098 & 0.308 & 0.2253 & 0.076 & 0.284 & 0.2689 & \textbf{0.434} & \textbf{0.816} & \textbf{0.6550} & 0.240 & 0.593 & 0.4549 \\
+Plain-Cosine & 0.048 & 0.214 & 0.1662 & 0.101 & 0.256 & 0.2683 & 0.328 & 0.634 & 0.4962 & 0.217 & 0.449 & 0.3872 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Full-Split Unified \texttt{vLLM} Downstream QA, Error Taxonomy \& Case Studies}
+To eliminate backend mismatch and prompt-formatting bias, we evaluated all 12 arms under a single \texttt{vLLM} FP16 backend with model-specific chat templates (\texttt{tok.apply\_chat\_template}) on full CWQ ($1{,}851/3{,}531$) and WebQSP ($1{,}081/1{,}628$) using \path{Qwen/Qwen2.5-7B-Instruct} and \texttt{NousResearch/\allowbreak Meta-Llama-3.1-8B-Instruct} (Table~\ref{tab:llm_qa}, Fig.~\ref{fig:crosskg_qa}b). Enabling Llama's chat template removed earlier verbosity artifacts, lifting CWQ Token F1 to $0.406\text{--}0.453$ and Hit@1 to $0.4160$, closely tracking Qwen. Out-of-subgraph queries ($1{,}680$ CWQ; $547$ WebQSP) receive a cached Closed-Book parametric fallback once per LLM to report uninflated all-query scores. We report Strict Exact Match (\textbf{EM}), normalized substring and alias \textbf{Hit@1}, and \textbf{Token F1}, with paired bootstrap Holm--Bonferroni tests ($2{,}000$ resamples) against \texttt{DCQW-Prized-PCST}.
+
+\begin{table*}[t]
+\centering
+\caption{Full-Split Unified \texttt{vLLM} FP16 Downstream QA (\texttt{RoG-cwq} $1{,}851/3{,}531$; \texttt{RoG-webqsp} $1{,}081/1{,}628$). $p_{\mathrm{Holm}}$ compares Hit@1 against \texttt{DCQW-Prized-PCST}. \texttt{Plain-Cosine} uses $+44\%$ more tokens on CWQ ($602\text{--}611$ vs.\ $404\text{--}429$) via disconnected flat triples; \texttt{Oracle-Path} measures reader ceiling.}
+\label{tab:llm_qa}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc|cccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{LLM Backbone}} & \multirow{2}{*}{\textbf{Retriever Arm}} & \multicolumn{6}{c|}{\textbf{Full CWQ ($1{,}851$ In-Subg / $3{,}531$ Total)}} & \multicolumn{6}{c}{\textbf{Full WebQSP ($1{,}081$ In-Subg / $1{,}628$ Total)}} \\
+ & & \textbf{EM} & \textbf{Hit@1} & \textbf{F1} & \textbf{Toks} & \textbf{All-H@1} & \boldmath$p_{\mathrm{Holm}}$ & \textbf{EM} & \textbf{Hit@1} & \textbf{F1} & \textbf{Toks} & \textbf{All-H@1} & \boldmath$p_{\mathrm{Holm}}$ \\
+\midrule
+\multirow{12}{*}{\texttt{Qwen2.5-7B-Instruct}}
+ & \textbf{DCQW-Prized-PCST} & \textbf{0.4214} & \textbf{0.4279} & \textbf{0.4801} & 423 & \textbf{0.3101} & --- & 0.5532 & 0.5717 & 0.5921 & 455 & 0.4926 & --- \\
+ & PPR-Bidir-Prized-PCST & 0.4155 & 0.4219 & 0.4689 & 429 & 0.3070 & 1.0000 & 0.5698 & 0.5948 & 0.6090 & 454 & 0.5080 & 0.0900 \\
+ & PCST-Cosine-TieBreak & 0.4127 & 0.4203 & 0.4633 & 428 & 0.3061 & 1.0000 & 0.5967 & 0.6152 & 0.6348 & 446 & 0.5215 & 0.0060 \\
+ & PCST-Proxy & 0.4111 & 0.4187 & 0.4619 & 428 & 0.3053 & 1.0000 & \textbf{0.6004} & \textbf{0.6189} & \textbf{0.6374} & 445 & \textbf{0.5240} & 0.0035 \\
+ & CTRW-Prized-PCST & 0.4068 & 0.4138 & 0.4600 & 428 & 0.3027 & 0.4760 & 0.5587 & 0.5809 & 0.5992 & 460 & 0.4988 & 0.5625 \\
+ & \textbf{DCQW-Resolvent-GPU} & 0.3830 & 0.3879 & 0.4485 & \textbf{416} & 0.2892 & $<$0.0001 & 0.4884 & 0.5005 & 0.5497 & \textbf{432} & 0.4453 & $<$0.0001 \\
+ & Query-Cond-CTRW-Tuned & 0.3717 & 0.3766 & 0.4331 & 425 & 0.2832 & $<$0.0001 & 0.5375 & 0.5569 & 0.5802 & 453 & 0.4828 & 0.5625 \\
+ & Query-Cond-PPR-Bidir-Tuned & 0.3679 & 0.3733 & 0.4366 & 417 & 0.2815 & $<$0.0001 & 0.5356 & 0.5467 & 0.5805 & 437 & 0.4760 & 0.3980 \\
+ & PCST-Fast-Exact & 0.3549 & 0.3614 & 0.4159 & 444 & 0.2753 & $<$0.0001 & 0.5384 & 0.5597 & 0.5822 & 465 & 0.4846 & 0.5625 \\
+ & Closed-Book (No Context) & 0.2226 & 0.2318 & 0.3234 & 0 & 0.2073 & $<$0.0001 & 0.3265 & 0.3793 & 0.4834 & 0 & 0.3649 & $<$0.0001 \\
+ & \textit{Plain-Cosine (Flat Top-24)} & \textit{0.4738} & \textit{0.4824} & \textit{0.5214} & \textit{611} & \textit{0.3387} & $<$0.0001 & \textit{0.7151} & \textit{0.7299} & \textit{0.7448} & \textit{602} & \textit{0.5977} & $<$0.0001 \\
+ & \textit{Oracle-Path (Ceiling)} & \textit{0.8747} & \textit{0.8757} & \textit{0.8861} & \textit{432} & \textit{0.5449} & --- & \textit{0.9121} & \textit{0.9158} & \textit{0.9206} & \textit{455} & \textit{0.7211} & --- \\
+\midrule
+\multirow{12}{*}{\texttt{Llama-3.1-8B-Instruct}}
+ & \textbf{DCQW-Prized-PCST} & \textbf{0.3976} & \textbf{0.4160} & \textbf{0.4532} & 404 & \textbf{0.3297} & --- & 0.5319 & 0.5523 & 0.5771 & 436 & 0.5117 & --- \\
+ & PPR-Bidir-Prized-PCST & 0.3971 & 0.4133 & 0.4485 & 410 & 0.3282 & 1.0000 & 0.5569 & 0.5772 & 0.5974 & 435 & 0.5283 & 0.0425 \\
+ & CTRW-Prized-PCST & \textbf{0.3976} & 0.4127 & 0.4490 & 409 & 0.3280 & 1.0000 & 0.5421 & 0.5634 & 0.5854 & 440 & 0.5190 & 0.4940 \\
+ & PCST-Cosine-TieBreak & 0.3895 & 0.4122 & 0.4493 & 409 & 0.3277 & 1.0000 & 0.5837 & 0.6078 & \textbf{0.6293} & \textbf{426} & 0.5485 & $<$0.0001 \\
+ & PCST-Proxy & 0.3890 & 0.4117 & 0.4486 & 409 & 0.3274 & 1.0000 & \textbf{0.5846} & \textbf{0.6087} & 0.6290 & \textbf{426} & \textbf{0.5491} & $<$0.0001 \\
+ & \textbf{DCQW-Resolvent-GPU} & 0.3749 & 0.3901 & 0.4382 & \textbf{397} & 0.3161 & 0.0600 & 0.4320 & 0.4533 & 0.4843 & 414 & 0.4459 & $<$0.0001 \\
+ & Query-Cond-PPR-Bidir-Tuned & 0.3609 & 0.3766 & 0.4188 & 398 & 0.3090 & 0.0030 & 0.4847 & 0.5116 & 0.5457 & 419 & 0.4846 & 0.0465 \\
+ & Query-Cond-CTRW-Tuned & 0.3517 & 0.3674 & 0.4063 & 405 & 0.3042 & $<$0.0001 & 0.4986 & 0.5199 & 0.5485 & 433 & 0.4902 & 0.0425 \\
+ & PCST-Fast-Exact & 0.3490 & 0.3657 & 0.4115 & 425 & 0.3033 & $<$0.0001 & 0.5190 & 0.5402 & 0.5625 & 445 & 0.5037 & 0.4940 \\
+ & Closed-Book (No Context) & 0.2420 & 0.2917 & 0.3554 & 0 & 0.2645 & $<$0.0001 & 0.2609 & 0.3978 & 0.4637 & 0 & 0.4091 & $<$0.0001 \\
+ & \textit{Plain-Cosine (Flat Top-24)} & \textit{0.4716} & \textit{0.5008} & \textit{0.5300} & \textit{602} & \textit{0.3741} & $<$0.0001 & \textit{0.6735} & \textit{0.7012} & \textit{0.7222} & \textit{592} & \textit{0.6106} & $<$0.0001 \\
+ & \textit{Oracle-Path (Ceiling)} & \textit{0.9087} & \textit{0.9244} & \textit{0.9215} & \textit{410} & \textit{0.5961} & --- & \textit{0.9223} & \textit{0.9426} & \textit{0.9365} & \textit{434} & \textit{0.7709} & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig9_crosskg_and_qa.pdf}
+\caption{(a) In-domain Freebase vs.\ zero-shot Cross-KG transfer MRR against CWQ-supervised neural baselines (\texttt{SubgraphRAG-DDE}, \texttt{InHouse-QGAT}). (b) Unified \texttt{vLLM} FP16 chat-templated CWQ downstream Hit@1 across \texttt{Qwen2.5-7B-Instruct} and \texttt{Llama-3.1-8B-Instruct}.}
+\label{fig:crosskg_qa}
+\end{figure*}
+
+\noindent\textbf{CWQ Downstream QA \& Flat-Triple Trade-Off:}
+On multi-hop CWQ, \texttt{DCQW-Prized-PCST} ranks \textbf{\#1 among all nine graph-path retrievers} across EM, Hit@1, Token F1, and All-Query Hit@1 on both \texttt{Qwen2.5-7B-Instruct} ($0.4279$ Hit@1, $0.4801$ F1) and \texttt{Llama-3.1-8B-Instruct} ($0.4160$ Hit@1, $0.4532$ F1). It significantly outperforms \texttt{Closed-Book} ($p_{\mathrm{Holm}}<0.0001$), \texttt{Query-Cond-CTRW-Tuned} ($p_{\mathrm{Holm}}<0.0001$), \texttt{Query-Cond-PPR-Bidir-Tuned} ($p_{\mathrm{Holm}}\le 0.0030$), and \texttt{PCST-Fast-Exact} ($p_{\mathrm{Holm}}<0.0001$), while remaining statistically tied with \texttt{PPR-Bidir-Prized-PCST} ($p_{\mathrm{Holm}}=1.0$) and \texttt{PCST-Cosine-TieBreak} ($p_{\mathrm{Holm}}=1.0$). Standalone \texttt{DCQW-Resolvent-GPU} also outperforms both standalone Markov controls on CWQ across both LLMs ($0.3879$ vs.\ $0.3766/0.3733$ on Qwen; $0.3901$ vs.\ $0.3674/0.3766$ on Llama). In contrast, flat disconnected top-24 triples (\texttt{Plain-Cosine}) surpass all graph-path retrievers on raw Hit@1 ($0.4824 / 0.5008$ on CWQ, $p_{\mathrm{Holm}}<0.0001$). Here, flat selection spends $+44\%\text{--}49\%$ more prompt tokens ($602\text{--}611$ vs.\ $404\text{--}429$) to maximize raw entity recall ($E_3=510\text{--}532$) rather than restricting evidence to connected seed-to-answer paths. Since \texttt{Oracle-Path} reaches $0.8757 / 0.9244$ Hit@1 using only $410\text{--}432$ tokens, path-guided serialization itself is not the bottleneck; remaining headroom lies in subgraph recall ($E_2$) and path-tree pruning ($E_3$).
+
+\begin{table*}[t]
+\centering
+\caption{Left: Disjoint CWQ Hit@1 Error Taxonomy ($E_1$: Missing Seed, $E_2$: Subgraph Miss, $E_3$: Context Cutoff, $E_4$: Reader Failure out of $3{,}531$). Right: Deterministic CWQ Case Studies.}
+\label{tab:taxonomy_cases}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc|cc||L{1.8cm} L{3.6cm} L{3.9cm}@{}}
+\toprule
+\multicolumn{5}{c||}{\textbf{CWQ Disjoint Error Taxonomy ($E_1=0$ Everywhere)}} & \multicolumn{3}{c}{\textbf{Deterministic CWQ Case Studies (Qwen / Llama)}} \\
+\textbf{Arm} & \textbf{Qwen $E_3/E_4$} & \textbf{Qwen Tot.} & \textbf{Llama $E_3/E_4$} & \textbf{Llama Tot.} & \textbf{Selection Rule} & \textbf{Query \& Gold Answer} & \textbf{Arm Predictions (\texttt{OK}/\texttt{MISS})} \\
+\midrule
+\textbf{DCQW-Prized-PCST} & \textbf{707} / 352 & 2{,}436 & \textbf{718} / 363 & 2{,}367 & \texttt{gain\_vs\_ppr} (\#1804) & \textit{Movie with music by Gabriel Yared directed by Angelina Jolie?} [\textbf{In the Land of Blood and Honey}] & \textbf{DCQW-Res \& DCQW-PCST: OK (both LLMs)}; CTRW-PCST, PCST+CosTie, PPR-Bidir, Plain-Cosine, Closed: MISS \\
+\cmidrule{6-8}
+PPR-Bidir-Prized-PCST & 761 / 309 & 2{,}447 & 764 / 322 & 2{,}372 & \texttt{gain\_vs\_ppr} (\#346) & \textit{Film directed by Angelina Jolie written by Joel Coen?} [\textbf{Unbroken}] & \textbf{DCQW-PCST: Unbroken (OK)}; PPR-Bidir, CTRW-PCST, PCST+CosTie, Plain-Cosine: None (MISS) \\
+\cmidrule{6-8}
+PCST-Cosine-TieBreak & 729 / 344 & 2{,}450 & 731 / 357 & 2{,}374 & \texttt{loss\_vs\_pcst} (\#50) & \textit{Team Peyton Manning's father played for w/ mascot Viktor the Viking?} [\textbf{Minnesota Vikings}] & \textbf{DCQW-Res: OK (both)}; PCST+CosTie, PPR-Bidir, Plain-Cosine: OK; DCQW-PCST \& CTRW-PCST: MISS (pruned) \\
+\cmidrule{6-8}
+CTRW-Prized-PCST & 785 / 300 & 2{,}462 & 790 / 297 & 2{,}373 & \texttt{seed\_sample} (\#1436) & \textit{Supreme Court of Peru has what kind of government?} [\textbf{Constitutional republic}] & \textbf{DCQW-PCST, CTRW-PCST, PCST+CosTie: OK (both)}; PPR-Bidir: Sovereign state (MISS) \\
+DCQW-Resolvent-GPU & 753 / 380 & 2{,}510 & 770 / 359 & 2{,}415 & \multicolumn{3}{l}{\textit{Taxonomy Note:} Out-of-subgraph CWQ $E_2$ is $1{,}377$ (Qwen) / $1{,}286$ (Llama) due to} \\
+Query-Cond-CTRW-Tuned & 845 / 309 & 2{,}531 & 857 / 314 & 2{,}457 & \multicolumn{3}{l}{Closed-Book answering $303/1{,}680$ (Qwen) and $394/1{,}680$ (Llama) parametrically.} \\
+Query-Cond-PPR-Bidir & 844 / 316 & 2{,}537 & 856 / 298 & 2{,}440 & \multicolumn{3}{l}{Among all 9 graph arms, \texttt{DCQW-Prized-PCST} achieves lowest $E_3$ on both LLMs.} \\
+PCST-Fast-Exact & 910 / 272 & 2{,}559 & 900 / 274 & 2{,}460 & & & \\
+\textit{Plain-Cosine / Oracle} & \textit{532/426 / 0/230} & \textit{2,335 / 1,607} & \textit{510/414 / 0/140} & \textit{2,210 / 1,426} & & & \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\noindent\textbf{Error Taxonomy \& Mechanistic Case Insights:} Disjoint error categorization ($E_1$: missing seeds; $E_2$: answer absent from the extracted subgraph and not recovered by Closed-Book; $E_3$: answer inside the subgraph but excluded from the top-24 prompt context; $E_4$: answer present in context yet misread by the LLM) shows in Table~\ref{tab:taxonomy_cases} that \texttt{DCQW-Prized-PCST} incurs the fewest context-cutoff losses ($E_3 = 707$ Qwen / $718$ Llama) among all nine graph-path retrievers. Deterministic case inspection confirms the hub-absorption mechanism: on CWQ \#1804 (\textit{Gabriel Yared / Angelina Jolie}), bidirectional PPR places generic country hubs (\textit{France}, \textit{United States of America}) at ranks 3--4, leading both Qwen and Llama to hallucinate \textit{Cold Mountain}, whereas DCQW places \textit{In the Land of Blood and Honey} at rank 3 and recovers the exact gold film on both LLMs. In contrast, CWQ \#50 shows an honest failure mode: standalone \texttt{DCQW-Resolvent-GPU} recovers \textit{Minnesota Vikings} on both LLMs, while Steiner pruning drops it in favor of high-degree NFL team edges (\textit{New Orleans Saints}).
+
+\section{Limitations \& Future Work}
+Four engineering and modeling directions follow from our evaluation. A fused CUDA or Triton kernel for Restarted Sparse Arnoldi would let its $1.16\times$ matvec scaling from $n_q=300$ to $1{,}000$ translate into $<50\text{ ms}$ wall-clock latency at $n_q \ge 1{,}000$. Hybrid context packings could combine \texttt{Plain-Cosine}'s broad $E_3$ recall with connected multi-hop provenance under matched token budgets. Adaptive or self-supervised query-gating could reduce bridge suppression on hub-free document graphs (\texttt{2Wiki}, \texttt{MuSiQue}). Finally, testing 32B--70B reasoning models alongside higher-recall first-stage subgraph extraction ($E_2$) will clarify whether these retrieval gains carry over to stronger readers.
+
+\section{Conclusion}
+We presented \textbf{DCQW-RAG}, a training-free, quantum-inspired operator framework for multi-hop knowledge graph retrieval. Built on a four-term GKSL master equation and a Quantum Resolvent Identity, the operator guarantees unconditional uniqueness, exponential mixing ($\|\rho(t)-\rho_\infty\|_1 \le 2e^{-\eta_0 t}$), exact reduction to Classical PPR ($\omega=1$), and $O(n_q)$-memory renewal evaluation. Exact-propagator MCWF analysis locates an ENAQT peak at $\omega=0.20,\lambda_0=0.02$ ($\mathrm{MRR}=0.2986$). Restarted Sparse Arnoldi further attains $1.0000$ top-$20$ Jaccard similarity and $\max\ell_2 \le 7.84\times 10^{-12}$ on hubs up to degree $1{,}840$. Under equal-budget full-split tuning, \texttt{DCQW-Prized-PCST} ranks \#1 among all graph retrievers on multi-hop CWQ ($\mathrm{MRR}=0.2806$, $+5.0\text{--}6.2\%$ R@20) and ranks \#1 among graph-path retrievers in unified \texttt{vLLM} QA across \texttt{Qwen2.5-7B-Instruct} ($0.4279$ Hit@1) and \texttt{Llama-3.1-8B-Instruct} ($0.4160$ Hit@1). Under zero-shot domain transfer to \texttt{2WikiMultihopQA} and \texttt{MuSiQue}, training-free DCQW outperforms CWQ-supervised GNNs ($+4.7\%\text{--}14.7\%$ MRR, $p_{\mathrm{Holm}}\le 0.0045$), while classical Markov walks lead on hub-free document graphs. Finally, PCST leads on 1-hop WebQSP, and flat disconnected triples spend $+44\%$ more prompt tokens in exchange for higher raw QA recall.
+
+\section*{Declarations}
+\subsection*{Author Contributions}
+G.A.M.: Conceptualization, Mathematical Formulation of Quantum Resolvent Identity and GKSL Operators, System Architecture, Project Supervision \& Manuscript Preparation.
+S.M.M.: Project Co-Supervision, Research Methodology Refinement, Formal Analysis, Resource Provisioning \& Manuscript Review \& Editing.
+D.S.: Implementation of GPU Step-Propagated, Restarted Sparse Arnoldi, and Exact-Propagator MCWF Solvers, Cross-KG and Unified \texttt{vLLM} QA Evaluation Pipelines \& Manuscript Editing.
+N.P.: Equal-Budget Validation Tuning Protocols, Ground-Truth Benchmark Auditing, Paired Bootstrap Statistical Testing \& Holm--Bonferroni Validation.
+P.G.R.: Supervised GNN Baseline Benchmarking, Error Taxonomy Audit, Determinism \& Parity Verification, and Visualization Pipeline. All authors read and approved the final manuscript.
+
+\subsection*{Funding}
+No external funding was received for this work.
+
+\subsection*{Competing Interests}
+The authors declare that they have no competing financial or non-financial interests relevant to the content of this article.
+
+\subsection*{Code and Data Availability}
+All benchmark datasets (\texttt{RoG-cwq}, \texttt{RoG-webqsp}, \texttt{2WikiMultihopQA}, and \texttt{MuSiQue}) are publicly available via Hugging Face. All solver implementations, evaluation scripts, validation-split IDs, and plotting code used to generate the figures and tables in this manuscript are publicly available at \url{https://github.com/shoyo44/DCQW-RAG}.
+
+\begin{thebibliography}{99}
+\bibitem{chaves2023} R.~Chaves, B.~Chagas, and G.~Coutinho, ``Why and how to add direction to a quantum walk,'' \textit{Quantum Information Processing}, arXiv:2203.13857, 2022/2023.
+\bibitem{tong2022pt} W.~Tong \textit{et al.}, ``Experimental parity-time symmetry quantum walks on a directed graph,'' arXiv:1912.08411, 2019/2022.
+\bibitem{sanchez2012} E.~S\'anchez-Burillo \textit{et al.}, ``Quantum navigation and ranking in complex networks,'' \textit{Scientific Reports}, vol.~2, art.~605, 2012.
+\bibitem{garnerone2012} S.~Garnerone, ``Thermodynamic formalism for dissipative quantum walks,'' \textit{Phys.\ Rev.\ A}, vol.~86, p.~032342, 2012 (arXiv:1205.5744).
+\bibitem{dudhe2024} N.~Dudhe and C.~Benjamin, ``Resolving degeneracies in Google search via quantum stochastic walks,'' \textit{J.\ Stat.\ Mech.}, 013402, 2024 (arXiv:2207.11429).
+\bibitem{lee2026vqil} S.~Lee \textit{et al.}, ``VQIL: Visible quantum interference learning for perturbation response ranking on graphs,'' arXiv:2610.13689, 2026.
+\bibitem{gutierrez2024hipporag} B.~Jim\'enez Guti\'errez \textit{et al.}, ``HippoRAG: Neurobiologically inspired long-term memory for large language models,'' \textit{NeurIPS}, 2024 (arXiv:2405.14831).
+\bibitem{gutierrez2025hipporag2} B.~Jim\'enez Guti\'errez \textit{et al.}, ``From RAG to memory (HippoRAG~2),'' arXiv:2502.14802, 2025.
+\bibitem{guo2024lightrag} Z.~Guo \textit{et al.}, ``LightRAG: Simple and fast retrieval-augmented generation,'' arXiv:2410.05779, 2024.
+\bibitem{he2024gretriever} X.~He \textit{et al.}, ``G-Retriever: Retrieval-augmented generation for textual graph understanding and question answering,'' \textit{NeurIPS}, 2024.
+\bibitem{hegde2015pcst} C.~Hegde, P.~Indyk, and L.~Schmidt, ``A nearly-linear time framework for graph-structured sparsity,'' \textit{ICML}, 2015 (\texttt{pcst\_fast}).
+\bibitem{six2025dagr} V.~Six, E.~Dufraisse, and G.~de~Chalendar, ``Decompositional reasoning for graph retrieval with LLMs (DAGR),'' arXiv:2506.13380, 2025.
+\bibitem{wang2026sprig} Q.~Wang, ``Democratizing GraphRAG: Linear, CPU-only graph retrieval for multi-hop QA,'' arXiv:2602.23372, 2026.
+\bibitem{zarrinkia2026} Y.~Zarrinkia, V.~Srinivasan, and A.~Thomo, ``The reasoning bottleneck in Graph-RAG,'' arXiv:2603.14045, 2026.
+\bibitem{makarov2026qasa} I.~Makarov and M.~Glybovets, ``Query-aware spreading activation for multi-hop retrieval over knowledge graphs,'' arXiv:2606.30133, 2026.
+\bibitem{qafd2026} Z.~Zhou \textit{et al.}, ``Query-aware flow diffusion for graph-based RAG with retrieval guarantees,'' \textit{ICLR}, 2026 (arXiv:2605.18775).
+\bibitem{subgraphrag2024} M.~Li \textit{et al.}, ``Simple is effective: The roles of graphs and large language models in knowledge-graph-based retrieval-augmented generation (SubgraphRAG),'' \textit{ICLR}, 2025 (arXiv:2410.20724).
+\bibitem{gnnrag2024} C.~Mavromatis and G.~Karypis, ``GNN-RAG: Graph neural retrieval for large language model reasoning,'' arXiv:2405.20139, 2024.
+\bibitem{ho20202wiki} X.~Ho \textit{et al.}, ``Constructing a multi-hop QA dataset for comprehensive evaluation of reasoning steps (2WikiMultihopQA),'' \textit{COLING}, 2020.
+\bibitem{trivedi2022musique} H.~Trivedi \textit{et al.}, ``MuSiQue: Multihop questions via single-hop question composition,'' \textit{TACL}, vol.~10, pp.~539--554, 2022.
+\end{thebibliography}
+
+\appendices
+\section{Complete Mathematical Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Theorem 1 (Uniqueness, Resolvent Identity, and Exponential Mixing)}
+Let $\mathcal{L}_{\mathrm{reset}}(\rho) := \eta_0 \sum_{u\in\mathcal{V}_q} \mathcal{D}[|\psi_q\rangle\langle u|](\rho)$ with $\eta_0 > 0$. Expanding the GKSL dissipator and using $\sum_{u\in\mathcal{V}_q}|u\rangle\langle u| = I_{n_q}$ and $\langle\psi_q|\psi_q\rangle = 1$:
+\begin{align*}
+  \mathcal{L}_{\mathrm{reset}}(\rho)
+  &= \eta_0 \sum_{u\in\mathcal{V}_q} \Big( |\psi_q\rangle\langle u|\rho|u\rangle\langle\psi_q| \\
+  &\qquad\quad - \tfrac{1}{2}|u\rangle\langle\psi_q|\psi_q\rangle\langle u|\rho - \tfrac{1}{2}\rho|u\rangle\langle\psi_q|\psi_q\rangle\langle u| \Big) \\
+  &= \eta_0 \Big( \Big(\sum_{u\in\mathcal{V}_q}\langle u|\rho|u\rangle\Big)|\psi_q\rangle\langle\psi_q| - \tfrac{1}{2}I_{n_q}\rho - \tfrac{1}{2}\rho I_{n_q} \Big) \\
+  &= \eta_0\big(\operatorname{Tr}(\rho)|\psi_q\rangle\langle\psi_q| - \rho\big).
+\end{align*}
+On any density matrix ($\operatorname{Tr}\rho = 1$), $\mathcal{L}_q(\rho) = \mathcal{L}_0(\rho) - \eta_0\rho + \eta_0|\psi_q\rangle\langle\psi_q|$. Since $\mathcal{L}_0$ generates a completely positive trace-preserving (CPTP) semigroup $\{e^{\mathcal{L}_0 t}\}_{t\ge 0}$, variation of parameters (Duhamel's formula) gives for any initial state $\rho(0)$:
+\begin{align*}
+  \rho(t) &= e^{\mathcal{L}_q t}(\rho(0)) = e^{-\eta_0 t} e^{\mathcal{L}_0 t}(\rho(0)) \\
+  &\quad + \eta_0 \int_0^t e^{-\eta_0 \tau}\,e^{\mathcal{L}_0 \tau}\!\big(|\psi_q\rangle\langle\psi_q|\big)\,d\tau.
+\end{align*}
+Because $e^{\mathcal{L}_0 \tau}$ is trace-norm contractive ($\|e^{\mathcal{L}_0 \tau}(X)\|_1 \le \|X\|_1$) and $\||\psi_q\rangle\langle\psi_q|\|_1 = 1$, the improper integral $\rho_\infty := \eta_0 \int_0^\infty e^{-\eta_0 \tau} e^{\mathcal{L}_0 \tau}(|\psi_q\rangle\langle\psi_q|)\,d\tau$ converges absolutely in trace norm, satisfies $\rho_\infty \succeq 0$, $\operatorname{Tr}(\rho_\infty) = \eta_0 \int_0^\infty e^{-\eta_0 \tau}\,d\tau = 1$, and solves $(\eta_0 \mathcal{I} - \mathcal{L}_0)(\rho_\infty) = \eta_0 |\psi_q\rangle\langle\psi_q|$. Subtracting $\rho(t)$ from $\rho_\infty$ and using $\mathcal{L}_q(\rho_\infty)=0$:
+\begin{align*}
+  \|\rho(t) - \rho_\infty\|_1 &= \big\|e^{-\eta_0 t} e^{\mathcal{L}_0 t}\big(\rho(0) - \rho_\infty\big)\big\|_1 \\
+  &\le e^{-\eta_0 t}\|\rho(0) - \rho_\infty\|_1 \le 2e^{-\eta_0 t},
+\end{align*}
+since $\|\rho(0) - \rho_\infty\|_1 \le \|\rho(0)\|_1 + \|\rho_\infty\|_1 = 2$. Finally, the diagonal dephasing map $\Delta(\sigma) := \sum_v \langle v|\sigma|v\rangle |v\rangle\langle v|$ is CPTP, so $\|p(t) - \pi_\infty\|_1 = \|\Delta(\rho(t) - \rho_\infty)\|_1 \le \|\rho(t) - \rho_\infty\|_1 \le 2e^{-\eta_0 t}$. Uniqueness follows immediately because any stationary $\tilde{\rho}$ satisfies $\|\tilde{\rho} - \rho_\infty\|_1 \le 2e^{-\eta_0 t} \to 0$ as $t\to\infty$. \hfill$\square$
+
+\subsection{Proof of Proposition 1(a) (Classical Personalized PageRank Limit)}
+At $\omega = 1$ and $\beta = \mu_{\mathrm{hub}} = \lambda_0 = 0$, the coherent commutator $-i(1-\omega)[H,\rho]$ vanishes, and every edge jump $J_{uv} = \sqrt{P_{uv}}|v\rangle\langle u|$ (plus dangling-node teleportation $\sqrt{s_q(v)}|v\rangle\langle u|$) maps diagonal matrices to diagonal matrices. Evaluating the $v$-th diagonal entry of $\mathcal{L}_q(\rho_\infty) = 0$ with $\pi_\infty(v) := \langle v|\rho_\infty|v\rangle$ and row-stochasticity $\sum_{v'} P_{vv'} = 1$ yields:
+\begin{align*}
+  0 &= \sum_{u\in\mathcal{V}_q} P_{uv}\,\pi_\infty(u) - \pi_\infty(v) + \eta_0 s_q(v) - \eta_0 \pi_\infty(v) \\
+  &\implies\; (1 + \eta_0)\pi_\infty - P^T\pi_\infty = \eta_0 \mathbf{s}_q.
+\end{align*}
+Dividing by $1 + \eta_0$ and setting $\alpha := \eta_0 / (1 + \eta_0)$ gives $\big(I - (1-\alpha)P^T\big)\pi_\infty = \alpha\,\mathbf{s}_q$, identically Classical Personalized PageRank. \hfill$\square$
+
+\subsection{Proof of Proposition 1(b) (Symmetry-Tie Lifting on Directed Cycles)}
+Let $C_m$ have vertices $\{v_0,\dots,v_{m-1}\}$ with directed edges $v_u \to v_{(u+1)\bmod m}$ and seed $v_0$. Define the reflection permutation $R|v_u\rangle := |v_{(-u)\bmod m}\rangle$ ($R^\dagger = R$, $R|v_0\rangle = |v_0\rangle$). Any symmetric walk has $R H_{\mathrm{sym}} R = H_{\mathrm{sym}}$ and $R P_{\mathrm{sym}} R = P_{\mathrm{sym}}$, so $R\rho_\infty R$ is also stationary; by uniqueness, $R\rho_\infty R = \rho_\infty$ and hence $\pi_\infty(v_d) = \pi_\infty(v_{m-d})$ for all $d$. When $\omega = 0$ on a uniform cycle, $R H_{\mathrm{chiral}} R = H_{\mathrm{chiral}}^T = H_{\mathrm{chiral}}^*$; taking complex conjugation gives $\langle v_{-u}|e^{-iHt}|v_0\rangle = \langle v_0|e^{-iH^* t}|v_u\rangle = \langle v_u|e^{-iHt}|v_0\rangle^*$, so $|\langle v_{-u}|e^{-iHt}|v_0\rangle|^2 = |\langle v_u|e^{-iHt}|v_0\rangle|^2$ and $\pi_\infty(v_d)=\pi_\infty(v_{m-d})$ persists. Conversely, when $\omega > 0$ with directed Lindblad jumps $\gamma_{u,u+1} > 0$, jump operators $L_{u,u+1} = \sqrt{\omega\gamma_{u,u+1}}|v_{u+1}\rangle\langle v_u|$ map $R L_{u,u+1} R = \sqrt{\omega\gamma_{u,u+1}}|v_{-u-1}\rangle\langle v_{-u}|$ along the opposite orientation, breaking time-reversal/reflection invariance so $\pi_\infty(v_1) \neq \pi_\infty(v_{m-1})$. \hfill$\square$
+
+\subsection{Proof of Proposition 1(c) (Exact \texorpdfstring{$O(n_q)$}{O(nq)} Renewal Resolvent \& Trajectory Unraveling)}
+When $\omega = \lambda_0 = 0$ and $\Gamma_u := \eta_0 + \Delta\eta(u) \ge \eta_0 > 0$, every reset jump lands on $|\psi_q\rangle$, so the GKSL stationarity equation $\mathcal{L}_q(\rho_\infty) = 0$ reads:
+\begin{align*}
+  A\rho_\infty + \rho_\infty A^\dagger + \operatorname{Tr}(\Gamma\rho_\infty)\,|\psi_q\rangle\langle\psi_q| &= 0, \\
+  A &:= -iH(q) - \tfrac{1}{2}\operatorname{diag}(\Gamma),
+\end{align*}
+where $\operatorname{diag}(\Gamma)$ makes $A$ strictly Hurwitz ($\operatorname{Re}\sigma(A) \le -\eta_0/2 < 0$). Solving the Lyapunov equation yields the \emph{exact} stationary density matrix $\rho_\infty = c \int_0^\infty e^{At}|\psi_q\rangle\langle\psi_q|e^{A^\dagger t}\,dt$, where $c = 1/\int_0^\infty \|e^{At}|\psi_q\rangle\|^2\,dt$ enforces $\operatorname{Tr}(\rho_\infty)=1$. Taking the diagonal gives:
+\begin{align*}
+  \pi_\infty(i) &= \frac{\int_0^\infty |\langle i|e^{At}\psi_q\rangle|^2\,dt}{\int_0^\infty \|e^{At}\psi_q\|^2\,dt} \\
+  &= \frac{\int_0^\infty e^{-\eta_0 t}|\langle i|e^{A_{\mathrm{gen}}t}\psi_q\rangle|^2\,dt}{\int_0^\infty e^{-\eta_0 t}\|e^{A_{\mathrm{gen}}t}\psi_q\|^2\,dt},
+\end{align*}
+with $A_{\mathrm{gen}} = -iH(q) - \frac{1}{2}\operatorname{diag}(\Delta\eta)$, computable in $O(n_q m)$ memory via Restarted Sparse Arnoldi Krylov or dense GPU step propagation ($T = \max(12, -\ln(\epsilon_{\mathrm{tail}})/\eta_0)$, $\Delta t = T/n_{\mathrm{quad}}$, matching dense CUDA \texttt{matrix\_exp} to $\max\ell_2 \le 7.84\times 10^{-12}$ and $1.0000$ top-20 Jaccard). For general $\omega > 0$ or $\lambda_0 > 0$, exact-propagator waiting-time MCWF unraveling evolves $M$ pure state vectors in $O(n_q)$ memory per trajectory. \hfill$\square$
+
+\end{document}

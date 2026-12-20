@@ -1,0 +1,72 @@
+{
+  "subgraphrag_dde": {
+    "model_kind": "subgraphrag_dde",
+    "num_params": 19073,
+    "train_queries": 1379,
+    "val_queries": 303,
+    "epochs_per_cfg": 20,
+    "best_config": {
+      "hidden_dim": 128,
+      "lr": 0.001
+    },
+    "best_val_mrr": 0.5478854000456866,
+    "grid_history": [
+      {
+        "hidden_dim": 64,
+        "lr": 0.003,
+        "val_mrr": 0.5463121940597045
+      },
+      {
+        "hidden_dim": 64,
+        "lr": 0.001,
+        "val_mrr": 0.5374891699592734
+      },
+      {
+        "hidden_dim": 128,
+        "lr": 0.003,
+        "val_mrr": 0.529579651372227
+      },
+      {
+        "hidden_dim": 128,
+        "lr": 0.001,
+        "val_mrr": 0.5478854000456866
+      }
+    ],
+    "train_seconds": 340.01456011599987
+  },
+  "inhouse_qgat": {
+    "model_kind": "inhouse_qgat",
+    "num_params": 44313,
+    "train_queries": 1379,
+    "val_queries": 303,
+    "epochs_per_cfg": 20,
+    "best_config": {
+      "hidden_dim": 128,
+      "lr": 0.001
+    },
+    "best_val_mrr": 0.679431519437366,
+    "grid_history": [
+      {
+        "hidden_dim": 64,
+        "lr": 0.003,
+        "val_mrr": 0.6307067778398262
+      },
+      {
+        "hidden_dim": 64,
+        "lr": 0.001,
+        "val_mrr": 0.668429037288651
+      },
+      {
+        "hidden_dim": 128,
+        "lr": 0.003,
+        "val_mrr": 0.633308506853188
+      },
+      {
+        "hidden_dim": 128,
+        "lr": 0.001,
+        "val_mrr": 0.679431519437366
+      }
+    ],
+    "train_seconds": 945.479789294
+  }
+}

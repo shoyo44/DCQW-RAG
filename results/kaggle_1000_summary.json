@@ -1,0 +1,74 @@
+{
+  "source": "Kaggle 2x T4 GPU (BAAI/bge-small-en-v1.5), full 12-method ablation & 11-comparator significance run",
+  "config": {
+    "omega": 0.0,
+    "eta_0": 0.20,
+    "theta_max": 1.5707963267948966,
+    "v_pot": 1.5,
+    "beta": 0.35,
+    "mu_hub": 0.15,
+    "d_0": 1,
+    "semantic_prior": 0.25,
+    "query_gated": true
+  },
+  "webqsp_1000": {
+    "evaluated_queries": 659,
+    "summary": {
+      "DCQW-Resolvent": {"r1": 0.068095, "r5": 0.248819, "r10": 0.382531, "mrr": 0.262779, "ndcg5": 0.216121, "tie_pct": 0.1674, "hub10_pct": 60.5735, "ms": 323.83},
+      "DCQW-NoPhase": {"r1": 0.067437, "r5": 0.248566, "r10": 0.387894, "mrr": 0.260666, "ndcg5": 0.213653, "tie_pct": 0.1787, "hub10_pct": 61.1341, "ms": 315.85},
+      "DCQW-NoPotential": {"r1": 0.070850, "r5": 0.246813, "r10": 0.378137, "mrr": 0.262583, "ndcg5": 0.215316, "tie_pct": 0.1702, "hub10_pct": 59.9480, "ms": 309.13},
+      "DCQW-NoHubDamp": {"r1": 0.067416, "r5": 0.241065, "r10": 0.384412, "mrr": 0.257950, "ndcg5": 0.209724, "tie_pct": 0.1584, "hub10_pct": 60.7018, "ms": 312.79},
+      "Classical-PPR-Dir": {"r1": 0.040, "r5": 0.238, "mrr": 0.201, "ndcg5": 0.168, "tie_pct": 36.5, "hub10_pct": 61.9, "ms": 4.3},
+      "Classical-PPR-Sym": {"r1": 0.063, "r5": 0.257, "mrr": 0.250, "ndcg5": 0.201, "tie_pct": 28.1, "hub10_pct": 57.3, "ms": 5.5},
+      "Unitary-CTQW": {"r1": 0.080, "r5": 0.244, "mrr": 0.262, "ndcg5": 0.217, "tie_pct": 1.2, "hub10_pct": 62.1, "ms": 106.4},
+      "Symmetric-OQW": {"r1": 0.066, "r5": 0.237, "mrr": 0.245, "ndcg5": 0.188, "tie_pct": 1.5, "hub10_pct": 57.0, "ms": 276.5},
+      "Undamped-DCQW": {"r1": 0.065, "r5": 0.240, "mrr": 0.256, "ndcg5": 0.208, "tie_pct": 0.2, "hub10_pct": 60.6, "ms": 311.8},
+      "Blind-Damped-DCQW": {"r1": 0.073, "r5": 0.246, "mrr": 0.264, "ndcg5": 0.212, "tie_pct": 0.1, "hub10_pct": 58.5, "ms": 305.4},
+      "Query-Aware-SA": {"r1": 0.103, "r5": 0.347, "mrr": 0.337, "ndcg5": 0.286, "tie_pct": 5.7, "hub10_pct": 45.9, "ms": 3.8},
+      "PCST-Proxy": {"r1": 0.217542, "r5": 0.444918, "r10": 0.546251, "mrr": 0.487734, "ndcg5": 0.436439, "tie_pct": 33.7472, "hub10_pct": 21.0227, "ms": 17.27}
+    },
+    "significance_mrr": {
+      "Classical-PPR-Dir": {"delta_mrr": 0.0617, "p": 0.0},
+      "Classical-PPR-Sym": {"delta_mrr": 0.0124, "p": 0.292},
+      "Unitary-CTQW": {"delta_mrr": 0.0012, "p": 0.844},
+      "Symmetric-OQW": {"delta_mrr": 0.0176, "p": 0.114},
+      "Undamped-DCQW": {"delta_mrr": 0.0065, "p": 0.0185},
+      "Blind-Damped-DCQW": {"delta_mrr": -0.0012, "p": 0.685},
+      "Query-Aware-SA": {"delta_mrr": -0.0740, "p": 0.0},
+      "PCST-Proxy": {"delta_mrr": -0.2250, "p": 0.0},
+      "DCQW-NoPhase": {"delta_mrr": 0.0021, "p": 0.3175},
+      "DCQW-NoPotential": {"delta_mrr": 0.0002, "p": 0.944},
+      "DCQW-NoHubDamp": {"delta_mrr": 0.0048, "p": 0.047}
+    }
+  },
+  "cwq_1000": {
+    "evaluated_queries": 544,
+    "summary": {
+      "DCQW-Resolvent": {"r1": 0.143995, "r5": 0.393019, "r10": 0.503383, "mrr": 0.277625, "ndcg5": 0.277673, "tie_pct": 0.1726, "hub10_pct": 55.0648, "ms": 309.11},
+      "DCQW-NoPhase": {"r1": 0.142157, "r5": 0.386646, "r10": 0.505266, "mrr": 0.274894, "ndcg5": 0.273581, "tie_pct": 0.1845, "hub10_pct": 55.4848, "ms": 301.42},
+      "DCQW-NoPotential": {"r1": 0.148591, "r5": 0.385513, "r10": 0.495692, "mrr": 0.278168, "ndcg5": 0.276036, "tie_pct": 0.1757, "hub10_pct": 54.5748, "ms": 296.55},
+      "DCQW-NoHubDamp": {"r1": 0.140319, "r5": 0.381928, "r10": 0.499017, "mrr": 0.271293, "ndcg5": 0.269031, "tie_pct": 0.1636, "hub10_pct": 55.6244, "ms": 299.39},
+      "Classical-PPR-Dir": {"r1": 0.067, "r5": 0.219, "mrr": 0.167, "ndcg5": 0.148, "tie_pct": 33.8, "hub10_pct": 60.9, "ms": 4.1},
+      "Classical-PPR-Sym": {"r1": 0.123, "r5": 0.294, "mrr": 0.233, "ndcg5": 0.217, "tie_pct": 26.1, "hub10_pct": 56.0, "ms": 5.4},
+      "Unitary-CTQW": {"r1": 0.125, "r5": 0.358, "mrr": 0.255, "ndcg5": 0.250, "tie_pct": 1.0, "hub10_pct": 54.9, "ms": 100.8},
+      "Symmetric-OQW": {"r1": 0.082, "r5": 0.283, "mrr": 0.203, "ndcg5": 0.191, "tie_pct": 2.0, "hub10_pct": 51.5, "ms": 263.9},
+      "Undamped-DCQW": {"r1": 0.138, "r5": 0.382, "mrr": 0.270, "ndcg5": 0.269, "tie_pct": 0.2, "hub10_pct": 55.6, "ms": 299.6},
+      "Blind-Damped-DCQW": {"r1": 0.141, "r5": 0.365, "mrr": 0.271, "ndcg5": 0.264, "tie_pct": 0.2, "hub10_pct": 51.9, "ms": 291.3},
+      "Query-Aware-SA": {"r1": 0.079, "r5": 0.272, "mrr": 0.203, "ndcg5": 0.188, "tie_pct": 8.3, "hub10_pct": 48.1, "ms": 3.6},
+      "PCST-Proxy": {"r1": 0.129426, "r5": 0.353742, "r10": 0.525568, "mrr": 0.273177, "ndcg5": 0.256415, "tie_pct": 40.3122, "hub10_pct": 25.6322, "ms": 15.33}
+    },
+    "significance_mrr": {
+      "Classical-PPR-Dir": {"delta_mrr": 0.1111, "p": 0.0},
+      "Classical-PPR-Sym": {"delta_mrr": 0.0450, "p": 0.0005},
+      "Unitary-CTQW": {"delta_mrr": 0.0225, "p": 0.0045},
+      "Symmetric-OQW": {"delta_mrr": 0.0742, "p": 0.0},
+      "Undamped-DCQW": {"delta_mrr": 0.0074, "p": 0.0035},
+      "Blind-Damped-DCQW": {"delta_mrr": 0.0070, "p": 0.065},
+      "Query-Aware-SA": {"delta_mrr": 0.0750, "p": 0.0},
+      "PCST-Proxy": {"delta_mrr": 0.0044, "p": 0.778},
+      "DCQW-NoPhase": {"delta_mrr": 0.0027, "p": 0.177},
+      "DCQW-NoPotential": {"delta_mrr": -0.0005, "p": 0.848},
+      "DCQW-NoHubDamp": {"delta_mrr": 0.0063, "p": 0.0075}
+    }
+  }
+}

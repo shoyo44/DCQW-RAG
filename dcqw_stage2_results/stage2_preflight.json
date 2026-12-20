@@ -1,0 +1,18 @@
+{
+  "torch_version": "2.14.1+cu130",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA L4",
+  "cuda_capability": [
+    8,
+    9
+  ],
+  "has_pcst_fast": true,
+  "bge_cache_equivalence": {
+    "checked_queries": 50,
+    "skipped": false,
+    "max_node_align_diff": 1.7881393432617188e-06,
+    "max_edge_score_diff": 1.9073486328125e-06,
+    "min_top20_jaccard": 1.0,
+    "passed": true
+  }
+}

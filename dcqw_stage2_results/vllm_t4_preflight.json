@@ -1,0 +1,17 @@
+{
+  "vllm_pip_exit": 0,
+  "torch_version": "2.14.1+cu130",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA L4",
+  "cuda_capability": [
+    8,
+    9
+  ],
+  "load_and_gen_s": 270.77,
+  "outputs": [
+    "Paris",
+    "William Shakespeare",
+    "Mercury"
+  ],
+  "vllm_preflight_ok": true
+}

@@ -1,0 +1,189 @@
+{
+  "evaluated_queries": 659,
+  "summary": {
+    "DCQW-Resolvent": {
+      "r1": 0.068095148475246,
+      "r5": 0.24881865664171982,
+      "r10": 0.3825314806152285,
+      "mrr": 0.26277910794435594,
+      "ndcg5": 0.21612092496840735,
+      "ties": 0.0016740289560781758,
+      "hub": 0.6057350430444917,
+      "dir_viol": 0.008801213960546282,
+      "ms": 287.0788287799657
+    },
+    "Classical-PPR-Dir": {
+      "r1": 0.0395920948045379,
+      "r5": 0.23828661715593555,
+      "r10": 0.369126282393929,
+      "mrr": 0.201091469595141,
+      "ndcg5": 0.16780088439628238,
+      "ties": 0.3648076270820618,
+      "hub": 0.619326078441906,
+      "dir_viol": 0.0,
+      "ms": 3.864335267095759
+    },
+    "Classical-PPR-Sym": {
+      "r1": 0.06308695559521232,
+      "r5": 0.25665851520878086,
+      "r10": 0.3695408058657472,
+      "mrr": 0.2504125139261481,
+      "ndcg5": 0.2008281686862212,
+      "ties": 0.28089846005792607,
+      "hub": 0.5728775904292998,
+      "dir_viol": 0.0012139605462822458,
+      "ms": 4.95115435510529
+    },
+    "Unitary-CTQW": {
+      "r1": 0.0801206042188665,
+      "r5": 0.24435942022960916,
+      "r10": 0.36672250404086165,
+      "mrr": 0.2615989411886476,
+      "ndcg5": 0.21701664524499092,
+      "ties": 0.011645455109563123,
+      "hub": 0.6213965143104143,
+      "dir_viol": 0.008497723823975721,
+      "ms": 94.26393287556601
+    },
+    "Symmetric-OQW": {
+      "r1": 0.06590102845079192,
+      "r5": 0.23724939734685146,
+      "r10": 0.36852680968048585,
+      "mrr": 0.24517979598395861,
+      "ndcg5": 0.18829072258967552,
+      "ties": 0.015340446100742908,
+      "hub": 0.5701229809543847,
+      "dir_viol": 0.0030349013657056147,
+      "ms": 243.43519078754014
+    },
+    "Undamped-DCQW": {
+      "r1": 0.06513959093609478,
+      "r5": 0.24025723819399525,
+      "r10": 0.3835573094355091,
+      "mrr": 0.25629790335411873,
+      "ndcg5": 0.2082477134682618,
+      "ties": 0.0015096868519450307,
+      "hub": 0.6063560264219332,
+      "dir_viol": 0.011836115326251897,
+      "ms": 275.19781943552977
+    },
+    "Blind-Damped-DCQW": {
+      "r1": 0.07318282340358861,
+      "r5": 0.24619603367267068,
+      "r10": 0.3758859748078531,
+      "mrr": 0.2639960536820508,
+      "ndcg5": 0.21216974204612082,
+      "ties": 0.0012962558066780107,
+      "hub": 0.5849665250999778,
+      "dir_viol": 0.007890743550834599,
+      "ms": 269.41854179513746
+    },
+    "Query-Aware-SA": {
+      "r1": 0.10282995309176572,
+      "r5": 0.34703073562688425,
+      "r10": 0.47516138551598686,
+      "mrr": 0.33680001971219226,
+      "ndcg5": 0.2863643140389594,
+      "ties": 0.05699373383550074,
+      "hub": 0.4591080333848525,
+      "dir_viol": 0.0,
+      "ms": 3.4729374506993747
+    },
+    "PCST-Proxy": {
+      "r1": 0.20939824132217996,
+      "r5": 0.43310445805071274,
+      "r10": 0.5305069273148187,
+      "mrr": 0.47726099677827355,
+      "ndcg5": 0.4250442530227155,
+      "ties": 0.3922049881668881,
+      "hub": 0.2772027706751967,
+      "dir_viol": 0.0,
+      "ms": 14.880794283782468
+    }
+  },
+  "significance_mrr": {
+    "Classical-PPR-Dir": {
+      "delta_mrr": 0.06168763834921498,
+      "ci95": [
+        0.035942526815779675,
+        0.08674882621742487
+      ],
+      "p": 0.0
+    },
+    "Classical-PPR-Sym": {
+      "delta_mrr": 0.012366594018207838,
+      "ci95": [
+        -0.00993727937618172,
+        0.03516095214004038
+      ],
+      "p": 0.292
+    },
+    "Unitary-CTQW": {
+      "delta_mrr": 0.001180166755708302,
+      "ci95": [
+        -0.011779195229735492,
+        0.013843998752262679
+      ],
+      "p": 0.844
+    },
+    "Symmetric-OQW": {
+      "delta_mrr": 0.017599311960397348,
+      "ci95": [
+        -0.0045124542337895285,
+        0.038980506236400786
+      ],
+      "p": 0.114
+    },
+    "Undamped-DCQW": {
+      "delta_mrr": 0.00648120459023726,
+      "ci95": [
+        0.0012506347389060087,
+        0.012040060537527758
+      ],
+      "p": 0.0185
+    }
+  },
+  "sample_contexts": [
+    {
+      "question": "what did james k polk do before he was president",
+      "answers": [
+        "United States Representative",
+        "Governor of Tennessee",
+        "Speaker of the United States House of Representatives"
+      ],
+      "compressed_context": "Ranked Entities:\n1. James K. Polk (hop=0, score=0.4676)\n2. Polk: The Diary of an American President, 1845-1849 (hop=1, score=0.0220)\n3. James K. Polk 1845 presidential inauguration (hop=1, score=0.0108)\n4. Polk County (hop=1, score=0.0107)\n5. Polk City (hop=1, score=0.0083)\n6. In 1825 Polk was elected to the U.S. House of Representatives, where he continued his support of Jackson, even though the House had passed him over as President in favor of John Quincy Adams . (hop=1, score=0.0073)\n7. Polk (hop=1, score=0.0066)\n8. In 1844, he was considered a shoo-in for the Democratic vice-presidency, but when van Buren antagonized his followers by opposing the annexation of the independent republic of Texas, Polk was made presidential nominee, and was elected -- though as a minority President, with less than half the popular vote. (hop=1, score=0.0065)\n\nDirected Reasoning Paths:\n[Hop 0] (James K. Polk --[common.topic.image]--> James K. Polk)\n[Hop 0] (James K. Polk --[common.image.appears in topic gallery]--> James K. Polk)\n[Hop 0] (James K. Polk --[book.author.works written]--> Polk: The Diary of an American President, 1845-1849)\n[Hop 0] (James K. Polk --[book.book subject.works]--> Polk: The Diary of an American President, 1845-1849)\n[Hop 0] (James K. Polk --[base.inaugurations.inauguration speaker.inauguration]--> James K. Polk 1845 presidential inauguration)\n[Hop 0] (James K. Polk --[base.kwebbase.kwtopic.has sentences]--> In 1825 Polk was elected to the U.S. House of Representatives, where he continued his support of Jackson, even though the House had passed him over as President in favor of John Quincy Adams .)\n[Hop 0] (James K. Polk --[base.kwebbase.kwtopic.has sentences]--> In 1844, he was considered a shoo-in for the Democratic vice-presidency, but when van Buren antagonized his followers by opposing the annexation of the independent republic of Texas, Polk was made presidential nominee, and was elected -- though as a minority President, with less than half the popular vote.)\n[Hop 0] (James K. Polk --[base.kwebbase.kwtopic.has sentences]--> Four years later, when Jackson became President, Polk worked tirelessly on Jackson's program.)\n[Hop 0] (James K. Polk --[base.kwebbase.kwtopic.has sentences]--> Before he took office, Congress voted to annex Texas, a move favored by most Democrats.)\n[Hop 0] (James K. Polk --[base.kwebbase.kwtopic.has sentences]--> When he took office, Polk had announced he would not serve a second term.)\n[Hop 0] (James K. Polk --[base.kwebbase.kwtopic.has sentences]--> As he set about replacing federalists with loyal Democrats, Polk was deluged with job applicants, and some of his choices nettled the administration.)\n[Hop 0] (James K. Polk --[symbols.name source.namesakes]--> Polk)\n[Hop 1] (Polk: The Diary of an American President, 1845-1849 --[book.written work.author]--> James K. Polk)\n[Hop 1] (Polk: The Diary of an American President, 1845-1849 --[book.written work.subjects]--> James K. Polk)\n[Hop 1] (When he took office, Polk had announced he would not serve a second term. --[base.kwebbase.kwsentence.kwtopic]--> James K. Polk)\n[Hop 1] (James K. Polk 1845 presidential inauguration --[base.inaugurations.inauguration.president]--> James K. Polk)\n[Hop 1] (In 1844, he was considered a shoo-in for the Democratic vice-presidency, but when van Buren antagonized his followers by opposing the annexation of the independent republic of Texas, Polk was made presidential nominee, and was elected -- though as a minority President, with less than half the popular vote. --[base.kwebbase.kwsentence.kwtopic]--> James K. Polk)\n[Hop 1] (In 1825 Polk was elected to the U.S. House of Representatives, where he continued his support of Jackson, even though the House had passed him over as President in favor of John Quincy Adams . --[base.kwebbase.kwsentence.kwtopic]--> James K. Polk)\n[Hop 1] (Four years later, when Jackson became President, Polk worked tirelessly on Jackson's program. --[base.kwebbase.kwsentence.kwtopic]--> James K. Polk)\n[Hop 1] (As he set about replacing federalists with loyal Democrats, Polk was deluged with job applicants, and some of his choices nettled the administration. --[base.kwebbase.kwsentence.kwtopic]--> James K. Polk)\n[Hop 1] (Before he took office, Congress voted to annex Texas, a move favored by most Democrats. --[base.kwebbase.kwsentence.kwtopic]--> James K. Polk)\n[Hop 1] (James K. Polk 1845 presidential inauguration --[base.culturalevent.event.entity involved]--> James K. Polk)\n[Hop 1] (Polk --[symbols.namesake.named after]--> James K. Polk)\n[Hop 1] (Polk City --[symbols.namesake.named after]--> James K. Polk)"
+    },
+    {
+      "question": "where is jamarcus russell from",
+      "answers": [
+        "Mobile"
+      ],
+      "compressed_context": "Ranked Entities:\n1. JaMarcus Russell (hop=0, score=0.2478)\n2. American football player (hop=1, score=0.1694)\n3. United States of America (hop=1, score=0.0377)\n4. Oakland Raiders (hop=2, score=0.0191)\n5. Male (hop=1, score=0.0161)\n6. Athlete (hop=2, score=0.0129)\n7. 2009 NFL season (hop=2, score=0.0068)\n8. m.02kqcsf (hop=1, score=0.0050)\n\nDirected Reasoning Paths:\n[Hop 0] (JaMarcus Russell --[people.person.profession]--> American football player)\n[Hop 0] (JaMarcus Russell --[common.topic.notable types]--> American football player)\n[Hop 0] (JaMarcus Russell --[people.person.nationality]--> United States of America)\n[Hop 0] (JaMarcus Russell --[people.person.gender]--> Male)\n[Hop 0] (JaMarcus Russell --[sports.drafted athlete.drafted]--> m.02kqcsf)\n[Hop 0] (JaMarcus Russell --[american football.football player.rushing]--> m.07mmjzz)\n[Hop 0] (JaMarcus Russell --[people.person.parents]--> Zina L. Russell-Anderson)\n[Hop 0] (JaMarcus Russell --[common.topic.image]--> JaMarcus Russell at Falcons at Raiders 11-2-08)\n[Hop 0] (JaMarcus Russell --[common.topic.image]--> Raiders on offense at Atlanta at Oakland 11-2-08 02)\n[Hop 1] (m.02kqcsf --[sports.sports league draft pick.player]--> JaMarcus Russell)\n[Hop 1] (Zina L. Russell-Anderson --[people.person.children]--> JaMarcus Russell)\n[Hop 1] (JaMarcus Russell at Falcons at Raiders 11-2-08 --[common.image.appears in topic gallery]--> JaMarcus Russell)\n[Hop 1] (m.07mmjzz --[american football.player rushing statistics.player]--> JaMarcus Russell)\n[Hop 1] (Raiders on offense at Atlanta at Oakland 11-2-08 02 --[common.image.appears in topic gallery]--> JaMarcus Russell)\n[Hop 1] (American football player --[people.profession.corresponding type]--> American football player)\n[Hop 1] (American football player --[freebase.type profile.equivalent topic]--> American football player)\n[Hop 1] (American football player --[freebase.equivalent topic.equivalent type]--> American football player)\n[Hop 1] (American football player --[people.profession.specialization of]--> Athlete)\n[Hop 1] (American football player --[freebase.type profile.strict included types]--> Athlete)\n[Hop 1] (American football player --[freebase.type hints.included types]--> Athlete)\n[Hop 1] (United States of America --[base.biblioness.bibs topic.subsumes]--> United States of America)\n[Hop 1] (United States of America --[base.biblioness.bibs topic.is really]--> United States of America)\n[Hop 1] (m.02kqcsf --[sports.sports league draft pick.team]--> Oakland Raiders)\n[Hop 2] (Athlete --[people.profession.specializations]--> American football player)"
+    },
+    {
+      "question": "where was george washington carver from",
+      "answers": [
+        "Diamond"
+      ],
+      "compressed_context": "Ranked Entities:\n1. George Washington Carver (hop=0, score=0.1915)\n2. Edgar Allan Poe (hop=2, score=0.1602)\n3. United States of America (hop=1, score=0.0809)\n4. Male (hop=1, score=0.0651)\n5. Inventor (hop=1, score=0.0362)\n6. Thomas Jefferson (hop=2, score=0.0142)\n7. George Washington Carver National Monument (hop=1, score=0.0134)\n8. Parents (hop=1, score=0.0113)\n\nDirected Reasoning Paths:\n[Hop 0] (George Washington Carver --[common.topic.image]--> George Washington Carver)\n[Hop 0] (George Washington Carver --[common.image.appears in topic gallery]--> George Washington Carver)\n[Hop 0] (George Washington Carver --[people.person.nationality]--> United States of America)\n[Hop 0] (George Washington Carver --[people.person.gender]--> Male)\n[Hop 0] (George Washington Carver --[people.person.profession]--> Inventor)\n[Hop 0] (George Washington Carver --[common.topic.notable types]--> Inventor)\n[Hop 0] (George Washington Carver --[symbols.name source.namesakes]--> George Washington Carver National Monument)\n[Hop 0] (George Washington Carver --[symbols.name source.namesakes]--> Carver Center for Arts and Technology)\n[Hop 0] (George Washington Carver --[freebase.valuenotation.is reviewed]--> Parents)\n[Hop 0] (George Washington Carver --[organization.organization founder.organizations founded]--> Tuskegee University)\n[Hop 1] (George Washington Carver National Monument --[symbols.namesake.named after]--> George Washington Carver)\n[Hop 1] (George Washington Carver National Monument --[base.usnris.nris listing.significant person]--> George Washington Carver)\n[Hop 1] (Carver Center for Arts and Technology --[symbols.namesake.named after]--> George Washington Carver)\n[Hop 1] (Tuskegee University --[organization.organization.founders]--> George Washington Carver)\n[Hop 2] (Edgar Allan Poe --[fictional universe.person in fiction.representations in fiction]--> Edgar Allan Poe)\n[Hop 2] (Edgar Allan Poe --[book.translated work.translations]--> Edgar Allan Poe)\n[Hop 2] (Edgar Allan Poe --[book.book subject.works]--> Edgar Allan Poe)\n[Hop 2] (Edgar Allan Poe --[book.written work.subjects]--> Edgar Allan Poe)\n[Hop 2] (Edgar Allan Poe --[people.person.nationality]--> United States of America)\n[Hop 2] (Edgar Allan Poe --[freebase.equivalent topic.equivalent domain]--> Edgar Allan Poe)\n[Hop 2] (Edgar Allan Poe --[book.book.editions]--> Edgar Allan Poe)\n[Hop 2] (Edgar Allan Poe --[book.written work.author]--> Edgar Allan Poe)\n[Hop 2] (Edgar Allan Poe --[fictional universe.fictional character.based on]--> Edgar Allan Poe)\n[Hop 2] (Edgar Allan Poe --[freebase.domain profile.equivalent topic]--> Edgar Allan Poe)"
+    },
+    {
+      "question": "what else did ben franklin invent",
+      "answers": [
+        "Lightning rod",
+        "Glass harmonica",
+        "Bifocals",
+        "Franklin stove"
+      ],
+      "compressed_context": "Ranked Entities:\n1. Benjamin Franklin (hop=0, score=0.4893)\n2. The Autobiography of Benjamin Franklin (hop=1, score=0.0196)\n3. Franklin stove (hop=1, score=0.0168)\n4. Poor Richard's Almanac of 1739 (hop=1, score=0.0064)\n5. Poor Richard's Almanac of 1758 (hop=1, score=0.0063)\n6. Bite-size Ben Franklin (hop=1, score=0.0060)\n7. The sayings of Benjamin Franklin (hop=1, score=0.0053)\n8. Autobiography, Poor Richard, and later writings (hop=1, score=0.0046)\n\nDirected Reasoning Paths:\n[Hop 0] (Benjamin Franklin --[fictional universe.fictional character.based on]--> Benjamin Franklin)\n[Hop 0] (Benjamin Franklin --[fictional universe.person in fiction.representations in fiction]--> Benjamin Franklin)\n[Hop 0] (Benjamin Franklin --[common.image.appears in topic gallery]--> Benjamin Franklin)\n[Hop 0] (Benjamin Franklin --[common.topic.image]--> Benjamin Franklin)\n[Hop 0] (Benjamin Franklin --[law.inventor.inventions]--> Franklin stove)\n[Hop 0] (Benjamin Franklin --[base.argumentmaps.innovator.original ideas]--> Franklin stove)\n[Hop 0] (Benjamin Franklin --[base.kwebbase.kwtopic.has sentences]--> Franklin observed the first balloon ascension made by the Montgolfier brothers, invented bifocal glasses and served on a committee appointed by Louis XVI to report on \\\"animal magnetism,\\\" or hypnotism, thought by German physician Mesmer to cure many, if not all, diseases.)\n[Hop 0] (Benjamin Franklin --[book.author.series written or contributed to]--> The Papers of Benjamin Franklin)\n[Hop 0] (Benjamin Franklin --[book.author.book editions published]--> Bite-size Ben Franklin)\n[Hop 0] (Benjamin Franklin --[book.book subject.works]--> The Autobiography of Benjamin Franklin)\n[Hop 0] (Benjamin Franklin --[book.author.book editions published]--> The sayings of Benjamin Franklin)\n[Hop 0] (Benjamin Franklin --[base.kwebbase.kwtopic.has sentences]--> German philosopher Kant called him the \\\"Prometheus of modern time\\\" Influenced electrical experimenters Sturgeon, Galvani and  lexicographer Noah Webster.)\n[Hop 1] (Franklin stove --[law.invention.inventor]--> Benjamin Franklin)\n[Hop 1] (Franklin observed the first balloon ascension made by the Montgolfier brothers, invented bifocal glasses and served on a committee appointed by Louis XVI to report on \\\"animal magnetism,\\\" or hypnotism, thought by German physician Mesmer to cure many, if not all, diseases. --[base.kwebbase.kwsentence.kwtopic]--> Benjamin Franklin)\n[Hop 1] (Franklin stove --[base.argumentmaps.original idea.innovator]--> Benjamin Franklin)\n[Hop 1] (Bite-size Ben Franklin --[book.written work.author]--> Benjamin Franklin)\n[Hop 1] (The Autobiography of Benjamin Franklin --[book.written work.subjects]--> Benjamin Franklin)\n[Hop 1] (The Autobiography of Benjamin Franklin --[book.written work.author]--> Benjamin Franklin)\n[Hop 1] (The sayings of Benjamin Franklin --[book.written work.author]--> Benjamin Franklin)\n[Hop 1] (Franklin stove --[symbols.namesake.named after]--> Benjamin Franklin)\n[Hop 1] (Bite-size Ben Franklin --[book.book edition.author editor]--> Benjamin Franklin)\n[Hop 1] (The sayings of Benjamin Franklin --[book.book edition.author editor]--> Benjamin Franklin)\n[Hop 1] (The Papers of Benjamin Franklin --[book.literary series.author s]--> Benjamin Franklin)\n[Hop 1] (Autobiography, Poor Richard, and later writings --[book.written work.author]--> Benjamin Franklin)"
+    },
+    {
+      "question": "where is the fukushima daiichi nuclear plant located",
+      "answers": [
+        "Japan",
+        "Okuma"
+      ],
+      "compressed_context": "Ranked Entities:\n1. Fukushima Daiichi Nuclear Power Plant (hop=0, score=0.1898)\n2. Water (hop=2, score=0.0968)\n3. Japan (hop=1, score=0.0764)\n4. Okuma (hop=1, score=0.0340)\n5. Fukushima I \u2013 5 (hop=1, score=0.0320)\n6. Fukushima I \u2013 6 (hop=1, score=0.0318)\n7. Fukushima I \u2013 4 (hop=1, score=0.0315)\n8. Fukushima I \u2013 2 (hop=1, score=0.0313)\n\nDirected Reasoning Paths:\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[location.location.containedby]--> Japan)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[location.location.containedby]--> Okuma)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[base.infrastructure.nuclear power station.reactors]--> Fukushima I \u2013 5)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[base.infrastructure.nuclear power station.reactors]--> Fukushima I \u2013 6)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[base.infrastructure.nuclear power station.reactors]--> Fukushima I \u2013 4)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[base.infrastructure.nuclear power station.reactors]--> Fukushima I \u2013 2)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[base.infrastructure.nuclear power station.reactors]--> Fukushima I \u2013 3)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[base.infrastructure.nuclear power station.reactors]--> Fukushima I \u2013 1)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[base.infrastructure.nuclear power station.reactors]--> Fukushima I \u2013 8)\n[Hop 0] (Fukushima Daiichi Nuclear Power Plant --[base.infrastructure.nuclear power station.reactors]--> Fukushima I \u2013 7)\n[Hop 1] (Okuma --[location.location.contains]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 5 --[base.infrastructure.nuclear power plant.par]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 6 --[base.infrastructure.nuclear power plant.par]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 2 --[base.infrastructure.nuclear power plant.par]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 4 --[base.infrastructure.nuclear power plant.par]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 3 --[base.infrastructure.nuclear power plant.par]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 1 --[base.infrastructure.nuclear power plant.par]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 7 --[base.infrastructure.nuclear power plant.par]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 8 --[base.infrastructure.nuclear power plant.par]--> Fukushima Daiichi Nuclear Power Plant)\n[Hop 1] (Fukushima I \u2013 5 --[base.infrastructure.nuclear power plant.coolant]--> Water)\n[Hop 1] (Fukushima I \u2013 6 --[base.infrastructure.nuclear power plant.coolant]--> Water)\n[Hop 1] (Fukushima I \u2013 2 --[base.infrastructure.nuclear power plant.coolant]--> Water)\n[Hop 1] (Fukushima I \u2013 4 --[base.infrastructure.nuclear power plant.coolant]--> Water)\n[Hop 1] (Fukushima I \u2013 3 --[base.infrastructure.nuclear power plant.coolant]--> Water)"
+    }
+  ]
+}

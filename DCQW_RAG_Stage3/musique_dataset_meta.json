@@ -1,0 +1,10 @@
+{
+  "dataset": "musique",
+  "hf_repo": "bdsaglam/musique",
+  "split": "validation",
+  "reported_license": "",
+  "num_triples": 16713,
+  "num_queries": 1000,
+  "avg_seeds": 1.445,
+  "avg_answers": 1.767
+}

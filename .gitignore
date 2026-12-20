@@ -1,0 +1,43 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+
+# Credentials & local env
+.env
+.env.*
+kaggle.json
+
+# Raw datasets & scratch logs
+data/raw/
+results/*.log
+kaggle_kernels/
+
+# LaTeX build artifacts & duplicate compiled copies
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+paper_single_lncs/main.pdf
+paper_double_col/main.pdf
+
+# Local archives, working plans, & legacy drafts
+*.zip
+DCQW-RAG *.md
+DCQW_RAG_*.md
+DCQW_RAG_Stage3/DCQW_RAG_Stage3_Colab.ipynb
+paper/DCQW_RAG_Q1_Manuscript.*
+*.pdf
+!paper/DCQW_RAG_SingleColumn_LNCS.pdf
+!paper/DCQW_RAG_DoubleColumn_IEEE.pdf
+!paper/fig*.pdf
+!paper_single_lncs/fig*.pdf
+!paper_double_col/fig*.pdf

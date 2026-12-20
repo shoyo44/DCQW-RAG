@@ -1,0 +1,10 @@
+{
+  "dataset": "2wiki",
+  "hf_repo": "framolfese/2WikiMultihopQA",
+  "split": "validation",
+  "reported_license": "",
+  "num_triples": 13338,
+  "num_queries": 1000,
+  "avg_seeds": 1.529,
+  "avg_answers": 1.465
+}

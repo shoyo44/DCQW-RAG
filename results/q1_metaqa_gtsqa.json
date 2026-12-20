@@ -1,0 +1,8 @@
+{
+  "available": false,
+  "checked": [
+    "rmanluo/RoG-metaqa: DatasetNotFoundError: Dataset 'rmanluo/RoG-metaqa' doesn't exist on the Hub or cannot be accessed.",
+    "awesomemeta/MetaQA: DatasetNotFoundError: Dataset 'awesomemeta/MetaQA' doesn't exist on the Hub or cannot be accessed.",
+    "GTSQA/GTSQA: DatasetNotFoundError: Dataset 'GTSQA/GTSQA' doesn't exist on the Hub or cannot be accessed."
+  ]
+}
