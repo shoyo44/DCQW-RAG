@@ -26,7 +26,7 @@ Official code, verified experimental results, plotting scripts, and LaTeX manusc
 | :--- | :--- | :--- |
 | **Full `RoG-cwq` (`1,851/3,531`)** | `DCQW-Prized-PCST` **#1 MRR = `0.2806`**, `R@5 = 0.379`, `R@20 = 0.667` | `+5.0%–6.2%` `R@20` over classical walk-prized hybrids; standalone `DCQW-Resolvent-GPU` cuts ties to **`0.2%`** (`0.2648` MRR, `+0.0395` over `PPR-Bidir-Tuned`, $p_{\mathrm{Holm}} < 0.0001$) |
 | **Full `RoG-webqsp` (`1,081/1,628`)** | `DCQW-Prized-PCST` MRR = `0.3270` (`+0.0535` vs. standalone DCQW) | 1-hop regime boundary: standalone `PCST-Proxy` / `PCST-Cosine-TieBreak` leads (`0.4874 / 0.4873` MRR) |
-| **Open-Quantum ENAQT (`N=120` CWQ, 512 traj.)** | **Peak MRR = `0.2986`**, `R@5 = 0.4042` at $\omega = 0.20, \lambda_0 = 0.02$ | Outperforms both coherent $\omega = 0$ (`0.2897`) and classical $\omega = 1.0$ (`0.2465`) |
+| **Open-Quantum ENAQT (`N=120` CWQ, 512 traj.)** | **Observed peak (tested $\omega \le 0.20$ grid): MRR = `0.2986`**, `R@5 = 0.4042` at $\omega = 0.20, \lambda_0 = 0.02$ | Outperforms both coherent $\omega = 0$ (`0.2897`) and classical $\omega = 1.0$ (`0.2465`) |
 | **Restarted Sparse Arnoldi (`N=100`, L4)** | `max l2 <= 7.84e-12`, **`1.0000` top-20 Jaccard** (up to degree `1,840`) | `1.16x` latency growth vs. `5.58x` for dense `matrix_exp` ($n_q: 300 \to 1{,}000$) |
 | **Zero-Shot Cross-KG (`2Wiki` / `MuSiQue`)** | `DCQW-Resolvent-GPU`: **`0.5887`** (`DCQW-NoGate`: **`0.6013`**) / **`0.4296`** MRR | Beats CWQ-supervised GNNs by **`+4.7%–14.7%` MRR** ($p_{\mathrm{Holm}} \le 0.0045$); classical walks lead on hub-free Wikipedia graphs |
 | **Unified `vLLM` QA (`CWQ` Hit@1)** | `DCQW-Prized-PCST` **#1 graph-path retriever**: `Qwen2.5-7B` **`0.4279`**, `Llama-3.1-8B` **`0.4160`** | Lowest context-cutoff errors (`E3 = 707 / 718`); flat disconnected `Plain-Cosine` reaches `0.4824 / 0.5008` using `+44%–49%` more prompt tokens (`602–611` vs. `404–429`) |
@@ -61,7 +61,8 @@ DCQW-RAG/
 │   ├── DCQW_RAG_SingleColumn_LNCS.pdf
 │   └── DCQW_RAG_DoubleColumn_IEEE.pdf
 ├── paper_single_lncs/          # Springer LNCS LaTeX source (main.tex, llncs.cls, fig2–fig9 PDFs)
-└── paper_double_col/           # IEEEtran double-column LaTeX source (main.tex, fig2–fig9 PDFs)
+├── paper_double_col/           # IEEEtran double-column LaTeX source (main.tex, fig2–fig9 PDFs)
+└── paper_elsevier_kbs/         # Elsevier Knowledge-Based Systems elsarticle source + cover letter & highlights
 ```
 
 ---
@@ -102,6 +103,7 @@ All benchmark datasets (`rmanluo/RoG-cwq`, `rmanluo/RoG-webqsp`, `framolfese/2Wi
 
 - **Single-Column (Springer LNCS, 20 pages):** [`paper/DCQW_RAG_SingleColumn_LNCS.pdf`](paper/DCQW_RAG_SingleColumn_LNCS.pdf) · LaTeX: [`paper_single_lncs/main.tex`](paper_single_lncs/main.tex)
 - **Double-Column (IEEEtran, 12 pages):** [`paper/DCQW_RAG_DoubleColumn_IEEE.pdf`](paper/DCQW_RAG_DoubleColumn_IEEE.pdf) · LaTeX: [`paper_double_col/main.tex`](paper_double_col/main.tex)
+- **Elsevier *Knowledge-Based Systems* (`elsarticle`, 25 pages):** [`paper/DCQW_RAG_Elsevier_KBS.pdf`](paper/DCQW_RAG_Elsevier_KBS.pdf) · LaTeX: [`paper_elsevier_kbs/main.tex`](paper_elsevier_kbs/main.tex) · [Cover Letter & Highlights](paper_elsevier_kbs/KBS_Cover_Letter_and_Highlights.md)
 
 ---
 

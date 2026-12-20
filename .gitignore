@@ -23,11 +23,13 @@ kaggle_kernels/
 *.aux
 *.log
 *.out
+*.spl
 *.synctex.gz
 *.fls
 *.fdb_latexmk
 paper_single_lncs/main.pdf
 paper_double_col/main.pdf
+paper_elsevier_kbs/main.pdf
 
 # Local archives, working plans, & legacy drafts
 *.zip
@@ -38,6 +40,8 @@ paper/DCQW_RAG_Q1_Manuscript.*
 *.pdf
 !paper/DCQW_RAG_SingleColumn_LNCS.pdf
 !paper/DCQW_RAG_DoubleColumn_IEEE.pdf
+!paper/DCQW_RAG_Elsevier_KBS.pdf
 !paper/fig*.pdf
 !paper_single_lncs/fig*.pdf
 !paper_double_col/fig*.pdf
+!paper_elsevier_kbs/fig*.pdf
