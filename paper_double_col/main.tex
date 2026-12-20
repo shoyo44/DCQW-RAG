@@ -28,7 +28,8 @@
 \thanks{All authors are with the Department of Computer Science and Engineering, Kalasalingam Academy of Research and Education, Anand Nagar, Krishnankovil, 626126, Tamilnadu, India.}%
 \thanks{$^*$Corresponding author. E-mail: gurusigaamani@klu.ac.in.}%
 \thanks{Contributing authors: sankaramahalingam@klu.ac.in; 99230041087@klu.ac.in; 99230040988@klu.ac.in; 99230040953@klu.ac.in.}%
-\thanks{$^\dagger$These authors contributed equally to this work.}}
+\thanks{$^\dagger$These authors contributed equally to this work.}%
+\thanks{No external funding was received for this work.}}
 
 \markboth{DCQW-RAG: Dissipative Quantum Resolvent Walks for Multi-Hop Knowledge Graph Retrieval}%
 {Muthulingam \MakeLowercase{\textit{et al.}}: Dissipative Quantum Resolvent Walks}
@@ -36,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-Under Personalized PageRank (PPR), multi-hop Graph RAG over Knowledge Graphs (KGs) suffers from \textit{hub absorption}, \textit{rank degeneracy}, and \textit{multi-hop signal dilution}, while unitary quantum walks oscillate instead of converging. We present \textbf{DCQW-RAG}, a training-free operator framework pairing a query-conditioned Hermitian spatial-search Hamiltonian with continuous-time seed reset and query-gated hop and hub damping ($\omega=0,\lambda_0=0$). Within a broader four-term GKSL master equation, directed Lindblad jumps ($\omega>0$) bridge coherent quantum walks and Classical PPR ($\omega=1$) while breaking cycle ties; 512-trajectory MCWF sampling locates an observed ENAQT peak within the tested $\omega \le 0.20$ grid at $\omega=0.20,\lambda_0=0.02$ ($\mathrm{MRR}=0.2986$ vs.\ $0.2897$ at $\omega=0$ and $0.2465$ at $\omega=1$). The stationary state is proven unique with exponential mixing ($\|\rho(t)-\rho_\infty\|_1 \le 2e^{-\eta_0 t}$) and admits an $O(n_q)$-memory renewal form; on degree-$1{,}840$ hubs, Restarted Sparse Arnoldi matches exact propagation within $\max\ell_2 \le 7.84\times 10^{-12}$ and $1.0000$ top-$20$ Jaccard. Across equal $9$-point validation tuning on \textbf{RoG-cwq} ($1{,}851/3{,}531$) and \textbf{RoG-webqsp} ($1{,}081/1{,}628$), DCQW lowers rank ties to $0.2\%$ and outperforms \texttt{PPR-Bidir-Tuned} ($+0.0395$ MRR, $p_{\mathrm{Holm}}<0.0001$), while \texttt{DCQW-Prized-PCST} ranks \textbf{\#1 among all training-free graph retrievers} on CWQ ($\mathrm{MRR}=0.2806$, $+5.0\text{--}6.2\%$ R@20). In zero-shot transfer to \textbf{2WikiMultihopQA} and \textbf{MuSiQue}, DCQW surpasses CWQ-supervised GNNs by $+4.7\%\text{--}14.7\%$ MRR ($p_{\mathrm{Holm}}\le 0.0045$), whereas classical walks lead on hub-free graphs and PCST leads on WebQSP. Under unified \texttt{vLLM} QA, \texttt{DCQW-Prized-PCST} ranks \textbf{\#1 among graph-path retrievers} on CWQ (\texttt{Qwen2.5-7B}: $0.4279$; \texttt{Llama-3.1-8B}: $0.4160$ Hit@1), alongside the flat-triple token trade-off ($602\text{--}611$ vs.\ $404\text{--}455$ tokens).
+Under Personalized PageRank (PPR), multi-hop Graph RAG over Knowledge Graphs (KGs) suffers from \textit{hub absorption}, \textit{rank degeneracy}, and \textit{multi-hop signal dilution}, while unitary quantum walks oscillate instead of converging. We present \textbf{DCQW-RAG}, a training-free operator framework pairing a query-conditioned Hermitian spatial-search Hamiltonian with continuous-time seed reset and query-gated hop and hub damping ($\omega=0,\lambda_0=0$). Within a broader four-term GKSL master equation, directed Lindblad jumps ($\omega>0$) bridge coherent quantum walks and Classical PPR ($\omega=1$) while breaking cycle ties; 512-trajectory MCWF sampling locates an observed ENAQT peak within the tested $\omega \le 0.20$ grid at $\omega=0.20,\lambda_0=0.02$ ($\mathrm{MRR}=0.2986$ vs.\ $0.2897$ at $\omega=0$ and $0.2465$ at $\omega=1$). The stationary state is proven unique with exponential mixing ($\|\rho(t)-\rho_\infty\|_1 \le 2e^{-\eta_0 t}$) and admits an $O(n_q)$-memory renewal form; on degree-$1{,}840$ hubs, Restarted Sparse Arnoldi matches exact propagation within $\max\ell_2 \le 7.84\times 10^{-12}$ and $1.0000$ top-$20$ Jaccard. Across equal $9$-point validation tuning on \textbf{RoG-cwq} ($1{,}851/3{,}531$) and \textbf{RoG-webqsp} ($1{,}081/1{,}628$), DCQW lowers rank ties to $0.2\%$ and outperforms \texttt{PPR-Bidir-Tuned} ($+0.0395$ MRR, $p_{\mathrm{Holm}}<0.0001$), while \texttt{DCQW-Prized-PCST} ranks \textbf{\#1 among all training-free graph retrievers} on CWQ ($\mathrm{MRR}=0.2806$, $+5.0\text{--}6.2\%$ R@20). In zero-shot transfer to \textbf{2WikiMultihopQA} and \textbf{MuSiQue}, DCQW surpasses CWQ-supervised GNNs by $+4.7\%\text{--}14.7\%$ MRR ($p_{\mathrm{Holm}}\le 0.0045$), whereas classical walks lead on hub-free graphs and PCST leads on WebQSP. Under unified \texttt{vLLM} QA, \texttt{DCQW-Prized-PCST} ranks \textbf{\#1 among graph-path retrievers} on CWQ (\texttt{Qwen2.5-7B}: $0.4279$; \texttt{Llama-3.1-8B}: $0.4160$ Hit@1), alongside the flat-triple token trade-off ($602\text{--}611$ vs.\ $397\text{--}444$ tokens).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -406,7 +407,7 @@ Three key observations emerge from Table~\ref{tab:crosskg_transfer}:
 
 \begin{table*}[t]
 \centering
-\caption{In-Domain Freebase vs.\ Zero-Shot Cross-KG Transfer Across Non-Freebase Document Graphs (\texttt{2WikiMultihopQA} and \texttt{MuSiQue}). Neural baselines are supervised on CWQ train ($1{,}379$ queries); all training-free methods use fixed CWQ validation parameters unchanged.}
+\caption{In-Domain Freebase vs.\ Zero-Shot Cross-KG Transfer Across Non-Freebase Document Graphs (\texttt{2WikiMultihopQA} and \texttt{MuSiQue}). Neural baselines are supervised on CWQ train ($1{,}379$ queries); all training-free methods transfer fixed CWQ validation parameters unchanged (unlike Table~\ref{tab:full_splits}, which tunes separately on WebQSP validation).}
 \label{tab:crosskg_transfer}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -536,14 +537,14 @@ D.S.: Implementation of GPU Step-Propagated, Restarted Sparse Arnoldi, and Exact
 N.P.: Equal-Budget Validation Tuning Protocols, Ground-Truth Benchmark Auditing, Paired Bootstrap Statistical Testing \& Holm--Bonferroni Validation.
 P.G.R.: Supervised GNN Baseline Benchmarking, Error Taxonomy Audit, Determinism \& Parity Verification, and Visualization Pipeline. All authors read and approved the final manuscript.
 
-\subsection*{Funding}
-No external funding was received for this work.
-
 \subsection*{Competing Interests}
 The authors declare that they have no competing financial or non-financial interests relevant to the content of this article.
 
 \subsection*{Code and Data Availability}
 All benchmark datasets (\texttt{RoG-cwq}, \texttt{RoG-webqsp}, \texttt{2WikiMultihopQA}, and \texttt{MuSiQue}) are publicly available via Hugging Face. All solver implementations, evaluation scripts, validation-split IDs, and plotting code used to generate the figures and tables in this manuscript are publicly available at \url{https://github.com/shoyo44/DCQW-RAG}.
+
+\section*{Acknowledgment}
+During the preparation of this manuscript, AI-assisted language tools were used solely to improve prose clarity and grammar; all mathematical derivations, implementations, experiments, and results were authored and verified by the authors.
 
 \begin{thebibliography}{99}
 \bibitem{chaves2023} R.~Chaves, B.~Chagas, and G.~Coutinho, ``Why and how to add direction to a quantum walk,'' \textit{Quantum Information Processing}, arXiv:2203.13857, 2022/2023.

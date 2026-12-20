@@ -49,6 +49,6 @@ On behalf of all co-authors: Sankara Mahalingam M, Dhanush S, N. PeddaPeeraiah, 
 
 ---
 
-## 3. Declaration of Generative AI in Scientific Writing
+## 3. Declaration of Generative AI and AI-assisted technologies in the writing process
 
 During the preparation of this work, the authors used AI-assisted language tools solely to improve readability and phrasing. After using these tools, the authors reviewed and edited the content carefully and take full responsibility for the mathematical formulation, implementation, experiments, and final published article.
